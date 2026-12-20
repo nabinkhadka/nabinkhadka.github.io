@@ -1,0 +1,14 @@
+{
+  "name": "ds-notes",
+  "private": true,
+  "type": "module",
+  "description": "Static builder for the Data Science chapter notes (markdown -> HTML).",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs --preview"
+  },
+  "devDependencies": {
+    "katex": "^0.16.22",
+    "marked": "^18.0.0"
+  }
+}

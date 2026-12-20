@@ -5,6 +5,7 @@ var commands = {
         'archives': showArchivesPage,
         'friends': getFriendList,
         'notes': showNotes,
+        'ds-notes': showDsNotes,
         'pip': showPips,
         'help': doHelp,
         'projects': showProjects,
@@ -101,6 +102,13 @@ function showSoftwares() {
 function showNotes() {
     var win = window.open('/notes', '_blank');
     win.focus();
+}
+
+function showDsNotes() {
+    outputArea.innerHTML = "<span>nabin@Khadka:~$</span> ds-notes<br><br>Opening Data Science &amp; Analytics notes... " +
+      '<a href="/ds-notes/" target="_blank">/ds-notes/</a><br><br>';
+    var win = window.open('/ds-notes/', '_blank');
+    if (win) win.focus();
 }
 
 function showPips() {
@@ -253,6 +261,7 @@ function getCommandLists() {
               <li>archives</li>
               <li>blogs</li>
               <li>contact</li>
+              <li>ds-notes</li>
               <li>clear</li>
               <li>education</li>
               <li>experiences</li>

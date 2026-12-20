@@ -1,0 +1,1686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Analysis Pipeline · Data Science &amp; Analytics Notes</title>
+<meta name="description" content="DIKW, KDD process, structured vs unstructured data, preprocessing: cleaning, integration, transformation, discretization.">
+<meta name="theme-color" content="#F7F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18201D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../myicon.ico">
+<script>(function(){try{var t=localStorage.getItem("dsn-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">ds</span><span>DS Notes</span></a>
+    <div class="topbar-actions">
+      <button class="btn-icon" id="toc-toggle" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></button>
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="toc" id="toc" aria-label="Table of contents">
+    <div class="toc-inner">
+      <div class="toc-head"><span>On this page</span><button class="btn-icon toc-close" id="toc-close" aria-label="Close contents">✕</button></div>
+      <ol class="toc-list"><li class="l2"><a href="#s-0">0. How this unit is asked in exams</a></li>
+<li class="l2"><a href="#s-1">1. Basic Ideas</a></li>
+<li class="l3"><a href="#s-1-1">1.1 Data → Information → Knowledge</a></li>
+<li class="l3"><a href="#s-1-2">1.2 Data Science, Data Analysis, Data Mining, AI, ML</a></li>
+<li class="l3"><a href="#s-1-3">1.3 Significance and Applications of Data Analysis</a></li>
+<li class="l3"><a href="#s-1-4">1.4 What is a Data Analysis Pipeline?</a></li>
+<li class="l2"><a href="#s-2">2. Knowledge Discovery from Databases (KDD)</a></li>
+<li class="l3"><a href="#s-2-1">2.1 Definition</a></li>
+<li class="l3"><a href="#s-2-2">2.2 Steps of KDD (Han &amp; Kamber — 7 steps, used by EEC, NAST, PEC)</a></li>
+<li class="l3"><a href="#s-2-3">2.3 Alternative 5-step view (Fayyad; used by NCIT, Cosmos, COEM)</a></li>
+<li class="l3"><a href="#s-2-4">2.4 When is a pattern &quot;interesting&quot;? (Pattern evaluation)</a></li>
+<li class="l3"><a href="#s-2-5">2.5 Worked example — Fitness centre (NCIT/Cosmos)</a></li>
+<li class="l3"><a href="#s-2-6">2.6 KDD vs Data Mining, and KDD vs Data Science Pipeline</a></li>
+<li class="l3"><a href="#s-2-7">2.7 Importance of KDD</a></li>
+<li class="l2"><a href="#s-3">3. Structured, Semi-structured and Unstructured Data</a></li>
+<li class="l3"><a href="#s-3-1">3.1 Definitions</a></li>
+<li class="l3"><a href="#s-3-2">3.2 Comparison (★ frequently asked)</a></li>
+<li class="l3"><a href="#s-3-3">3.3 Advantages &amp; disadvantages</a></li>
+<li class="l2"><a href="#s-4">4. Data Preprocessing</a></li>
+<li class="l3"><a href="#s-4-1">4.1 What and why</a></li>
+<li class="l3"><a href="#s-4-2">4.2 Data Cleaning (1.3.1)</a></li>
+<li class="l3"><a href="#s-4-3">4.3 Data Integration (1.3.2)</a></li>
+<li class="l3"><a href="#s-4-4">4.4 Data Transformation (1.3.3)</a></li>
+<li class="l3"><a href="#s-4-5">4.5 Data Discretization (1.3.3)</a></li>
+<li class="l2"><a href="#s-5">5. Solved Numericals</a></li>
+<li class="l3"><a href="#s-5-1">5.1 ★ Discretize into five levels by frequency (Assignment 2 Q1, Set C, Cosmos TT)</a></li>
+<li class="l3"><a href="#s-5-2">5.2 ★ Standardize the values (Assignment 2 Q2, Set A, Cosmos TT)</a></li>
+<li class="l3"><a href="#s-5-3">5.3 Standardize (PU 2025 Spring Q1b, 8 marks)</a></li>
+<li class="l3"><a href="#s-5-4">5.4 Practice — unit-scale and min–max the same data</a></li>
+<li class="l2"><a href="#s-6">6. Application / Design Questions</a></li>
+<li class="l3"><a href="#s-6-1">6.1 Cleaning &amp; transforming a heterogeneous retail dataset (Set B 1b, 8 marks)</a></li>
+<li class="l3"><a href="#s-6-2">6.2 End-to-end pipeline using all five units (Set C 1a)</a></li>
+<li class="l2"><a href="#s-7">7. Quick Revision Sheet</a></li></ol>
+      <div class="toc-head small"><span>Chapters</span></div>
+      <ol class="chap-list"><li><a href="start-here.html"><span class="num">★</span>Course Map, Formula Sheet &amp; Revision Plan</a></li><li class="current"><a href="chapter-1.html"><span class="num">1</span>Data Analysis Pipeline</a></li><li><a href="chapter-2.html"><span class="num">2</span>Statistical Foundation</a></li><li><a href="chapter-3.html"><span class="num">3</span>Numeric Data</a></li></ol>
+    </div>
+  </aside>
+  <div class="toc-backdrop" id="toc-backdrop" hidden></div>
+  <main id="main" class="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="./">All chapters</a> <span aria-hidden="true">/</span> <span>Unit 1</span></nav>
+    <header class="chapter-head">
+      <p class="eyebrow">Chapter 1 · Unit 1 · 3 hrs</p>
+      <h1>Data Analysis Pipeline</h1>
+      <p class="lede">DIKW, KDD process, structured vs unstructured data, preprocessing: cleaning, integration, transformation, discretization.</p>
+    </header>
+    <article class="prose">
+<blockquote class="callout note">
+<p><strong>Syllabus (PU, CMP 360):</strong> 1.1 Knowledge Discovery from Database (KDD) process · 1.2 Structured &amp; unstructured data with examples · 1.3 Overview of data preprocessing — 1.3.1 Data cleaning · 1.3.2 Data integration · 1.3.3 Data transformation &amp; discretization</p>
+</blockquote>
+<hr>
+<h2 id="s-0"><a class="anchor" href="#s-0" aria-label="Link to this section">#</a>0. How this unit is asked in exams</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question (source)</th>
+<th>Marks</th>
+<th>Where answered below</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Explain the KDD process with its major phases (PU 2025 Spring, Cosmos TT, Imp. Q Set A, COEM preboard)</td>
+<td>7–8</td>
+<td><a class="xref" href="#s-2">§2</a></td>
+</tr>
+<tr>
+<td>Explain KDD and how it relates to the Data Science pipeline (NCIT preboard)</td>
+<td>7</td>
+<td><a class="xref" href="#s-2-6">§2.6</a></td>
+</tr>
+<tr>
+<td>Define Data Analysis Pipeline; explain steps of data preprocessing with examples (Model Q)</td>
+<td>7</td>
+<td><a class="xref" href="#s-1-4">§1.4</a>, <a class="xref" href="#s-4">§4</a></td>
+</tr>
+<tr>
+<td>Differentiate structured vs unstructured data with examples (Model Q, NCIT preboard, COEM preboard, Set B)</td>
+<td>4–8</td>
+<td><a class="xref" href="#s-3">§3</a></td>
+</tr>
+<tr>
+<td>Why is data preprocessing important? (Set B)</td>
+<td>3–4</td>
+<td><a class="xref" href="#s-4-1">§4.1</a></td>
+</tr>
+<tr>
+<td>Why do we require data transformation? Realistic examples (EEC preboard)</td>
+<td>4</td>
+<td><a class="xref" href="#s-4-4">§4.4</a></td>
+</tr>
+<tr>
+<td>How does data integration handle multiple sources/formats/forms? (Set A, Cosmos TT)</td>
+<td>4</td>
+<td><a class="xref" href="#s-4-3">§4.3</a></td>
+</tr>
+<tr>
+<td>Strategy for cleaning a retail dataset stored in JSON/text/Excel + 3rd-party data (Set B)</td>
+<td>8</td>
+<td><a class="xref" href="#s-6-1">§6.1</a></td>
+</tr>
+<tr>
+<td><strong>Numerical:</strong> Discretize 20 values into five levels by frequency (Assignment 2, Set C, Cosmos TT)</td>
+<td>4–8</td>
+<td><a class="xref" href="#s-5-1">§5.1</a></td>
+</tr>
+<tr>
+<td><strong>Numerical:</strong> Standardize the values (Assignment 2, Set A, PU 2025 Spring, Cosmos TT)</td>
+<td>4–8</td>
+<td><a class="xref" href="#s-5-2">§5.2</a>, <a class="xref" href="#s-5-3">§5.3</a></td>
+</tr>
+<tr>
+<td>Short note: KDD process / Data integration (EEC, COEM preboards)</td>
+<td>5</td>
+<td><a class="xref" href="#s-2">§2</a>, <a class="xref" href="#s-4-3">§4.3</a></td>
+</tr>
+</tbody></table></div>
+<blockquote class="callout tip">
+<p>📝 <strong>Examiner&#39;s guidance (EEC &quot;Possible Numericals&quot;):</strong> Unit 1 numericals are about <strong>discretization</strong> and <strong>standardization</strong>, with ≤ 20 data points.</p>
+</blockquote>
+<hr>
+<h2 id="s-1"><a class="anchor" href="#s-1" aria-label="Link to this section">#</a>1. Basic Ideas</h2>
+<h3 id="s-1-1"><a class="anchor" href="#s-1-1" aria-label="Link to this section">#</a>1.1 Data → Information → Knowledge</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Data</strong></td>
+<td>Raw facts, figures, symbols — no meaning on their own</td>
+<td><code>20°C</code></td>
+</tr>
+<tr>
+<td><strong>Information</strong></td>
+<td>Data organised and given context</td>
+<td>&quot;Room temperature is 20°C&quot;</td>
+</tr>
+<tr>
+<td><strong>Knowledge</strong></td>
+<td>Information interpreted for action/insight</td>
+<td>&quot;A 20°C room is comfortable for humans&quot;</td>
+</tr>
+</tbody></table></div>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    D[Data&lt;br/&gt;raw facts] --&gt;|organise + context| I[Information]
+    I --&gt;|interpret + patterns| K[Knowledge]
+    K --&gt;|apply| W[Decisions / Wisdom]
+</pre></figure>
+<p>Data may be <strong>quantitative</strong> (numbers, measurements) or <strong>qualitative</strong> (labels, text).</p>
+<h3 id="s-1-2"><a class="anchor" href="#s-1-2" aria-label="Link to this section">#</a>1.2 Data Science, Data Analysis, Data Mining, AI, ML</h3>
+<ul>
+<li><strong>Data Science</strong>: an interdisciplinary field that uses scientific methods, algorithms, processes and systems to extract knowledge and insights from <strong>structured, semi-structured and unstructured</strong> data. It combines four pillars:<ol>
+<li><strong>Statistics &amp; Mathematics</strong> – analyse patterns and relationships</li>
+<li><strong>Computer Science / Programming</strong> – handle, model and automate data</li>
+<li><strong>Domain Knowledge</strong> – interpret results in real-world context</li>
+<li><strong>Machine Learning &amp; AI</strong> – predictive modelling and decision making</li>
+</ol>
+</li>
+<li><strong>Data Analysis</strong>: the process of inspecting, cleaning, transforming and modelling data to discover useful information, draw conclusions and support decisions. It is a <em>core component</em> of data science.</li>
+<li><strong>Data Mining</strong>: the step of applying algorithms to discover valid, novel, useful, understandable patterns in large data.</li>
+</ul>
+<blockquote class="callout note">
+<p>In the course textbook (Han &amp; Kamber) and in EEC&#39;s lectures, the terms <em>data science, data analytics</em> and <em>data mining</em> are used <strong>interchangeably</strong>.</p>
+</blockquote>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Artificial Intelligence</th>
+<th>Data Science / Analytics</th>
+<th>Machine Learning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aim</td>
+<td>Build &quot;intelligent&quot; machines that do tasks needing human intelligence</td>
+<td>Extract insights from data <strong>for human analysts</strong> (scientists, managers, sociologists)</td>
+<td>Study algorithms that learn relationships from data</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>An intelligent system itself (robot, chatbot)</td>
+<td>Insights, reports, visualisations, decisions</td>
+<td>A trained model that predicts</td>
+</tr>
+<tr>
+<td>Relation</td>
+<td>Uses ML</td>
+<td>Uses ML + statistics + AI</td>
+<td>Bridge between AI and Data Science</td>
+</tr>
+</tbody></table></div>
+<figure class="diagram"><pre class="mermaid">flowchart TB
+    subgraph DS[Data Science]
+      ST[Statistics] --- ML[Machine Learning]
+      ML --- DK[Domain knowledge]
+      CS[Computer science] --- ML
+    end
+    AI[Artificial Intelligence] --- ML
+</pre></figure>
+<h3 id="s-1-3"><a class="anchor" href="#s-1-3" aria-label="Link to this section">#</a>1.3 Significance and Applications of Data Analysis</h3>
+<p><strong>Significance:</strong> (a) informed, data-driven decision making; (b) identification of patterns &amp; trends; (c) problem solving (root-cause analysis); (d) prediction &amp; forecasting; (e) efficiency &amp; optimisation.</p>
+<p><strong>Applications:</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Business &amp; marketing</td>
+<td>Customer segmentation, demand forecasting, recommendation (Netflix)</td>
+</tr>
+<tr>
+<td>Healthcare</td>
+<td>Disease prediction, treatment effectiveness</td>
+</tr>
+<tr>
+<td>Education</td>
+<td>Predicting dropouts, tracking performance</td>
+</tr>
+<tr>
+<td>Government</td>
+<td>Census, poverty estimation, Nepal <strong>MICS 2019</strong> survey</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Habitat suitability with logistic regression (Pearce &amp; Ferrier)</td>
+</tr>
+<tr>
+<td>Social science</td>
+<td>Wealth index from household surveys using PCA (Filmer &amp; Pritchett)</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>Fraud detection from bank transactions</td>
+</tr>
+</tbody></table></div>
+<p><strong>Tools:</strong> Excel, SPSS, R, Python (Pandas, scikit-learn), SQL, Weka, Tableau, Power BI.</p>
+<p><strong>History in one line:</strong> census/trade records for millennia → 1960s–70s automated statistics (SPSS, SAS) → <strong>1989 Gregory Piatetsky-Shapiro coined &quot;KDD&quot;</strong> → 1990s data-mining boom → today Big Data, IoT, AI.</p>
+<h3 id="s-1-4"><a class="anchor" href="#s-1-4" aria-label="Link to this section">#</a>1.4 What is a Data Analysis Pipeline?</h3>
+<p>A <strong>data (analysis) pipeline</strong> is a series of (usually automated) steps that move data from its sources, through cleaning and transformation, to analysis and presentation. It is the <em>operational, repeatable</em> form of the KDD process.</p>
+<blockquote class="callout note">
+<p>Analogy: like a water pipeline — raw water (data) flows through filters (cleaning), treatment (transformation) and taps (dashboards) to become usable.</p>
+</blockquote>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    A[Data sources&lt;br/&gt;DBs, sensors, APIs, logs] --&gt; B[Ingestion&lt;br/&gt;Kafka, scripts]
+    B --&gt; C[Storage&lt;br/&gt;SQL, Hadoop, cloud]
+    C --&gt; D[Processing&lt;br/&gt;clean, integrate, transform&lt;br/&gt;Pandas, Spark]
+    D --&gt; E[Analytics / ML&lt;br/&gt;Python, R, scikit-learn]
+    E --&gt; F[Visualisation / Reporting&lt;br/&gt;Power BI, Tableau, Matplotlib]
+</pre></figure>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What happens</th>
+<th>Tools / examples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Data sources</td>
+<td>Where data originates</td>
+<td>IoT sensors, CRM, web logs</td>
+</tr>
+<tr>
+<td>2. Ingestion</td>
+<td>Collect and transfer raw data</td>
+<td>Kafka, Airbyte</td>
+</tr>
+<tr>
+<td>3. Storage</td>
+<td>Hold raw/processed data</td>
+<td>MySQL, Hadoop, S3</td>
+</tr>
+<tr>
+<td>4. Processing</td>
+<td>Clean, integrate, transform, aggregate</td>
+<td>Spark, Pandas, Airflow</td>
+</tr>
+<tr>
+<td>5. Analytics/ML</td>
+<td>Data mining &amp; modelling</td>
+<td>Python, R</td>
+</tr>
+<tr>
+<td>6. Visualisation</td>
+<td>Present knowledge</td>
+<td>Dashboards, reports</td>
+</tr>
+</tbody></table></div>
+<p>Generic <strong>data-processing phases</strong>: collection → cleaning → integration → transformation → reduction → analysis/mining → interpretation &amp; presentation.
+<em>Example:</em> bank transactions → cleaned → grouped by customer → analysed for fraud → visualised for managers.</p>
+<hr>
+<h2 id="s-2"><a class="anchor" href="#s-2" aria-label="Link to this section">#</a>2. Knowledge Discovery from Databases (KDD)</h2>
+<h3 id="s-2-1"><a class="anchor" href="#s-2-1" aria-label="Link to this section">#</a>2.1 Definition</h3>
+<p><strong>KDD</strong> is the overall, <strong>iterative</strong> process of discovering <strong>valid, novel, potentially useful and ultimately understandable</strong> patterns from large volumes of data, i.e. converting <strong>raw data → knowledge</strong>. <strong>Data mining is only one step</strong> of KDD (many people wrongly treat them as synonyms).</p>
+<h3 id="s-2-2"><a class="anchor" href="#s-2-2" aria-label="Link to this section">#</a>2.2 Steps of KDD (Han &amp; Kamber — 7 steps, used by EEC, NAST, PEC)</h3>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    DB[(Databases /&lt;br/&gt;flat files)] --&gt; C1[1 · Data cleaning]
+    C1 --&gt; C2[2 · Data integration]
+    C2 --&gt; W[(Data warehouse)]
+    W --&gt; S[3 · Data selection]
+    S --&gt; T[4 · Data transformation]
+    T --&gt; M[5 · Data mining]
+    M --&gt; P[6 · Pattern evaluation]
+    P --&gt; K[7 · Knowledge presentation]
+    K -.feedback / iterate.-&gt; C1
+</pre></figure>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>What is done</th>
+<th>Example (university data)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Data cleaning</strong></td>
+<td>Remove noise, fix inconsistencies, handle missing values, duplicates, outliers</td>
+<td>Fill missing marks, remove duplicate student rows</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Data integration</strong></td>
+<td>Combine data from multiple sources</td>
+<td>Join attendance file with exam-result database</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Data selection</strong></td>
+<td>Retrieve only data relevant to the task</td>
+<td>Select only Computer-Engineering students</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Data transformation</strong></td>
+<td>Change into forms suitable for mining: normalization, aggregation, discretization, feature construction, dimensionality reduction</td>
+<td>Convert numeric marks into grades; total attendance per term</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Data mining</strong></td>
+<td>Apply intelligent algorithms (classification, clustering, regression, association) to extract patterns</td>
+<td>Predict pass/fail from study hours and attendance</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Pattern evaluation</strong></td>
+<td>Identify truly interesting patterns using interestingness measures</td>
+<td>&quot;Students with &gt; 80% attendance have 90% pass rate&quot;</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Knowledge presentation</strong></td>
+<td>Visualise and report the knowledge to users</td>
+<td>Dashboard for the principal</td>
+</tr>
+</tbody></table></div>
+<h3 id="s-2-3"><a class="anchor" href="#s-2-3" aria-label="Link to this section">#</a>2.3 Alternative 5-step view (Fayyad; used by NCIT, Cosmos, COEM)</h3>
+<ol>
+<li><strong>Data selection</strong> 2. <strong>Data cleaning &amp; preprocessing</strong> 3. <strong>Data transformation &amp; reduction</strong> 4. <strong>Data mining</strong> 5. <strong>Evaluation &amp; interpretation of results</strong></li>
+</ol>
+<blockquote class="callout ok">
+<p>✅ Both views are correct. In the exam, draw the diagram, list the steps, and give <strong>one line + one example</strong> for each step. Mention that it is <strong>iterative</strong>.</p>
+</blockquote>
+<p><strong>Data transformation &amp; reduction (5-step view):</strong></p>
+<ul>
+<li><em>Transformation</em>: normalization, discretization, aggregation, concept-hierarchy generation.</li>
+<li><em>Reduction</em>: dimensionality reduction (e.g., PCA), numerosity reduction (sampling, clustering), data compression.</li>
+</ul>
+<h3 id="s-2-4"><a class="anchor" href="#s-2-4" aria-label="Link to this section">#</a>2.4 When is a pattern &quot;interesting&quot;? (Pattern evaluation)</h3>
+<p>A mined pattern is interesting if it is:</p>
+<ol>
+<li><strong>Easily understood</strong> by humans</li>
+<li><strong>Valid</strong> on new/test data with some certainty</li>
+<li><strong>Potentially useful</strong> (actionable)</li>
+<li><strong>Novel</strong> (not already known/trivial)</li>
+</ol>
+<p>Objective interestingness measures give each pattern a <strong>numeric score</strong> (e.g., support, confidence, accuracy); patterns are presented from highest to lowest score.</p>
+<h3 id="s-2-5"><a class="anchor" href="#s-2-5" aria-label="Link to this section">#</a>2.5 Worked example — Fitness centre (NCIT/Cosmos)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Selection</td>
+<td>Last 6 months of membership data; drop inactive members</td>
+</tr>
+<tr>
+<td>Cleaning</td>
+<td>Remove duplicates, fill missing workout records from past patterns</td>
+</tr>
+<tr>
+<td>Transformation</td>
+<td>Compute &quot;average visits/week&quot;, &quot;favourite workout&quot;; reduce to key factors</td>
+</tr>
+<tr>
+<td>Mining</td>
+<td>Clustering → frequent / occasional / minimal users</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Occasional users (&lt; 1 visit/week) cancel more often</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>Targeted incentives &amp; engagement programmes for occasional users</td>
+</tr>
+</tbody></table></div>
+<h3 id="s-2-6"><a class="anchor" href="#s-2-6" aria-label="Link to this section">#</a>2.6 KDD vs Data Mining, and KDD vs Data Science Pipeline</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>KDD</th>
+<th>Data Mining</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Definition</td>
+<td>Whole process of discovering useful knowledge</td>
+<td>One step of KDD: extracting patterns</td>
+</tr>
+<tr>
+<td>Objective</td>
+<td>Knowledge to support decisions</td>
+<td>Patterns, relationships, trends</td>
+</tr>
+<tr>
+<td>Techniques</td>
+<td>Cleaning, integration, selection, transformation, mining, evaluation, presentation</td>
+<td>Classification, clustering, regression, association rules, decision trees, neural nets</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Rules, models, insights ready for decisions</td>
+<td>Raw patterns/associations</td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>Discovery + interpretation + validation</td>
+<td>Algorithmic pattern detection</td>
+</tr>
+<tr>
+<td>Domain expertise</td>
+<td>Very important (goals, data choice, interpretation)</td>
+<td>Less critical</td>
+</tr>
+</tbody></table></div>
+<p><strong>Relation to Data Science pipeline (NCIT preboard):</strong> KDD is the <em>conceptual</em> model; the data science pipeline is its <em>practical/engineering</em> implementation. Mapping:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data-science pipeline</th>
+<th>KDD step</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Collect / ingest</td>
+<td>Selection (+ integration)</td>
+</tr>
+<tr>
+<td>Clean / wrangle</td>
+<td>Cleaning, integration</td>
+</tr>
+<tr>
+<td>Feature engineering</td>
+<td>Transformation</td>
+</tr>
+<tr>
+<td>Modelling / ML</td>
+<td>Data mining</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Pattern evaluation</td>
+</tr>
+<tr>
+<td>Visualisation / deployment / reporting</td>
+<td>Knowledge presentation</td>
+</tr>
+</tbody></table></div>
+<p>Data science additionally emphasises problem framing, deployment and monitoring, and handling unstructured data.</p>
+<h3 id="s-2-7"><a class="anchor" href="#s-2-7" aria-label="Link to this section">#</a>2.7 Importance of KDD</h3>
+<ul>
+<li>Extracts <strong>hidden insights</strong> not visible with traditional analysis</li>
+<li>Improves <strong>decision making</strong> (business, science, government)</li>
+<li>Enables <strong>prediction &amp; forecasting</strong></li>
+<li>Gives a <strong>structured approach</strong> to complex problems</li>
+</ul>
+<hr>
+<h2 id="s-3"><a class="anchor" href="#s-3" aria-label="Link to this section">#</a>3. Structured, Semi-structured and Unstructured Data</h2>
+<h3 id="s-3-1"><a class="anchor" href="#s-3-1" aria-label="Link to this section">#</a>3.1 Definitions</h3>
+<ul>
+<li><strong>Structured data</strong> — organised according to a <strong>predefined schema</strong> (rows = instances, columns = variables, each with a fixed data type). Stored in RDBMS/spreadsheets and queried with <strong>SQL</strong>.</li>
+<li><strong>Unstructured data</strong> — has <strong>no predefined model/schema</strong>; stored in native formats (text, images, audio, video). Needs NLP, computer vision, ML to analyse. <strong>~80% of today&#39;s data</strong> is unstructured and it grows fastest.</li>
+<li><strong>Semi-structured data</strong> — no rigid table schema but contains <strong>tags/markers</strong> that separate elements: JSON, XML, HTML, log files, e-mail headers.</li>
+<li><strong>Mixed / multimodal data</strong> — combination (e.g., image + text + sensor readings).</li>
+</ul>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    S[Structured&lt;br/&gt;SQL tables, CSV, Excel] --- SS[Semi-structured&lt;br/&gt;JSON, XML, logs] --- U[Unstructured&lt;br/&gt;text, images, audio, video]
+    S -.-&gt;|&quot;more organisation, easier analysis&quot;| S
+    U -.-&gt;|&quot;richer, harder to analyse&quot;| U
+</pre></figure>
+<p>Example of structured data:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Age</th>
+<th>Salary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Sita</td>
+<td>25</td>
+<td>30,000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ram</td>
+<td>30</td>
+<td>40,000</td>
+</tr>
+</tbody></table></div>
+<p>Example of semi-structured (JSON):</p>
+<pre class="code" data-lang="json"><code>{&quot;id&quot;: 1, &quot;name&quot;: &quot;Sita&quot;, &quot;phones&quot;: [&quot;98xxxxxxx&quot;], &quot;address&quot;: {&quot;city&quot;: &quot;Kathmandu&quot;}}
+</code></pre>
+<h3 id="s-3-2"><a class="anchor" href="#s-3-2" aria-label="Link to this section">#</a>3.2 Comparison (★ frequently asked)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Structured Data</th>
+<th>Unstructured Data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Format / schema</td>
+<td>Fixed, predefined schema (schema-on-write)</td>
+<td>No predefined schema (schema-on-read)</td>
+</tr>
+<tr>
+<td>Organisation</td>
+<td>Rows &amp; columns, fields with data types</td>
+<td>Free form, native file formats</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>RDBMS (MySQL, Oracle, PostgreSQL), data warehouses, spreadsheets</td>
+<td>NoSQL (MongoDB, Cassandra), data lakes (Hadoop/HDFS, S3), file systems</td>
+</tr>
+<tr>
+<td>Querying</td>
+<td>SQL</td>
+<td>NLP, CV, ML, search engines</td>
+</tr>
+<tr>
+<td>Data types</td>
+<td>Numeric, categorical, dates, short text</td>
+<td>Free text, images, audio, video, logs</td>
+</tr>
+<tr>
+<td>Ease of analysis</td>
+<td>Easy; traditional statistics/BI</td>
+<td>Hard; needs AI/ML, feature extraction</td>
+</tr>
+<tr>
+<td>Searchability</td>
+<td>High (indexed fields)</td>
+<td>Low (content analysis needed)</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>Smaller, well-defined</td>
+<td>Very large (big data, ~80%)</td>
+</tr>
+<tr>
+<td>Flexibility</td>
+<td>Low (rigid)</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Nature</td>
+<td>Quantitative</td>
+<td>Qualitative, subjective</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Student records, bank transactions, sales sheets, census tables, CRM/ERP/POS data, hotel reservations</td>
+<td>E-mails body, tweets, Facebook posts, YouTube videos, CCTV footage, medical images, PDFs, call recordings, reviews</td>
+</tr>
+</tbody></table></div>
+<blockquote class="callout note">
+<p><strong>Real-world example:</strong> In an <strong>e-mail</strong>, sender, recipient and timestamp are <em>structured</em>; the body is <em>unstructured</em>. The whole e-mail is often called <em>semi-structured</em>.</p>
+</blockquote>
+<h3 id="s-3-3"><a class="anchor" href="#s-3-3" aria-label="Link to this section">#</a>3.3 Advantages &amp; disadvantages</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Structured</th>
+<th>Unstructured</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Advantages</strong></td>
+<td>Easy to filter/search; standardised; works directly with statistics &amp; ML; efficient storage; easy backup and security</td>
+<td>Rich, contextual, nuanced (opinions, emotions); vast; flexible; reflects real world</td>
+</tr>
+<tr>
+<td><strong>Disadvantages</strong></td>
+<td>Inflexible schema; can&#39;t hold images/videos; time-consuming to design; needs DB skills</td>
+<td>Hard to store, search and analyse; needs NLP/CNNs; large storage; must be preprocessed and features extracted</td>
+</tr>
+</tbody></table></div>
+<p><strong>Why the distinction matters:</strong> it decides storage, tools and analysis approach; unstructured data must usually be converted into structured features (e.g., word counts, sentiment score) before statistical analysis.</p>
+<hr>
+<h2 id="s-4"><a class="anchor" href="#s-4" aria-label="Link to this section">#</a>4. Data Preprocessing</h2>
+<h3 id="s-4-1"><a class="anchor" href="#s-4-1" aria-label="Link to this section">#</a>4.1 What and why</h3>
+<p><strong>Data preprocessing</strong> is the set of steps that turn raw, <em>incomplete, noisy, inconsistent</em> data into clean, consistent, analysis-ready data.</p>
+<p><strong>Why important (&quot;Garbage In, Garbage Out&quot;):</strong></p>
+<ol>
+<li>Improves <strong>data quality</strong> (accuracy, completeness, consistency, timeliness, believability, interpretability)</li>
+<li>Ensures <strong>consistency &amp; compatibility</strong> across sources</li>
+<li>Improves <strong>model accuracy</strong> and robustness (many algorithms are sensitive to scale and errors)</li>
+<li>Reduces <strong>bias</strong> and misleading conclusions</li>
+<li>Reduces <strong>computation</strong> time</li>
+<li>It takes <strong>60–80 %</strong> of a data scientist&#39;s project time</li>
+</ol>
+<p><strong>Challenges:</strong> missing &amp; noisy data, integration conflicts, high dimensionality (&quot;curse of dimensionality&quot;), time/resource intensive, subjective choice of technique, risk of over-cleaning (losing real information).</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    R[Raw data&lt;br/&gt;dirty, from many sources] --&gt; C[Data cleaning]
+    C --&gt; I[Data integration]
+    I --&gt; T[Data transformation]
+    T --&gt; D[Discretization /&lt;br/&gt;Data reduction]
+    D --&gt; Q[Quality data&lt;br/&gt;ready for mining]
+</pre></figure>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Purpose</th>
+<th>Key techniques</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cleaning</td>
+<td>Remove errors, inconsistencies, noise</td>
+<td>Imputation, deletion, deduplication, outlier treatment, smoothing, format fixing</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>Combine multiple sources</td>
+<td>Schema matching, entity resolution, redundancy &amp; conflict handling, ETL</td>
+</tr>
+<tr>
+<td>Transformation</td>
+<td>Make data suitable for modelling</td>
+<td>Normalization, standardization, encoding, aggregation, generalization, feature construction, log transforms</td>
+</tr>
+<tr>
+<td>Discretization</td>
+<td>Continuous → categories</td>
+<td>Equal-width, equal-frequency, clustering, decision-tree/entropy, ChiMerge</td>
+</tr>
+<tr>
+<td>Reduction</td>
+<td>Smaller data, same information</td>
+<td>PCA, feature selection, sampling, aggregation, compression</td>
+</tr>
+</tbody></table></div>
+<h3 id="s-4-2"><a class="anchor" href="#s-4-2" aria-label="Link to this section">#</a>4.2 Data Cleaning (1.3.1)</h3>
+<p><strong>Common problems in raw data:</strong> missing values · noise · outliers · inconsistent formats (&quot;Male&quot; vs &quot;M&quot;, &quot;USA&quot; vs &quot;U.S.A.&quot;) · duplicates · typos (&quot;Nepaal&quot;) · wrong data types · irrelevant attributes.</p>
+<p><strong>Steps:</strong> inspect (summary stats, box plots) → handle missing values → remove duplicates → correct types/formats → standardise (units, labels) → handle outliers → validate.</p>
+<h4 id="a-missing-values"><a class="anchor" href="#a-missing-values" aria-label="Link to this section">#</a>(a) Missing values</h4>
+<p>Causes: equipment failure, respondent didn&#39;t answer, data corruption, merging errors, policy differences.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>How</th>
+<th>Pros / Cons</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ignore/delete row</strong> (listwise deletion)</td>
+<td>Drop records with missing values</td>
+<td>Simple; OK only if very few missing; loses data</td>
+</tr>
+<tr>
+<td><strong>Pairwise deletion</strong></td>
+<td>Exclude only from the calculation that needs the value</td>
+<td>Keeps more data; inconsistent sample sizes</td>
+</tr>
+<tr>
+<td><strong>Fill manually</strong></td>
+<td>Analyst fills by inspecting other entries</td>
+<td>Reliable but slow, infeasible for big data</td>
+</tr>
+<tr>
+<td><strong>Global constant</strong></td>
+<td>&quot;Unknown&quot;, 0</td>
+<td>Easy; may create a fake category</td>
+</tr>
+<tr>
+<td><strong>Mean / median / mode</strong></td>
+<td>Replace with central tendency (median for skewed, mode for categorical)</td>
+<td>Easy; <strong>biases</strong> data, reduces variance</td>
+</tr>
+<tr>
+<td><strong>Class-wise mean</strong></td>
+<td>Mean of the same class (e.g., same income group)</td>
+<td>Better than global mean</td>
+</tr>
+<tr>
+<td><strong>Most probable value</strong></td>
+<td>Predict using regression, decision tree, Bayesian inference, <strong>KNN</strong></td>
+<td>Accurate; more work; can still bias</td>
+</tr>
+<tr>
+<td><strong>Interpolation</strong></td>
+<td>For ordered/time data, estimate between neighbours</td>
+<td>Good for time series</td>
+</tr>
+<tr>
+<td><strong>Multiple imputation</strong></td>
+<td>Create several imputed datasets, combine results</td>
+<td>Statistically best; complex</td>
+</tr>
+</tbody></table></div>
+<h4 id="b-noisy-data"><a class="anchor" href="#b-noisy-data" aria-label="Link to this section">#</a>(b) Noisy data</h4>
+<p><strong>Noise</strong> = random error or variance in a measured variable. If the true relation is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>sin</mi><mo>⁡</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">y=\sin t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span></span></span></span> but we observe <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>sin</mi><mo>⁡</mo><mi>t</mi><mo>+</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">y=\sin t+\epsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7512em;vertical-align:-0.0833em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ϵ</span></span></span></span> (where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>∼</mo><mi>N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mtext>small </mtext><mi>σ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\epsilon\sim N(0,\text{small }\sigma)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ϵ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">small </span></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="mclose">)</span></span></span></span>), the plot looks jagged — the data is noisy. Removing noise = <strong>smoothing</strong>.</p>
+<p><strong>Smoothing techniques:</strong></p>
+<ol>
+<li><strong>Binning</strong> – sort values, split into bins, replace each value by bin <strong>mean</strong>, <strong>median</strong> or nearest <strong>boundary</strong>.</li>
+<li><strong>Regression</strong> – fit a function and replace values by fitted values.</li>
+<li><strong>Clustering</strong> – group similar values; replace by centroid; points far from all clusters = outliers.</li>
+<li><strong>Moving average</strong> – for time series.</li>
+</ol>
+<p><strong>Worked example — smoothing by binning</strong> (prices sorted: 4, 8, 15, 21, 21, 24, 25, 28, 34; 3 equal-frequency bins)</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Bin</th>
+<th>Values</th>
+<th>By bin means</th>
+<th>By bin boundaries (replace by nearer of min/max)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>4, 8, 15</td>
+<td>9, 9, 9</td>
+<td>4, 4, 15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>21, 21, 24</td>
+<td>22, 22, 22</td>
+<td>21, 21, 24</td>
+</tr>
+<tr>
+<td>3</td>
+<td>25, 28, 34</td>
+<td>29, 29, 29</td>
+<td>25, 25, 34</td>
+</tr>
+</tbody></table></div>
+<p>(Bin 1 mean = (4+8+15)/3 = 9. For boundaries: 8 is nearer to 4 than to 15, so 8→4.)</p>
+<p><strong>Worked example — smoothing by regression (EEC/NAST):</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>x</th>
+<th>5</th>
+<th>10</th>
+<th>15</th>
+<th>20</th>
+<th>25</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>noisy y</td>
+<td>26.42</td>
+<td>37.56</td>
+<td>60.77</td>
+<td>69.99</td>
+<td>86.68</td>
+</tr>
+<tr>
+<td>fitted line</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">y=3x+10</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>smoothed ŷ</td>
+<td>25</td>
+<td>40</td>
+<td>55</td>
+<td>70</td>
+<td>85</td>
+</tr>
+</tbody></table></div>
+<p>Procedure: (1) plot (x, y) and choose a function shape (line, sine…); (2) fit the regression <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y=f(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span>; (3) replace each <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat y_i=f(x_i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>.</p>
+<h4 id="c-outliers"><a class="anchor" href="#c-outliers" aria-label="Link to this section">#</a>(c) Outliers</h4>
+<p>Values that deviate strongly from others. Could be errors (remove/correct) or genuine extremes (keep, cap, or transform).</p>
+<ul>
+<li><strong>Z-score rule:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>x</mi><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover></mrow><mi>s</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">z=\dfrac{x-\bar x}{s}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.9463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">s</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>; flag if <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>z</mi><mi mathvariant="normal">∣</mi><mo>&gt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|z|&gt;3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> (sometimes 2 or 2.5).</li>
+<li><strong>IQR rule (box-plot):</strong> flag if <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><mn>1.5</mn><mtext> </mtext><mtext>IQR</mtext></mrow><annotation encoding="application/x-tex">x&lt;Q_1-1.5\,\text{IQR}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1.5</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">IQR</span></span></span></span></span> or <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>+</mo><mn>1.5</mn><mtext> </mtext><mtext>IQR</mtext></mrow><annotation encoding="application/x-tex">x&gt;Q_3+1.5\,\text{IQR}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1.5</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">IQR</span></span></span></span></span>, where IQR <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">=Q_3-Q_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>.</li>
+<li><strong>Clustering/distance-based</strong> (e.g., DBSCAN, points far from all clusters).</li>
+</ul>
+<p><em>IQR example:</em> data 5, 7, 8, 9, 10, 11, 12, 40. Lower half 5,7,8,9 → <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>=</mo><mn>7.5</mn></mrow><annotation encoding="application/x-tex">Q_1=7.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7.5</span></span></span></span>; upper half 10,11,12,40 → <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub><mo>=</mo><mn>11.5</mn></mrow><annotation encoding="application/x-tex">Q_3=11.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">11.5</span></span></span></span>; IQR = 4. Fences: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.5</mn><mo>−</mo><mn>6</mn><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">7.5-6=1.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1.5</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11.5</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>17.5</mn></mrow><annotation encoding="application/x-tex">11.5+6=17.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">11.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">17.5</span></span></span></span> → <strong>40 is an outlier</strong>.</p>
+<h4 id="d-inconsistent-data-duplicates"><a class="anchor" href="#d-inconsistent-data-duplicates" aria-label="Link to this section">#</a>(d) Inconsistent data &amp; duplicates</h4>
+<ul>
+<li>Standardise units (USD→NPR, lb→kg), date formats (DD-MM-YYYY → YYYY-MM-DD), labels (&quot;NY&quot;=&quot;New York&quot;, &quot;Y/yes/1&quot;→&quot;Yes&quot;).</li>
+<li>Deduplicate by <strong>exact match</strong> of keys, <strong>fuzzy matching</strong> (Levenshtein edit distance, Soundex), or ML-based <strong>entity resolution</strong>.</li>
+</ul>
+<h3 id="s-4-3"><a class="anchor" href="#s-4-3" aria-label="Link to this section">#</a>4.3 Data Integration (1.3.2)</h3>
+<p><strong>Definition:</strong> combining data from multiple heterogeneous sources (databases, Excel, JSON, APIs, sensors, surveys) into one coherent store (e.g., a data warehouse) — a &quot;<strong>single source of truth</strong>&quot;.</p>
+<p><em>Example:</em></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Database 1</td>
+<td>CustomerID, Name, Phone</td>
+</tr>
+<tr>
+<td>Database 2</td>
+<td>CustomerID, Purchase history</td>
+</tr>
+<tr>
+<td>Excel sheet</td>
+<td>CustomerID, Feedback</td>
+</tr>
+<tr>
+<td><strong>Integrated</strong></td>
+<td>CustomerID, Name, Phone, Purchase history, Feedback</td>
+</tr>
+</tbody></table></div>
+<p><strong>Steps:</strong> collect → clean &amp; standardise (units, formats) → schema integration → entity identification (record linkage) → redundancy handling → load into warehouse / data lake.</p>
+<p><strong>Issues/challenges and solutions:</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Example</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Schema integration / object matching</strong></td>
+<td><code>Cust_ID</code> vs <code>CustomerNo</code>; <code>DOB</code> vs <code>Date_of_Birth</code>; same name meaning different things</td>
+<td>Schema matching using <strong>metadata</strong>, ontologies, data dictionaries</td>
+</tr>
+<tr>
+<td><strong>Entity identification</strong></td>
+<td>&quot;A. Sharma&quot; and &quot;Anil Sharma&quot; — same person?</td>
+<td>Record linkage: rule-based, fuzzy matching, ML</td>
+</tr>
+<tr>
+<td><strong>Redundancy</strong></td>
+<td>An attribute derivable from another (grade ⇒ age; annual = 12 × monthly salary); duplicate tuples</td>
+<td><strong>Correlation analysis</strong>: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">χ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> test for categorical, Pearson <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span> / covariance for numeric — drop highly correlated duplicates</td>
+</tr>
+<tr>
+<td><strong>Data value conflicts</strong></td>
+<td>Company XYZ sales = Rs 1 crore in one table, Rs 1.2 crore in another; different units/currencies; two birthdates</td>
+<td>Priority rules (trust more reliable source), data fusion (latest/average), unit conversion, source reliability scores</td>
+</tr>
+<tr>
+<td>Different data types/formats</td>
+<td>Phone as text vs number; JSON vs CSV</td>
+<td>Parsing, type conversion</td>
+</tr>
+</tbody></table></div>
+<p><strong>Techniques/approaches:</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Manual integration</td>
+<td>Analysts combine by hand (small projects)</td>
+</tr>
+<tr>
+<td><strong>ETL</strong> (Extract–Transform–Load)</td>
+<td>Extract from sources, transform for consistency, load to warehouse</td>
+</tr>
+<tr>
+<td>Data warehousing</td>
+<td>Central repository of integrated historical data (OLAP)</td>
+</tr>
+<tr>
+<td>Data virtualisation</td>
+<td>Query many sources without physically merging</td>
+</tr>
+<tr>
+<td>Middleware</td>
+<td>Software connecting systems</td>
+</tr>
+<tr>
+<td>Record linkage</td>
+<td>Match records of same entity across datasets</td>
+</tr>
+<tr>
+<td>Data fusion</td>
+<td>Merge values from many sources into one trusted record</td>
+</tr>
+</tbody></table></div>
+<p><strong>Tools:</strong> Pandas <code>merge()</code>/<code>concat()</code> (inner/outer/left/right joins), SQL joins, Talend, Informatica, Apache NiFi, SSIS, Kafka, Airflow, Hadoop.</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+    A[CRM - SQL] --&gt; E[Extract]
+    B[Sales - Excel] --&gt; E
+    C[Web logs - JSON] --&gt; E
+    D[3rd-party API] --&gt; E
+    E --&gt; T[Transform&lt;br/&gt;schema matching, units,&lt;br/&gt;dedupe, conflicts]
+    T --&gt; L[Load]
+    L --&gt; W[(Data warehouse /&lt;br/&gt;data lake)]
+</pre></figure>
+<h3 id="s-4-4"><a class="anchor" href="#s-4-4" aria-label="Link to this section">#</a>4.4 Data Transformation (1.3.3)</h3>
+<p><strong>Why transform? (EEC preboard Q)</strong> — Raw data come in different <strong>scales, units and formats</strong>; many algorithms (k-means, KNN, PCA, gradient methods) need comparable scales, numeric inputs, or near-normal distributions.</p>
+<p><em>Realistic examples:</em></p>
+<ul>
+<li>Clustering people on <strong>age (0–100)</strong> and <strong>income (thousands–lakhs)</strong>: without scaling, income dominates the distance and age has no effect → rescale both to [0, 1].</li>
+<li><strong>Income</strong> is right-skewed → use <strong>log(income)</strong>.</li>
+<li><strong>Daily</strong> sales → <strong>monthly</strong> totals (aggregation) for trend analysis.</li>
+<li>City names (Kathmandu, Pokhara, Biratnagar) → country &quot;Nepal&quot; (generalization).</li>
+<li>Height &amp; weight → <strong>BMI = weight/height²</strong> (attribute construction).</li>
+<li>Date of birth → <strong>Age</strong>; GPS → <strong>distance</strong>; timestamp → hour/day/month.</li>
+<li>Gender → Male = 0, Female = 1 (encoding).</li>
+</ul>
+<p><strong>Transformation methods:</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Smoothing</td>
+<td>Remove noise (binning, regression, clustering)</td>
+<td>See <a class="xref" href="#s-4-2">§4.2</a></td>
+</tr>
+<tr>
+<td>Aggregation</td>
+<td>Summarise</td>
+<td>daily → monthly sales</td>
+</tr>
+<tr>
+<td>Generalization / concept hierarchy</td>
+<td>Low-level → high-level</td>
+<td>street → city → province → country; age → youth/middle/senior</td>
+</tr>
+<tr>
+<td>Normalization / scaling</td>
+<td>Rescale to a range</td>
+<td>[0, 1]</td>
+</tr>
+<tr>
+<td>Standardization</td>
+<td>Mean 0, SD 1</td>
+<td>z-scores</td>
+</tr>
+<tr>
+<td>Attribute (feature) construction</td>
+<td>New attribute from old</td>
+<td>BMI, area = length × width</td>
+</tr>
+<tr>
+<td>Encoding</td>
+<td>Categorical → numeric</td>
+<td>label, one-hot, binary, frequency encoding</td>
+</tr>
+<tr>
+<td>Mathematical transforms</td>
+<td>log, √, Box-Cox</td>
+<td>reduce skewness, stabilise variance</td>
+</tr>
+<tr>
+<td>Discretization</td>
+<td>Continuous → intervals</td>
+<td>marks → grades</td>
+</tr>
+</tbody></table></div>
+<h4 id="scaling-formulas-memorise"><a class="anchor" href="#scaling-formulas-memorise" aria-label="Link to this section">#</a>Scaling formulas (memorise)</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Formula</th>
+<th>Result range</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Min–max normalization</strong></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>x</mi><mo>−</mo><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>max</mi><mo>⁡</mo><mo>−</mo><mi>min</mi><mo>⁡</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">x&#x27;=\dfrac{x-\min}{\max-\min}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1142em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3449em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">max</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">min</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> (to new range: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>x</mi><mo>−</mo><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>max</mi><mo>⁡</mo><mo>−</mo><mi>min</mi><mo>⁡</mo></mrow></mfrac></mstyle><mo stretchy="false">(</mo><mtext>new_max</mtext><mo>−</mo><mtext>new_min</mtext><mo stretchy="false">)</mo><mo>+</mo><mtext>new_min</mtext></mrow><annotation encoding="application/x-tex">x&#x27;=\dfrac{x-\min}{\max-\min}(\text{new\_max}-\text{new\_min})+\text{new\_min}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1142em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3449em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">max</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">min</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mopen">(</span><span class="mord text"><span class="mord">new_max</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.06em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">new_min</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9779em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">new_min</span></span></span></span></span>)</td>
+<td>[0, 1]</td>
+</tr>
+<tr>
+<td><strong>Unit scaling</strong> (EEC)</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>x</mi><mi>i</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>x</mi><mi>i</mi></msub><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>j</mi></munder><msub><mi>x</mi><mi>j</mi></msub></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">x&#x27;_i=\dfrac{x_i}{\max_j x_j}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0106em;vertical-align:-0.2587em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-2.4413em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2587em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0797em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop">max</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td>
+<td>(0, 1] for positive data</td>
+</tr>
+<tr>
+<td><strong>Z-score standardization</strong></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">x&#x27;=\dfrac{x-\mu}{\sigma}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.9463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">μ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></td>
+<td>mean 0, SD 1</td>
+</tr>
+<tr>
+<td><strong>Decimal scaling</strong></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>x</mi><msup><mn>10</mn><mi>j</mi></msup></mfrac></mstyle></mrow><annotation encoding="application/x-tex">x&#x27;=\dfrac{x}{10^j}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.7936em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7507em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>, smallest <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span> with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>max</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\max|x&#x27;|&lt;1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mop">max</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></td>
+<td>(−1, 1)</td>
+</tr>
+</tbody></table></div>
+<p><em>Min–max example:</em> ages 10, 20, 30, 40 → <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>10</mn><mo>−</mo><mn>10</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>30</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(10-10)/30=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">10</span><span class="mclose">)</span><span class="mord">/30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi mathvariant="normal">/</mi><mn>30</mn><mo>=</mo><mn>0.33</mn></mrow><annotation encoding="application/x-tex">10/30=0.33</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">10/30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.33</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi mathvariant="normal">/</mi><mn>30</mn><mo>=</mo><mn>0.67</mn></mrow><annotation encoding="application/x-tex">20/30=0.67</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20/30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.67</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi mathvariant="normal">/</mi><mn>30</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">30/30=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">30/30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.
+<em>Decimal scaling example:</em> values from −986 to 917 → divide by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">10^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span> → −0.986 … 0.917.</p>
+<p><strong>Normalization vs Standardization</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Min–max normalization</th>
+<th>Z-score standardization</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Output</td>
+<td>Fixed range [0, 1]</td>
+<td>Mean 0, SD 1, unbounded</td>
+</tr>
+<tr>
+<td>Sensitive to outliers</td>
+<td>Very (one outlier squeezes others)</td>
+<td>Less</td>
+</tr>
+<tr>
+<td>Use when</td>
+<td>Bounded inputs needed (neural nets, images)</td>
+<td>Data roughly normal; PCA, k-means, SVM, regression</td>
+</tr>
+</tbody></table></div>
+<h4 id="encoding-categorical-variables"><a class="anchor" href="#encoding-categorical-variables" aria-label="Link to this section">#</a>Encoding categorical variables</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Encoding</th>
+<th>How</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Label (ordinal)</td>
+<td>Low=0, Medium=1, High=2</td>
+<td>Ordinal variables</td>
+</tr>
+<tr>
+<td>One-hot</td>
+<td>Colour → is_red, is_blue, is_green (0/1)</td>
+<td>Nominal variables</td>
+</tr>
+<tr>
+<td>Binary / hash</td>
+<td>Category id in binary bits</td>
+<td>High-cardinality</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td>Replace category by its count/proportion</td>
+<td>High-cardinality</td>
+</tr>
+</tbody></table></div>
+<h4 id="data-reduction-part-of-transformation-in-many-notes"><a class="anchor" href="#data-reduction-part-of-transformation-in-many-notes" aria-label="Link to this section">#</a>Data reduction (part of transformation in many notes)</h4>
+<ul>
+<li><strong>Dimensionality reduction:</strong> PCA (Unit 3), feature selection</li>
+<li><strong>Numerosity reduction:</strong> sampling, clustering, histograms, regression models</li>
+<li><strong>Data compression</strong></li>
+<li><strong>Aggregation</strong> (daily → monthly)</li>
+</ul>
+<h3 id="s-4-5"><a class="anchor" href="#s-4-5" aria-label="Link to this section">#</a>4.5 Data Discretization (1.3.3)</h3>
+<p><strong>Definition:</strong> converting a <strong>continuous numeric</strong> variable into a finite set of <strong>intervals/categories</strong> (bins), e.g., age → Child (0–18), Adult (19–60), Senior (60+).</p>
+<p><strong>Why?</strong> easier interpretation; compare/correlate a numeric variable with a categorical one (e.g., cross-tabulate income level vs. vote); reduces effect of small measurement errors and noise; required by some algorithms (Naïve Bayes, ID3, association rules); reduces model complexity. <strong>Cost:</strong> loses detail.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Supervised?</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Equal-width binning</strong></td>
+<td>No</td>
+<td>Range split into <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> equal intervals, width <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>max</mi><mo>⁡</mo><mo>−</mo><mi>min</mi><mo>⁡</mo></mrow><mi>k</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">w=\dfrac{\max-\min}{k}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0309em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3449em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">max</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>. Simple; skewed data → some bins almost empty</td>
+</tr>
+<tr>
+<td><strong>Equal-frequency (quantile) binning</strong></td>
+<td>No</td>
+<td>Each bin has ≈ same number of values. ★ Most used (EEC)</td>
+</tr>
+<tr>
+<td>Histogram-based</td>
+<td>No</td>
+<td>Use histogram bin edges (equal-width/equal-frequency histograms)</td>
+</tr>
+<tr>
+<td>Cluster-based</td>
+<td>No</td>
+<td>k-means groups values; cluster label = bin</td>
+</tr>
+<tr>
+<td><strong>Entropy / decision-tree based</strong></td>
+<td>Yes</td>
+<td>Split points that maximise information gain w.r.t. the class (ID3, C4.5)</td>
+</tr>
+<tr>
+<td><strong>ChiMerge</strong></td>
+<td>Yes</td>
+<td>Bottom-up: start with each value as an interval; repeatedly merge adjacent intervals with the <strong>lowest χ²</strong> (similar class distributions) until a stopping rule</td>
+</tr>
+<tr>
+<td>Manual / domain</td>
+<td>—</td>
+<td>Expert thresholds (e.g., milk fat: Low &lt; 3 %, Medium 3–4.5 %, High &gt; 4.5 %)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Supervised</strong> discretization uses the class label (target); <strong>unsupervised</strong> uses only the values.</p>
+<p><strong>Frequency-based discretization procedure (EEC):</strong></p>
+<ol>
+<li>Choose number of levels <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span>.</li>
+<li>Sort the values in ascending order.</li>
+<li>Divide sorted values into <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> equal-sized groups (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">n/L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mord">/</span><span class="mord mathnormal">L</span></span></span></span> each).</li>
+<li>Assign labels (low, mid, high …).</li>
+</ol>
+<p>Names: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">L=3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> <strong>tertiles/terciles</strong>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">L=4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> <strong>quartiles</strong>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">L=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span> <strong>quintiles</strong>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">L=10</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span></span></span></span> <strong>deciles</strong>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Equal-width</th>
+<th>Equal-frequency</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bin size</td>
+<td>Same <strong>range</strong></td>
+<td>Same <strong>count</strong></td>
+</tr>
+<tr>
+<td>Skewed data</td>
+<td>Unbalanced bins, some empty</td>
+<td>Balanced bins</td>
+</tr>
+<tr>
+<td>Outliers</td>
+<td>Strongly affect bins</td>
+<td>Little effect</td>
+</tr>
+<tr>
+<td>Interpretation of edges</td>
+<td>Neat numbers</td>
+<td>Irregular edges</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="s-5"><a class="anchor" href="#s-5" aria-label="Link to this section">#</a>5. Solved Numericals</h2>
+<h3 id="s-5-1"><a class="anchor" href="#s-5-1" aria-label="Link to this section">#</a>5.1 ★ Discretize into five levels by frequency (Assignment 2 Q1, Set C, Cosmos TT)</h3>
+<p><strong>Data (n = 20):</strong> 11.49, 9.59, 12.94, 16.57, 8.30, 8.30, 16.74, 13.30, 6.31, 10.83, 10.47, 10.64, 13.24, 7.09, 7.28, 13.44, 9.99, 8.09, 9.07, 6.30</p>
+<p><strong>Step 1 – levels:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">L=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span> (quintiles) → each level gets <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">20/5=4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20/5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> values.</p>
+<p><strong>Step 2 – sort:</strong>
+6.30, 6.31, 7.09, 7.28 | 8.09, 8.30, 8.30, 9.07 | 9.59, 9.99, 10.47, 10.64 | 10.83, 11.49, 12.94, 13.24 | 13.30, 13.44, 16.57, 16.74</p>
+<p><strong>Step 3 – groups &amp; labels:</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Level (quintile)</th>
+<th>Label</th>
+<th>Values</th>
+<th>Interval</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Very Low</td>
+<td>6.30, 6.31, 7.09, 7.28</td>
+<td>6.30 – 7.28</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Low</td>
+<td>8.09, 8.30, 8.30, 9.07</td>
+<td>8.09 – 9.07</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Medium</td>
+<td>9.59, 9.99, 10.47, 10.64</td>
+<td>9.59 – 10.64</td>
+</tr>
+<tr>
+<td>4</td>
+<td>High</td>
+<td>10.83, 11.49, 12.94, 13.24</td>
+<td>10.83 – 13.24</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Very High</td>
+<td>13.30, 13.44, 16.57, 16.74</td>
+<td>13.30 – 16.74</td>
+</tr>
+</tbody></table></div>
+<p>(Cut-points can be written as midpoints: ≤ 7.685, ≤ 9.33, ≤ 10.735, ≤ 13.27, &gt; 13.27.)</p>
+<p><strong>Step 4 – original order with labels:</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>11.49</th>
+<th>9.59</th>
+<th>12.94</th>
+<th>16.57</th>
+<th>8.30</th>
+<th>8.30</th>
+<th>16.74</th>
+<th>13.30</th>
+<th>6.31</th>
+<th>10.83</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Level</td>
+<td>High</td>
+<td>Med</td>
+<td>High</td>
+<td>V.High</td>
+<td>Low</td>
+<td>Low</td>
+<td>V.High</td>
+<td>V.High</td>
+<td>V.Low</td>
+<td>High</td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>10.47</th>
+<th>10.64</th>
+<th>13.24</th>
+<th>7.09</th>
+<th>7.28</th>
+<th>13.44</th>
+<th>9.99</th>
+<th>8.09</th>
+<th>9.07</th>
+<th>6.30</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Level</td>
+<td>Med</td>
+<td>Med</td>
+<td>High</td>
+<td>V.Low</td>
+<td>V.Low</td>
+<td>V.High</td>
+<td>Med</td>
+<td>Low</td>
+<td>Low</td>
+<td>V.Low</td>
+</tr>
+</tbody></table></div>
+<p><em>For comparison — equal-width:</em> width <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><mn>16.74</mn><mo>−</mo><mn>6.30</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>2.088</mn></mrow><annotation encoding="application/x-tex">=(16.74-6.30)/5=2.088</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">16.74</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">6.30</span><span class="mclose">)</span><span class="mord">/5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2.088</span></span></span></span> → bins [6.30, 8.388) has 7 values, [8.388, 10.476) 4, [10.476, 12.564) 3, [12.564, 14.652) 4, [14.652, 16.74] 2 → unbalanced, which is why frequency-based binning is preferred.</p>
+<h3 id="s-5-2"><a class="anchor" href="#s-5-2" aria-label="Link to this section">#</a>5.2 ★ Standardize the values (Assignment 2 Q2, Set A, Cosmos TT)</h3>
+<p><strong>Data (n = 20):</strong> 46.93, 138.07, 64.77, 51.46, 15.38, 15.37, 11.32, 223.21, 120.23, 19.85, 19.80, 12.39, 55.79, 86.31, 3.99, 101.51, 30.71, 94.28, 102.39, 18.04</p>
+<p><strong>Formula:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover></mrow><mi>s</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">z_i=\dfrac{x_i-\bar x}{s}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.9463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">s</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>, where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\bar x=\dfrac{\sum x_i}{n}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5678em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msqrt><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle></msqrt></mrow><annotation encoding="application/x-tex">s=\sqrt{\dfrac{\sum (x_i-\bar x)^2}{n-1}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.44em;vertical-align:-0.7941em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6459em;"><span class="svg-align" style="top:-4.4em;"><span class="pstrut" style="height:4.4em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.6059em;"><span class="pstrut" style="height:4.4em;"></span><span class="hide-tail" style="min-width:1.02em;height:2.48em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="2.48em" viewBox="0 0 400000 2592" preserveAspectRatio="xMinYMin slice"><path d="M424,2478
+c-1.3,-0.7,-38.5,-172,-111.5,-514c-73,-342,-109.8,-513.3,-110.5,-514
+c0,-2,-10.7,14.3,-32,49c-4.7,7.3,-9.8,15.7,-15.5,25c-5.7,9.3,-9.8,16,-12.5,20
+s-5,7,-5,7c-4,-3.3,-8.3,-7.7,-13,-13s-13,-13,-13,-13s76,-122,76,-122s77,-121,77,-121
+s209,968,209,968c0,-2,84.7,-361.7,254,-1079c169.3,-717.3,254.7,-1077.7,256,-1081
+l0 -0c4,-6.7,10,-10,18,-10 H400000
+v40H1014.6
+s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
+c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2z M1001 80
+h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7941em;"><span></span></span></span></span></span></span></span></span></p>
+<p><strong>Step 1 – mean:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mn>1231.80</mn></mrow><annotation encoding="application/x-tex">\sum x_i=1231.80</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1231.80</span></span></span></span> → <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mn>1231.80</mn><mi mathvariant="normal">/</mi><mn>20</mn><mo>=</mo><mn>61.59</mn></mrow><annotation encoding="application/x-tex">\bar x = 1231.80/20 = 61.59</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5678em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1231.80/20</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">61.59</span></span></span></span></p>
+<p><strong>Step 2 – deviations &amp; squares:</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">x_i-\bar x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5678em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span></th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x_i-\bar x)^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">z_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>46.93</td>
+<td>−14.66</td>
+<td>214.92</td>
+<td><strong>−0.262</strong></td>
+</tr>
+<tr>
+<td>138.07</td>
+<td>76.48</td>
+<td>5849.19</td>
+<td><strong>1.366</strong></td>
+</tr>
+<tr>
+<td>64.77</td>
+<td>3.18</td>
+<td>10.11</td>
+<td><strong>0.057</strong></td>
+</tr>
+<tr>
+<td>51.46</td>
+<td>−10.13</td>
+<td>102.62</td>
+<td><strong>−0.181</strong></td>
+</tr>
+<tr>
+<td>15.38</td>
+<td>−46.21</td>
+<td>2135.36</td>
+<td><strong>−0.825</strong></td>
+</tr>
+<tr>
+<td>15.37</td>
+<td>−46.22</td>
+<td>2136.29</td>
+<td><strong>−0.825</strong></td>
+</tr>
+<tr>
+<td>11.32</td>
+<td>−50.27</td>
+<td>2527.07</td>
+<td><strong>−0.898</strong></td>
+</tr>
+<tr>
+<td>223.21</td>
+<td>161.62</td>
+<td>26121.02</td>
+<td><strong>2.886</strong></td>
+</tr>
+<tr>
+<td>120.23</td>
+<td>58.64</td>
+<td>3438.65</td>
+<td><strong>1.047</strong></td>
+</tr>
+<tr>
+<td>19.85</td>
+<td>−41.74</td>
+<td>1742.23</td>
+<td><strong>−0.745</strong></td>
+</tr>
+<tr>
+<td>19.80</td>
+<td>−41.79</td>
+<td>1746.40</td>
+<td><strong>−0.746</strong></td>
+</tr>
+<tr>
+<td>12.39</td>
+<td>−49.20</td>
+<td>2420.64</td>
+<td><strong>−0.879</strong></td>
+</tr>
+<tr>
+<td>55.79</td>
+<td>−5.80</td>
+<td>33.64</td>
+<td><strong>−0.104</strong></td>
+</tr>
+<tr>
+<td>86.31</td>
+<td>24.72</td>
+<td>611.08</td>
+<td><strong>0.441</strong></td>
+</tr>
+<tr>
+<td>3.99</td>
+<td>−57.60</td>
+<td>3317.76</td>
+<td><strong>−1.029</strong></td>
+</tr>
+<tr>
+<td>101.51</td>
+<td>39.92</td>
+<td>1593.61</td>
+<td><strong>0.713</strong></td>
+</tr>
+<tr>
+<td>30.71</td>
+<td>−30.88</td>
+<td>953.57</td>
+<td><strong>−0.551</strong></td>
+</tr>
+<tr>
+<td>94.28</td>
+<td>32.69</td>
+<td>1068.64</td>
+<td><strong>0.584</strong></td>
+</tr>
+<tr>
+<td>102.39</td>
+<td>40.80</td>
+<td>1664.64</td>
+<td><strong>0.729</strong></td>
+</tr>
+<tr>
+<td>18.04</td>
+<td>−43.55</td>
+<td>1896.60</td>
+<td><strong>−0.778</strong></td>
+</tr>
+<tr>
+<td><strong>Σ</strong></td>
+<td>0</td>
+<td><strong>59584.04</strong></td>
+<td>≈ 0</td>
+</tr>
+</tbody></table></div>
+<p><strong>Step 3 – SD:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msqrt><mrow><mn>59584.04</mn><mi mathvariant="normal">/</mi><mn>19</mn></mrow></msqrt><mo>=</mo><msqrt><mn>3136.0</mn></msqrt><mo>=</mo><mn mathvariant="bold">56.0</mn></mrow><annotation encoding="application/x-tex">s=\sqrt{59584.04/19}=\sqrt{3136.0}=\mathbf{56.0}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.305em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mord">59584.04/19</span></span></span><span style="top:-2.895em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.305em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3136.0</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathbf">56.0</span></span></span></span></span></p>
+<p><strong>Step 4 – z:</strong> e.g. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo stretchy="false">(</mo><mn>46.93</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>46.93</mn><mo>−</mo><mn>61.59</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>56</mn><mo>=</mo><mo>−</mo><mn>0.262</mn></mrow><annotation encoding="application/x-tex">z(46.93)=(46.93-61.59)/56=-0.262</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mopen">(</span><span class="mord">46.93</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">46.93</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">61.59</span><span class="mclose">)</span><span class="mord">/56</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.262</span></span></span></span>; <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo stretchy="false">(</mo><mn>223.21</mn><mo stretchy="false">)</mo><mo>=</mo><mn>161.62</mn><mi mathvariant="normal">/</mi><mn>56</mn><mo>=</mo><mn>2.886</mn></mrow><annotation encoding="application/x-tex">z(223.21)=161.62/56=2.886</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mopen">(</span><span class="mord">223.21</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">161.62/56</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2.886</span></span></span></span>.</p>
+<p><strong>Interpretation:</strong> standardized values have mean 0 and SD 1; 223.21 is ≈ 2.9 SD above the mean (a possible outlier), 3.99 is ≈ 1 SD below.</p>
+<blockquote class="callout note">
+<p>If you use the population SD (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><msqrt><mrow><mn>59584.04</mn><mi mathvariant="normal">/</mi><mn>20</mn></mrow></msqrt><mo>=</mo><mn>54.58</mn></mrow><annotation encoding="application/x-tex">\sigma=\sqrt{59584.04/20}=54.58</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.305em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mord">59584.04/20</span></span></span><span style="top:-2.895em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.305em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">54.58</span></span></span></span>) the z-values are slightly larger in magnitude (e.g., 223.21 → 2.961). Both are accepted if you state the formula; the clean value 56.0 shows the question was set with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
+</blockquote>
+<h3 id="s-5-3"><a class="anchor" href="#s-5-3" aria-label="Link to this section">#</a>5.3 Standardize (PU 2025 Spring Q1b, 8 marks)</h3>
+<p><strong>Data (n = 10):</strong> 32.15, 87.49, 59.60, 41.78, 12.04, 18.67, 93, 190.54, 101.22, 24.88</p>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>x</mi><mo>=</mo><mn>661.37</mn></mrow><annotation encoding="application/x-tex">\sum x=661.37</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">661.37</span></span></span></span> → <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mn>66.137</mn></mrow><annotation encoding="application/x-tex">\bar x=66.137</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5678em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">66.137</span></span></span></span>; <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>26557.35</mn></mrow><annotation encoding="application/x-tex">\sum(x-\bar x)^2=26557.35</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">26557.35</span></span></span></span>; <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msqrt><mrow><mn>26557.35</mn><mi mathvariant="normal">/</mi><mn>9</mn></mrow></msqrt><mo>=</mo><mn>54.32</mn></mrow><annotation encoding="application/x-tex">s=\sqrt{26557.35/9}=54.32</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.305em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mord">26557.35/9</span></span></span><span style="top:-2.895em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.305em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">54.32</span></span></span></span> (population <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>51.53</mn></mrow><annotation encoding="application/x-tex">\sigma=51.53</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">51.53</span></span></span></span>)</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">x-\bar x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5678em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span></th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x-\bar x)^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> (using s = 54.32)</th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> (using σ = 51.53)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>32.15</td>
+<td>−33.987</td>
+<td>1155.12</td>
+<td>−0.626</td>
+<td>−0.660</td>
+</tr>
+<tr>
+<td>87.49</td>
+<td>21.353</td>
+<td>455.95</td>
+<td>0.393</td>
+<td>0.414</td>
+</tr>
+<tr>
+<td>59.60</td>
+<td>−6.537</td>
+<td>42.73</td>
+<td>−0.120</td>
+<td>−0.127</td>
+</tr>
+<tr>
+<td>41.78</td>
+<td>−24.357</td>
+<td>593.26</td>
+<td>−0.448</td>
+<td>−0.473</td>
+</tr>
+<tr>
+<td>12.04</td>
+<td>−54.097</td>
+<td>2926.49</td>
+<td>−0.996</td>
+<td>−1.050</td>
+</tr>
+<tr>
+<td>18.67</td>
+<td>−47.467</td>
+<td>2253.12</td>
+<td>−0.874</td>
+<td>−0.921</td>
+</tr>
+<tr>
+<td>93.00</td>
+<td>26.863</td>
+<td>721.62</td>
+<td>0.495</td>
+<td>0.521</td>
+</tr>
+<tr>
+<td>190.54</td>
+<td>124.403</td>
+<td>15476.11</td>
+<td>2.290</td>
+<td>2.414</td>
+</tr>
+<tr>
+<td>101.22</td>
+<td>35.083</td>
+<td>1230.82</td>
+<td>0.646</td>
+<td>0.681</td>
+</tr>
+<tr>
+<td>24.88</td>
+<td>−41.257</td>
+<td>1702.14</td>
+<td>−0.759</td>
+<td>−0.801</td>
+</tr>
+</tbody></table></div>
+<blockquote class="callout warn">
+<p>⚠️ In the printed paper the 7th value is unclear: it may be <strong>93</strong> or <strong>9.31</strong>. Most solutions use <strong>9.31</strong>, so that is most likely the real value. With <strong>9.31</strong>: Σx = 577.68, mean = 57.768, Σ(x−μ)² = 28364.63, σ = √(28364.63/10) = 53.26, giving z = −0.48, 0.56, 0.03, −0.30, −0.86, −0.73, −0.91, 2.49, 0.82, −0.62 (population σ). With the sample SD s = 56.14 you get z = −0.46, 0.53, 0.03, −0.28, −0.81, −0.70, −0.86, 2.37, 0.77, −0.59. Use whichever value your question paper shows; the method is identical.</p>
+</blockquote>
+<h3 id="s-5-4"><a class="anchor" href="#s-5-4" aria-label="Link to this section">#</a>5.4 Practice — unit-scale and min–max the same data</h3>
+<p>For the 10 values above: max = 190.54, min = 12.04.</p>
+<ul>
+<li>Unit scaling: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32.15</mn><mi mathvariant="normal">/</mi><mn>190.54</mn><mo>=</mo><mn>0.169</mn></mrow><annotation encoding="application/x-tex">32.15/190.54=0.169</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">32.15/190.54</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.169</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>190.54</mn><mi mathvariant="normal">/</mi><mn>190.54</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">190.54/190.54=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">190.54/190.54</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12.04</mn><mi mathvariant="normal">/</mi><mn>190.54</mn><mo>=</mo><mn>0.063</mn></mrow><annotation encoding="application/x-tex">12.04/190.54=0.063</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">12.04/190.54</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.063</span></span></span></span> …</li>
+<li>Min–max: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>32.15</mn><mo>−</mo><mn>12.04</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>190.54</mn><mo>−</mo><mn>12.04</mn><mo stretchy="false">)</mo><mo>=</mo><mn>20.11</mn><mi mathvariant="normal">/</mi><mn>178.5</mn><mo>=</mo><mn>0.113</mn></mrow><annotation encoding="application/x-tex">(32.15-12.04)/(190.54-12.04)=20.11/178.5=0.113</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">32.15</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">12.04</span><span class="mclose">)</span><span class="mord">/</span><span class="mopen">(</span><span class="mord">190.54</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">12.04</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20.11/178.5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.113</span></span></span></span>; 12.04 → 0; 190.54 → 1.</li>
+</ul>
+<hr>
+<h2 id="s-6"><a class="anchor" href="#s-6" aria-label="Link to this section">#</a>6. Application / Design Questions</h2>
+<h3 id="s-6-1"><a class="anchor" href="#s-6-1" aria-label="Link to this section">#</a>6.1 Cleaning &amp; transforming a heterogeneous retail dataset (Set B 1b, 8 marks)</h3>
+<p><em>Scenario:</em> customer records with missing values and duplicates; data in <strong>JSON, text files, Excel</strong>; plus third-party user details &amp; behavioural data.</p>
+<figure class="diagram"><pre class="mermaid">flowchart TB
+    J[JSON orders] --&gt; P[1 · Parse &amp; load into&lt;br/&gt;common tabular format&lt;br/&gt;pandas read_json / read_excel / regex for text]
+    X[Excel customer sheets] --&gt; P
+    T[Text logs] --&gt; P
+    TP[3rd-party user &amp; behaviour data] --&gt; P
+    P --&gt; S[2 · Schema matching&lt;br/&gt;Cust_ID = CustomerNo, unify types, units, dates]
+    S --&gt; E[3 · Entity resolution &amp; dedup&lt;br/&gt;exact key + fuzzy name/phone match]
+    E --&gt; C[4 · Conflict resolution&lt;br/&gt;source priority, latest value]
+    C --&gt; M[5 · Missing values&lt;br/&gt;drop if few; median for numeric;&lt;br/&gt;mode for categorical; KNN/regression]
+    M --&gt; O[6 · Outliers &amp; noise&lt;br/&gt;IQR / z-score, binning]
+    O --&gt; TR[7 · Transform&lt;br/&gt;scale, encode, aggregate, new features]
+    TR --&gt; D[8 · Discretize&lt;br/&gt;age, income, spend into quintiles]
+    D --&gt; V[9 · Validate &amp; load to warehouse]
+</pre></figure>
+<p>Key points to write:</p>
+<ol>
+<li><strong>Combine heterogeneous sources:</strong> parse each format into a DataFrame; standardise column names (schema mapping table), data types, date formats, currency; join on a common key (customer ID, e-mail/phone for 3rd-party data) using left/outer joins; ETL into a warehouse.</li>
+<li><strong>Duplicates:</strong> exact duplicates via primary key; near-duplicates via fuzzy matching (Levenshtein on names, normalised phone numbers); keep most complete/most recent record.</li>
+<li><strong>Missing data:</strong> quantify % missing per column; drop columns with very high missingness; impute numeric with median (robust), categorical with mode or &quot;Unknown&quot;, or predict with KNN/regression; add a &quot;was_missing&quot; flag.</li>
+<li><strong>Conflicts:</strong> priority to internal system over third-party; latest timestamp wins.</li>
+<li><strong>Transformation:</strong> z-score/min–max scaling, one-hot encoding of categories, aggregation (purchases per month), new features (recency, frequency, monetary value).</li>
+<li><strong>Discretization:</strong> equal-frequency bins of age, income, spending (e.g., quintiles) for segmentation/cross-tabulation.</li>
+<li><strong>Validation:</strong> summary statistics before/after, row counts, domain checks.</li>
+</ol>
+<h3 id="s-6-2"><a class="anchor" href="#s-6-2" aria-label="Link to this section">#</a>6.2 End-to-end pipeline using all five units (Set C 1a)</h3>
+<p>Sales (numeric), product category (categorical), promotional periods (time series):</p>
+<ol>
+<li><strong>Unit 1:</strong> integrate sources; clean missing/duplicate sales; standardize sales; discretize sales into quintiles; encode categories.</li>
+<li><strong>Unit 2:</strong> histograms of sales (normal? power law?), bar plot of categories (Zipf?), correlation (Pearson for numeric, χ² cross-tab for category vs sales-level), t-test promo vs non-promo sales.</li>
+<li><strong>Unit 3:</strong> multiple regression of sales on price, advertising, promo; check R², adjusted R², VIF; kernel regression for non-linear effects; PCA on many numeric features.</li>
+<li><strong>Unit 4:</strong> decision tree/logistic regression for &quot;high sales: yes/no&quot;; permutation importance &amp; PDPs; k-means customer/product segments.</li>
+<li><strong>Unit 5:</strong> check stationarity, fit ARIMA (choose lags by AIC/BIC) to forecast sales; Granger test whether promotions &quot;predict&quot; sales; DAG for confounders (season → promo &amp; sales).</li>
+<li><strong>Insights:</strong> which categories respond to promos, optimal timing, stock planning.</li>
+</ol>
+<hr>
+<h2 id="s-7"><a class="anchor" href="#s-7" aria-label="Link to this section">#</a>7. Quick Revision Sheet</h2>
+<ul>
+<li><strong>KDD</strong> = cleaning → integration → selection → transformation → <strong>mining</strong> → evaluation → presentation (iterative). Data mining ⊂ KDD.</li>
+<li>Interesting pattern = <strong>understandable, valid, useful, novel</strong>.</li>
+<li><strong>Structured</strong> (schema, SQL, tables) vs <strong>unstructured</strong> (no schema, NLP/CV, ~80 % of data) vs <strong>semi-structured</strong> (JSON/XML tags).</li>
+<li>Preprocessing = cleaning, integration, transformation, discretization (+ reduction). GIGO.</li>
+<li>Missing values: delete, manual, constant, mean/median/mode, most probable (regression/KNN), interpolation, multiple imputation.</li>
+<li>Noise: binning, regression, clustering, moving average. Outliers: z &gt; 3, IQR fences.</li>
+<li>Integration issues: schema, entity identification, redundancy (use correlation/χ²), value conflicts.</li>
+<li>Scaling: min–max <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>x</mi><mo>−</mo><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>max</mi><mo>⁡</mo><mo>−</mo><mi>min</mi><mo>⁡</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{x-\min}{\max-\min}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2648em;vertical-align:-0.4033em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8615em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mtight">−</span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mbin mtight">−</span><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4033em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>, unit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>x</mi><mi>max</mi><mo>⁡</mo></mfrac></mrow><annotation encoding="application/x-tex">\frac{x}{\max}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0404em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6954em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>, z-score <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{x-\mu}{\sigma}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1994em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8544em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">σ</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.4461em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight">μ</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>, decimal <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>x</mi><msup><mn>10</mn><mi>j</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{x}{10^j}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0404em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6954em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mord mtight"><span class="mord mtight">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7571em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>.</li>
+<li>Discretization: equal-width <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mrow><mi>max</mi><mo>⁡</mo><mo>−</mo><mi>min</mi><mo>⁡</mo></mrow><mi>k</mi></mfrac></mrow><annotation encoding="application/x-tex">w=\frac{\max-\min}{k}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2065em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8615em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mtight">−</span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>, equal-frequency (terciles, quartiles, quintiles, deciles), cluster, entropy, ChiMerge.</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Chapter navigation">
+      <a class="pager-link prev" href="start-here.html"><span class="dir">← Previous</span><span class="ttl">Course Map, Formula Sheet &amp; Revision Plan</span></a>
+      <a class="pager-link next" href="chapter-2.html"><span class="dir">Next →</span><span class="ttl">Statistical Foundation</span></a>
+    </nav>
+    <footer class="site-footer">
+  <p>Notes for bachelor students · Nabin Khadka · <a href="../">nabinkhadka.github.io</a></p>
+</footer>
+  </main>
+</div>
+<button class="to-top" id="to-top" aria-label="Back to top" hidden>↑</button>
+<script src="assets/app.js" defer></script>
+<script type="module">window.DSN_MERMAID="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";</script><script type="module" src="assets/diagrams.js"></script>
+</body>
+</html>
