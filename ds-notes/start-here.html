@@ -106,7 +106,7 @@
 </tbody></table></div>
 <hr>
 
-<figure class="diagram"><pre class="mermaid">graph LR
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">graph LR
   U1[&quot;Unit 1&lt;br/&gt;Pipeline / KDD&lt;br/&gt;Preprocessing&quot;] --&gt; U2[&quot;Unit 2&lt;br/&gt;Distributions&lt;br/&gt;Correlation&lt;br/&gt;Significance&quot;]
   U2 --&gt; U3[&quot;Unit 3&lt;br/&gt;Numeric data:&lt;br/&gt;Regression, N-W, PCA&quot;]
   U2 --&gt; U4[&quot;Unit 4&lt;br/&gt;Categorical / mixed:&lt;br/&gt;Trees, Logistic, K-means&quot;]
@@ -114,8 +114,8 @@
   U4 --&gt; U5
   U3 -. &quot;PCA vs K-means&quot; .- U4
   U2 -. &quot;correlation ≠ causation&quot; .- U5
-</pre></figure>
-<figure class="diagram"><pre class="mermaid">flowchart TD
+</pre></div></figure>
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart TD
   Q{What is the target / goal?} --&gt;|numeric Y| R{Linear relation?}
   R --&gt;|yes| OLS[&quot;Multiple linear regression (OLS)&lt;br/&gt;check R², adj R², VIF&quot;]
   R --&gt;|no / unknown| NW[&quot;Nadaraya–Watson kernel regression&quot;]
@@ -126,7 +126,7 @@
   Q --&gt;|no Y: reduce many correlated X| PCA[PCA]
   Q --&gt;|data ordered in time| TS[&quot;ARMA / ARIMA (stationarity first!)&quot;]
   Q --&gt;|does X cause Y?| CA[&quot;RCT / DAG / Granger (predictive only)&quot;]
-</pre></figure>
+</pre></div></figure>
 </section>
 <section class="step" data-step="errata-mistakes-found-in-college-notes-corrected-in-these-fi" aria-labelledby="errata-mistakes-found-in-college-notes-corrected-in-these-fi"><h2 id="errata-mistakes-found-in-college-notes-corrected-in-these-fi"><a class="anchor" href="#errata-mistakes-found-in-college-notes-corrected-in-these-fi" aria-label="Link to this section">#</a>⚠️ Errata: mistakes found in college notes (corrected in these files)</h2>
 <div class="table-wrap" tabindex="0"><table>

@@ -183,7 +183,7 @@
 </section>
 <section class="step" data-step="s-1" aria-labelledby="s-1"><h2 id="s-1"><a class="anchor" href="#s-1" aria-label="Link to this section">#</a>1. Types of Variables (2.1)</h2>
 <p>A <strong>variable</strong> is a characteristic of an object, event or person that can take different values from one observation to the next (height, gender, marks…). In a dataset, rows are <strong>observations</strong> and columns are <strong>variables (features)</strong>.</p>
-<figure class="diagram"><pre class="mermaid">flowchart TB
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart TB
     V[Variable] --&gt; N[&quot;Numeric / Quantitative&lt;br/&gt;(numbers, arithmetic makes sense)&quot;]
     V --&gt; C[&quot;Categorical / Qualitative&lt;br/&gt;(labels / groups)&quot;]
     N --&gt; D[&quot;Discrete&lt;br/&gt;countable: 0,1,2…&lt;br/&gt;no. of students, defects&quot;]
@@ -191,7 +191,7 @@
     C --&gt; NO[&quot;Nominal&lt;br/&gt;no order&lt;br/&gt;gender, blood group, district&quot;]
     C --&gt; OR[&quot;Ordinal&lt;br/&gt;natural order&lt;br/&gt;grade, satisfaction, education level&quot;]
     NO --&gt; B[&quot;Binary / dichotomous&lt;br/&gt;(two categories: yes/no, pass/fail)&quot;]
-</pre></figure>
+</pre></div></figure>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -1026,9 +1026,9 @@ A distribution is <strong>heavy-tailed</strong> if its tail decays <strong>more 
 <td><strong>3.2 × 10⁻²</strong></td>
 </tr>
 </tbody></table></div>
-<figure class="diagram"><pre class="mermaid">flowchart LR
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart LR
     A[&quot;Normal tail&lt;br/&gt;e^(-x²): vanishes almost instantly&quot;] --&gt; B[&quot;Exponential tail&lt;br/&gt;e^(-λx): decays steadily&quot;] --&gt; C[&quot;Power-law tail&lt;br/&gt;x^(-α): decays slowly → HEAVY TAIL&quot;]
-</pre></figure>
+</pre></div></figure>
 <p><strong>Consequence (earthquake example, EEC):</strong> if earthquake magnitudes were normal, a huge quake would be practically impossible; if exponential, somewhat more likely; in reality they follow a power law, so <strong>big, shocking events really do happen</strong> (also stock-market crashes, pandemics, blackouts). Models that assume normality <strong>underestimate risk</strong>.</p>
 <p><em>Numerical example (PEC):</em> city size with α = 2, P(x) ∝ 1/x² → sizes 1, 2, 3, 4, 5 have relative probabilities 1, 0.25, 0.111, 0.0625, 0.04, so small cities are very common and large cities rare.</p>
 <p><strong>Cautions (NCIT/NEC):</strong> not every heavy tail is a power law (a lognormal can look similar); you need lots of data; estimate α by <strong>maximum likelihood</strong>, not by eyeballing the log–log slope; confirm with a K–S test.</p>
@@ -1410,7 +1410,7 @@ s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,1
 <li><strong>Odds ratio</strong> (2×2)</li>
 </ul>
 <h3 id="s-4-2"><a class="anchor" href="#s-4-2" aria-label="Link to this section">#</a>4.2 Chi-squared test of independence ★</h3>
-<figure class="diagram"><pre class="mermaid">flowchart TB
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart TB
     A[&quot;1 · H0: variables independent (no association)&lt;br/&gt;H1: associated&quot;] --&gt; B[&quot;2 · Choose α (e.g., 0.05)&quot;]
     B --&gt; C[&quot;3 · Expected counts:&lt;br/&gt;E_ij = (row total × column total) / grand total&quot;]
     C --&gt; D[&quot;4 · χ² = Σ (O − E)² / E over all cells&quot;]
@@ -1418,7 +1418,7 @@ s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,1
     E --&gt; F{&quot;χ² &gt; critical?&lt;br/&gt;(or p &lt; α)&quot;}
     F --&gt;|Yes| G[Reject H0 → variables are associated/correlated]
     F --&gt;|No| H[Fail to reject H0 → no evidence of association]
-</pre></figure>
+</pre></div></figure>
 <p><strong>Assumptions:</strong> independent observations, counts (not %), expected count ≥ 5 in (most) cells, otherwise use Fisher&#39;s exact test.</p>
 <p><strong>Worked example 1 (EEC) — smoking vs exercise:</strong></p>
 <div class="table-wrap" tabindex="0"><table>
@@ -1460,7 +1460,7 @@ s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,1
 </ul>
 <h3 id="s-4-3"><a class="anchor" href="#s-4-3" aria-label="Link to this section">#</a>4.3 Numeric vs categorical (2.3.3)</h3>
 <p>We cannot use Pearson directly because one variable isn&#39;t numeric. Instead, <strong>compare the numeric variable&#39;s distribution across categories</strong>.</p>
-<figure class="diagram"><pre class="mermaid">flowchart TB
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart TB
     Q{Categorical variable has…} --&gt;|2 categories| A[&quot;Difference of means + t-test&lt;br/&gt;or point-biserial correlation r_pb&quot;]
     Q --&gt;|3+ categories| B[&quot;One-way ANOVA (F-test), effect size η²&quot;]
     Q --&gt;|ordinal| C[&quot;Spearman&#39;s ρ / Kendall&#39;s τ&quot;]
@@ -1468,7 +1468,7 @@ s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,1
     Q --&gt;|unequal variances| W[&quot;Welch&#39;s t / Welch&#39;s ANOVA&quot;]
     Q --&gt;|alternative| E[&quot;Discretize numeric → χ² test on cross-tab&quot;]
     Q --&gt;|visual| F[&quot;Side-by-side box plots&quot;]
-</pre></figure>
+</pre></div></figure>
 <p><strong>(a) Difference of means (PEC):</strong> marks for group study 72, 80, 65, 78 (mean 73.75) vs self study 60, 55, 58, 62 (mean 58.75). The big gap suggests marks depend on study method; confirm with a t-test.</p>
 <p><strong>(b) Point-biserial correlation</strong> (binary × continuous; it&#39;s just Pearson&#39;s r with the binary variable coded 0/1):
 <div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mrow><mi>p</mi><mi>b</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>−</mo><msub><mi>M</mi><mn>0</mn></msub></mrow><msub><mi>s</mi><mi>n</mi></msub></mfrac><msqrt><mrow><mi>p</mi><mi>q</mi></mrow></msqrt><mspace width="1em"/><mtext>or equivalently</mtext><mspace width="1em"/><msub><mi>r</mi><mrow><mi>p</mi><mi>b</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>−</mo><msub><mi>M</mi><mn>0</mn></msub></mrow><mi>s</mi></mfrac><msqrt><mfrac><mrow><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>0</mn></msub></mrow><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">r_{pb}=\frac{M_1-M_0}{s_n}\sqrt{pq}\quad\text{or equivalently}\quad r_{pb}=\frac{M_1-M_0}{s}\sqrt{\frac{n_1n_0}{n(n-1)}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal" style="margin-right:0.0359em;">pq</span></span></span><span style="top:-2.7119em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
@@ -1636,14 +1636,14 @@ Types: one-way (one factor), two-way (two factors + interaction, e.g., diet and 
 <h3 id="s-5-1"><a class="anchor" href="#s-5-1" aria-label="Link to this section">#</a>5.1 The idea</h3>
 <p><strong>Statistical significance</strong> tells us how <strong>reliable</strong> an inference from sample data is, i.e., whether an observed effect (difference, correlation) is likely <strong>real</strong> or could easily be due to <strong>random chance</strong> (sampling variation). It can only be judged <strong>by assuming a hypothesis is true</strong> (the null hypothesis) and checking whether the data are consistent with it. Larger samples → more reliable estimates.</p>
 <p><em>EEC example:</em> survey 100 people (50 male, 50 female) about liking buff momo. Is the gender difference real? Assume H₀: both genders have the same preference, then test whether the data are consistent with H₀.</p>
-<figure class="diagram"><pre class="mermaid">flowchart LR
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart LR
     A[&quot;State H0 (no effect)&lt;br/&gt;and H1&quot;] --&gt; B[&quot;Choose α&lt;br/&gt;(0.05, 0.01)&quot;]
     B --&gt; C[&quot;Compute test statistic&lt;br/&gt;t, z, χ², F&quot;]
     C --&gt; D[&quot;Find p-value or&lt;br/&gt;critical value&quot;]
     D --&gt; E{&quot;p ≤ α or&lt;br/&gt;|stat| &gt; critical?&quot;}
     E --&gt;|yes| F[&quot;Reject H0&lt;br/&gt;statistically significant&quot;]
     E --&gt;|no| G[&quot;Fail to reject H0&lt;br/&gt;not significant&quot;]
-</pre></figure>
+</pre></div></figure>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>

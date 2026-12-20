@@ -78,7 +78,7 @@ function renderMarkdown(md) {
   // mermaid blocks
   html = html.replace(
     /<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g,
-    (_, src) => `<figure class="diagram"><pre class="mermaid">${src}</pre></figure>`
+    (_, src) => `<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">${src}</pre></div></figure>`
   );
   // plain code / ascii art
   html = html.replace(/<pre><code(?: class="language-(\w+)")?>/g, (_, lang) =>

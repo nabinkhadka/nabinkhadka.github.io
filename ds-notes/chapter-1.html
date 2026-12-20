@@ -180,11 +180,11 @@
 <td>&quot;A 20°C room is comfortable for humans&quot;</td>
 </tr>
 </tbody></table></div>
-<figure class="diagram"><pre class="mermaid">flowchart LR
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart LR
     D[Data&lt;br/&gt;raw facts] --&gt;|organise + context| I[Information]
     I --&gt;|interpret + patterns| K[Knowledge]
     K --&gt;|apply| W[Decisions / Wisdom]
-</pre></figure>
+</pre></div></figure>
 <p>Data may be <strong>quantitative</strong> (numbers, measurements) or <strong>qualitative</strong> (labels, text).</p>
 <h3 id="s-1-2"><a class="anchor" href="#s-1-2" aria-label="Link to this section">#</a>1.2 Data Science, Data Analysis, Data Mining, AI, ML</h3>
 <ul>
@@ -229,14 +229,14 @@
 <td>Bridge between AI and Data Science</td>
 </tr>
 </tbody></table></div>
-<figure class="diagram"><pre class="mermaid">flowchart TB
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart TB
     subgraph DS[Data Science]
       ST[Statistics] --- ML[Machine Learning]
       ML --- DK[Domain knowledge]
       CS[Computer science] --- ML
     end
     AI[Artificial Intelligence] --- ML
-</pre></figure>
+</pre></div></figure>
 <h3 id="s-1-3"><a class="anchor" href="#s-1-3" aria-label="Link to this section">#</a>1.3 Significance and Applications of Data Analysis</h3>
 <p><strong>Significance:</strong> (a) informed, data-driven decision making; (b) identification of patterns &amp; trends; (c) problem solving (root-cause analysis); (d) prediction &amp; forecasting; (e) efficiency &amp; optimisation.</p>
 <p><strong>Applications:</strong></p>
@@ -283,13 +283,13 @@
 <blockquote class="callout note">
 <p>Analogy: like a water pipeline — raw water (data) flows through filters (cleaning), treatment (transformation) and taps (dashboards) to become usable.</p>
 </blockquote>
-<figure class="diagram"><pre class="mermaid">flowchart LR
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart LR
     A[Data sources&lt;br/&gt;DBs, sensors, APIs, logs] --&gt; B[Ingestion&lt;br/&gt;Kafka, scripts]
     B --&gt; C[Storage&lt;br/&gt;SQL, Hadoop, cloud]
     C --&gt; D[Processing&lt;br/&gt;clean, integrate, transform&lt;br/&gt;Pandas, Spark]
     D --&gt; E[Analytics / ML&lt;br/&gt;Python, R, scikit-learn]
     E --&gt; F[Visualisation / Reporting&lt;br/&gt;Power BI, Tableau, Matplotlib]
-</pre></figure>
+</pre></div></figure>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -336,7 +336,7 @@
 <h3 id="s-2-1"><a class="anchor" href="#s-2-1" aria-label="Link to this section">#</a>2.1 Definition</h3>
 <p><strong>KDD</strong> is the overall, <strong>iterative</strong> process of discovering <strong>valid, novel, potentially useful and ultimately understandable</strong> patterns from large volumes of data, i.e. converting <strong>raw data → knowledge</strong>. <strong>Data mining is only one step</strong> of KDD (many people wrongly treat them as synonyms).</p>
 <h3 id="s-2-2"><a class="anchor" href="#s-2-2" aria-label="Link to this section">#</a>2.2 Steps of KDD (Han &amp; Kamber — 7 steps, used by EEC, NAST, PEC)</h3>
-<figure class="diagram"><pre class="mermaid">flowchart LR
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart LR
     DB[(Databases /&lt;br/&gt;flat files)] --&gt; C1[1 · Data cleaning]
     C1 --&gt; C2[2 · Data integration]
     C2 --&gt; W[(Data warehouse)]
@@ -346,7 +346,7 @@
     M --&gt; P[6 · Pattern evaluation]
     P --&gt; K[7 · Knowledge presentation]
     K -.feedback / iterate.-&gt; C1
-</pre></figure>
+</pre></div></figure>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -543,11 +543,11 @@
 <li><strong>Semi-structured data</strong> — no rigid table schema but contains <strong>tags/markers</strong> that separate elements: JSON, XML, HTML, log files, e-mail headers.</li>
 <li><strong>Mixed / multimodal data</strong> — combination (e.g., image + text + sensor readings).</li>
 </ul>
-<figure class="diagram"><pre class="mermaid">flowchart LR
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart LR
     S[Structured&lt;br/&gt;SQL tables, CSV, Excel] --- SS[Semi-structured&lt;br/&gt;JSON, XML, logs] --- U[Unstructured&lt;br/&gt;text, images, audio, video]
     S -.-&gt;|&quot;more organisation, easier analysis&quot;| S
     U -.-&gt;|&quot;richer, harder to analyse&quot;| U
-</pre></figure>
+</pre></div></figure>
 <p>Example of structured data:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -677,13 +677,13 @@
 <li>It takes <strong>60–80 %</strong> of a data scientist&#39;s project time</li>
 </ol>
 <p><strong>Challenges:</strong> missing &amp; noisy data, integration conflicts, high dimensionality (&quot;curse of dimensionality&quot;), time/resource intensive, subjective choice of technique, risk of over-cleaning (losing real information).</p>
-<figure class="diagram"><pre class="mermaid">flowchart LR
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart LR
     R[Raw data&lt;br/&gt;dirty, from many sources] --&gt; C[Data cleaning]
     C --&gt; I[Data integration]
     I --&gt; T[Data transformation]
     T --&gt; D[Discretization /&lt;br/&gt;Data reduction]
     D --&gt; Q[Quality data&lt;br/&gt;ready for mining]
-</pre></figure>
+</pre></div></figure>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -968,7 +968,7 @@
 </tr>
 </tbody></table></div>
 <p><strong>Tools:</strong> Pandas <code>merge()</code>/<code>concat()</code> (inner/outer/left/right joins), SQL joins, Talend, Informatica, Apache NiFi, SSIS, Kafka, Airflow, Hadoop.</p>
-<figure class="diagram"><pre class="mermaid">flowchart LR
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart LR
     A[CRM - SQL] --&gt; E[Extract]
     B[Sales - Excel] --&gt; E
     C[Web logs - JSON] --&gt; E
@@ -976,7 +976,7 @@
     E --&gt; T[Transform&lt;br/&gt;schema matching, units,&lt;br/&gt;dedupe, conflicts]
     T --&gt; L[Load]
     L --&gt; W[(Data warehouse /&lt;br/&gt;data lake)]
-</pre></figure>
+</pre></div></figure>
 <h3 id="s-4-4"><a class="anchor" href="#s-4-4" aria-label="Link to this section">#</a>4.4 Data Transformation (1.3.3)</h3>
 <p><strong>Why transform? (EEC preboard Q)</strong> — Raw data come in different <strong>scales, units and formats</strong>; many algorithms (k-means, KNN, PCA, gradient methods) need comparable scales, numeric inputs, or near-normal distributions.</p>
 <p><em>Realistic examples:</em></p>
@@ -1629,7 +1629,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <section class="step" data-step="s-6" aria-labelledby="s-6"><h2 id="s-6"><a class="anchor" href="#s-6" aria-label="Link to this section">#</a>6. Application / Design Questions</h2>
 <h3 id="s-6-1"><a class="anchor" href="#s-6-1" aria-label="Link to this section">#</a>6.1 Cleaning &amp; transforming a heterogeneous retail dataset (Set B 1b, 8 marks)</h3>
 <p><em>Scenario:</em> customer records with missing values and duplicates; data in <strong>JSON, text files, Excel</strong>; plus third-party user details &amp; behavioural data.</p>
-<figure class="diagram"><pre class="mermaid">flowchart TB
+<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">flowchart TB
     J[JSON orders] --&gt; P[1 · Parse &amp; load into&lt;br/&gt;common tabular format&lt;br/&gt;pandas read_json / read_excel / regex for text]
     X[Excel customer sheets] --&gt; P
     T[Text logs] --&gt; P
@@ -1642,7 +1642,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
     O --&gt; TR[7 · Transform&lt;br/&gt;scale, encode, aggregate, new features]
     TR --&gt; D[8 · Discretize&lt;br/&gt;age, income, spend into quintiles]
     D --&gt; V[9 · Validate &amp; load to warehouse]
-</pre></figure>
+</pre></div></figure>
 <p>Key points to write:</p>
 <ol>
 <li><strong>Combine heterogeneous sources:</strong> parse each format into a DataFrame; standardise column names (schema mapping table), data types, date formats, currency; join on a common key (customer ID, e-mail/phone for 3rd-party data) using left/outer joins; ETL into a warehouse.</li>

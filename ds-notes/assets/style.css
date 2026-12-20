@@ -215,13 +215,42 @@ td .katex { font-size: 1em; }
 
 /* diagrams */
 .diagram {
-  margin: 1.5rem 0; padding: 16px; overflow-x: auto;
+  position: relative;
+  margin: 1.5rem 0; padding: 44px 16px 16px;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
   text-align: center;
 }
 .diagram pre.mermaid { margin: 0; font: 0.82rem/1.4 var(--mono); color: var(--muted); white-space: pre-wrap; text-align: left; }
-.diagram pre.mermaid[data-processed] { text-align: center; white-space: normal; }
-.diagram svg { max-width: 100%; height: auto; }
+.diagram pre.mermaid[data-processed] { text-align: center; white-space: normal; cursor: zoom-in; }
+.diagram.scrolls pre.mermaid[data-processed] { text-align: left; }
+.diagram svg { display: inline-block; height: auto; }
+.diagram-expand {
+  position: absolute; top: 8px; right: 8px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 8px;
+  font: 500 0.8rem/1 var(--font); cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease;
+}
+.diagram-expand:hover { border-color: var(--sage); color: var(--sage-dark); }
+.diagram-expand svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.diagram-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.diagram-hint { display: none; position: absolute; top: 14px; left: 16px; font-size: 0.75rem; color: var(--muted); }
+.diagram.scrolls .diagram-hint { display: block; }
+
+/* full-screen diagram viewer */
+.dv { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: var(--bg); }
+.dv[hidden] { display: none; }
+.dv-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: var(--topbar-h); padding: 0 12px 0 16px; border-bottom: 1px solid var(--border); background: var(--surface);
+}
+.dv-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 0.95rem; }
+.dv-tools { display: flex; gap: 6px; flex: 0 0 auto; }
+.dv-tools .btn-icon { min-width: 40px; font-size: 1rem; }
+.dv-tools .dv-fit { font-size: 0.85rem; }
+.dv-stage { flex: 1; overflow: auto; padding: 16px; text-align: center; cursor: grab; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; }
+.dv-stage.grabbing { cursor: grabbing; user-select: none; }
+.dv-stage svg { display: inline-block; height: auto; background: var(--surface); border-radius: 10px; padding: 12px; box-sizing: content-box; }
+body.dv-open { overflow: hidden; }
 
 /* pager */
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
@@ -427,7 +456,7 @@ body.search-on { overflow: hidden; }
 
 /* ---------- print ---------- */
 @media print {
-  .topbar, .toc, .toc-backdrop, .pager, .to-top, .crumbs, .anchor, .progress-strip, .step-nav, .search-modal { display: none !important; }
+  .topbar, .toc, .toc-backdrop, .pager, .to-top, .crumbs, .anchor, .progress-strip, .step-nav, .search-modal, .diagram-expand, .dv { display: none !important; }
   .js .step:not(.active) { display: block; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .layout { display: block; }
