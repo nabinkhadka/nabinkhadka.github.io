@@ -346,4 +346,42 @@
       }
     });
   }
+
+  /* ---------- quick-check quizzes ---------- */
+  var RIGHT = ["Nailed it!", "Correct!", "Yes, exactly.", "Spot on!"];
+  var WRONG = ["Not quite.", "Nope, but close.", "Good guess, but no."];
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".quiz-opt");
+    if (btn) {
+      var q = btn.closest(".quiz-q");
+      if (q.classList.contains("answered")) return;
+      var right = btn.hasAttribute("data-right");
+      q.classList.add("answered", right ? "got-it" : "missed");
+      btn.classList.add("picked");
+      q.querySelectorAll(".quiz-opt").forEach(function (b) {
+        b.setAttribute("aria-disabled", "true");
+        if (b.hasAttribute("data-right")) b.classList.add("is-right");
+        else if (b === btn) b.classList.add("is-wrong");
+      });
+      var pool = right ? RIGHT : WRONG;
+      q.querySelector(".quiz-verdict").textContent = (right ? "✓ " : "✗ ") + pool[Math.floor(Math.random() * pool.length)] + " ";
+      if (!q.querySelector(".quiz-retry")) {
+        var r = document.createElement("button");
+        r.type = "button"; r.className = "quiz-retry"; r.textContent = "Try again";
+        q.querySelector(".quiz-why").appendChild(r);
+      }
+      return;
+    }
+    var retry = e.target.closest(".quiz-retry");
+    if (retry) {
+      var qq = retry.closest(".quiz-q");
+      qq.classList.remove("answered", "got-it", "missed");
+      qq.querySelectorAll(".quiz-opt").forEach(function (b) {
+        b.classList.remove("picked", "is-right", "is-wrong");
+        b.removeAttribute("aria-disabled");
+      });
+      retry.remove();
+      qq.querySelector(".quiz-opt").focus();
+    }
+  });
 })();

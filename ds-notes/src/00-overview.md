@@ -45,6 +45,14 @@ flowchart TD
   Q -->|does X cause Y?| CA["RCT / DAG / Granger (predictive only)"]
 ```
 
+```quiz
+Q: Your target Y is a category like Yes/No. Which family do you pick?
+- Classification: logistic regression or a decision tree *
+- Linear regression, and pray the line bends itself
+- Ask the momo shop owner, he always knows
+? A **categorical Y** means **classification** (logistic regression, CART). A numeric Y means **regression**; no Y at all means **clustering or PCA**.
+```
+
 ---
 
 ## 🧮 Master formula sheet
@@ -343,6 +351,20 @@ $$F = \frac{(RSS_R-RSS_U)/q}{RSS_U/(n-k_U)}$$
 
 $$r_{XY\cdot Z} = \frac{r_{XY}-r_{XZ}\,r_{YZ}}{\sqrt{(1-r_{XZ}^2)(1-r_{YZ}^2)}}$$
 
+```quiz
+Q: In R² = 1 − SSE/SST, what does an R² of 0.90 mean?
+- The model is 90% sure it will pass the exam
+- 90% of the variation in Y is explained by the model *
+- 90% of the data points sit exactly on the line
+? **R²** is the **share of variance in Y explained** by the model. Adjusted R² adds a penalty for useless extra predictors.
+
+Q: VIF_j = 1/(1 − R_j²) comes out as 43. What is it warning you about?
+- Your laptop battery is at 43%, charge before load-shedding
+- Very high load on Pulchowk road today
+- Severe multicollinearity: X_j is almost explained by the other predictors *
+? **VIF > 10** means **severe multicollinearity**. The predictor is nearly a copy of the others, so its β becomes unstable.
+```
+
 ---
 
 ## 🗓️ Suggested 7-day revision plan
@@ -358,3 +380,10 @@ $$r_{XY\cdot Z} = \frac{r_{XY}-r_{XZ}\,r_{YZ}}{\sqrt{(1-r_{XZ}^2)(1-r_{YZ}^2)}}$
 | 7 | 05 (stationarity, ARIMA, AIC/BIC, causality) + 06 | Solve the 2025 Spring paper timed (3 h) using 06 §3 |
 
 **Exam-writing tips:** define every symbol (SSE vs SSR naming differs between books); draw a diagram for every theory answer (KDD flow, tree, scatter plot, ACF bars, DAG); state H₀/H₁, α, df, critical value and a one-line conclusion for every test; for numericals, show a table of intermediate values. Examiners give step marks.
+```quiz
+Q: What is the best final step of the 7-day revision plan?
+- Sleep for 7 days and revise on exam morning
+- Solve a full past paper timed (3 hours) *
+- Read only the course map, five times, very slowly
+? Finish with a **timed past paper** (2025 Spring, 3 h). Examiners give **step marks**, so practise showing formula → table → answer.
+```

@@ -97,6 +97,8 @@ function renderMarkdown(md) {
     /<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g,
     (_, src) => `<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">${src}</pre></div></figure>`
   );
+  // quiz blocks -> interactive "Quick check"
+  html = html.replace(/<pre><code class="language-quiz">([\s\S]*?)<\/code><\/pre>/g, (_, src) => renderQuiz(decode(src)));
   // plain code / ascii art
   html = html.replace(/<pre><code(?: class="language-(\w+)")?>/g, (_, lang) =>
     lang ? `<pre class="code" data-lang="${lang}"><code>` : `<pre class="code ascii"><code>`
@@ -143,6 +145,37 @@ function spaceRows(tex) {
     out += tex[i++];
   }
   return out;
+}
+
+// ```quiz block format:
+//   Q: question text (inline markdown ok)
+//   - wrong option
+//   - right option *        <- trailing " *" marks the answer
+//   ? why (shown after answering)
+//   (blank line, then next "Q:")
+let quizCount = 0;
+function renderQuiz(src) {
+  const qs = [];
+  let cur = null;
+  for (const raw of src.split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^Q:/.test(line)) qs.push((cur = { q: line.slice(2).trim(), opts: [], why: "" }));
+    else if (cur && /^-\s/.test(line)) {
+      const right = /\s\*$/.test(line);
+      cur.opts.push({ t: line.replace(/^-\s+/, "").replace(/\s\*$/, ""), right });
+    } else if (cur && /^\?/.test(line)) cur.why += (cur.why ? " " : "") + line.slice(1).trim();
+  }
+  const ok = qs.filter((q) => q.opts.length >= 2 && q.opts.filter((o) => o.right).length === 1);
+  if (ok.length !== qs.length || !ok.length) throw new Error("Bad quiz block:\n" + src);
+  const inl = (t) => marked.parseInline(t);
+  const body = ok.map((q) => {
+    const id = `quiz-${++quizCount}`;
+    const opts = q.opts.map((o, i) =>
+      `<li><button type="button" class="quiz-opt"${o.right ? " data-right" : ""}><span class="quiz-key">${"ABCDEF"[i]}</span><span>${inl(o.t)}</span></button></li>`).join("");
+    return `<div class="quiz-q" role="group" aria-labelledby="${id}"><p class="quiz-text" id="${id}">${inl(q.q)}</p><ol class="quiz-opts">${opts}</ol><p class="quiz-why" aria-live="polite"><span class="quiz-verdict"></span>${inl(q.why)}</p></div>`;
+  }).join("");
+  return `<aside class="quiz" data-quiz><p class="quiz-label"><span aria-hidden="true">🧠</span> Quick check</p>${body}</aside>`;
 }
 
 function restoreMath(html, math) {
@@ -263,7 +296,7 @@ function enhanceTables(html) {
 function enhanceWorked(html) {
   // a heading starts a worked-example card if it has ✅, says "Worked example",
   // or is an h3 inside a "Solved … Numericals" section
-  const card = /(<h([34]) id="[^"]+">([\s\S]*?)<\/h\2>)([\s\S]*?)(?=<h[1-4] |<hr>|$)/g;
+  const card = /(<h([34]) id="[^"]+">([\s\S]*?)<\/h\2>)([\s\S]*?)(?=<h[1-4] |<hr>|<aside class="quiz"|$)/g;
   html = html.split(/(?=<h2 )/).map((sec) => {
     const solved = /^<h2[^>]*>(?:<a class="anchor"[^>]*>#<\/a>)?\s*[^<]*(Solved|Worked numericals)/i.test(sec);
     return sec.replace(card, (m, head, lvl, inner, rest) =>
@@ -334,7 +367,7 @@ function searchEntries(chap, html, math) {
       t: plainWithTex(h.inner, math),
       p: h.lvl === 3 && h2 ? plainWithTex(h2.inner, math) : "",
       id: h.id,
-      x: plainWithTex(body.replace(/<pre class="mermaid">[\s\S]*?<\/pre>/g, ""), math).slice(0, 2500),
+      x: plainWithTex(body.replace(/<pre class="mermaid">[\s\S]*?<\/pre>|<aside class="quiz"[\s\S]*?<\/aside>/g, ""), math).slice(0, 2500),
     };
   });
 }
