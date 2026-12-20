@@ -207,11 +207,71 @@ a.xref:hover { text-decoration: underline; }
 .prose blockquote.tip { background: var(--surface); }
 
 /* math */
-.katex { font-size: 1.06em; }
+.katex { font-size: 1.1em; }
+.prose p, .prose li { line-height: 1.8; }
 .math-display, .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; -webkit-overflow-scrolling: touch; }
-.math-display { margin: 1rem 0; }
+.math-display {
+  margin: 1.1rem 0; padding: 12px 16px;
+  background: var(--soft); border-radius: 10px;
+  text-align: center;
+}
 .math-display .katex-display { margin: 0; }
-td .katex { font-size: 1em; }
+.math-display .katex { font-size: 1.15em; }
+td .katex, th .katex { font-size: 1.12em; }
+
+/* unicode maths in running text: same serif feel as KaTeX */
+sub.u, sup.u { font-family: inherit; }
+sub.u, sup.u { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+sub.u { bottom: -0.28em; }
+sup.u { top: -0.48em; }
+.ov, .hat { position: relative; display: inline-block; line-height: 1; }
+.ov::before {
+  content: ""; position: absolute; left: 0.06em; right: 0.06em; top: 0.02em;
+  border-top: 0.075em solid currentColor;
+}
+.ov.up::before { top: -0.16em; }
+.hat::before {
+  content: "\02C6"; position: absolute; left: 0; right: 0; top: -0.28em;
+  text-align: center; font-size: 0.9em; line-height: 1;
+}
+.hat.up::before { top: -0.4em; }
+
+/* numeric tables */
+.prose th.num, .prose td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prose table { font-variant-numeric: tabular-nums; }
+.prose tr.total td { background: var(--soft); font-weight: 600; border-top: 2px solid var(--sage); }
+.prose tbody tr:hover td { background: color-mix(in srgb, var(--soft) 60%, transparent); }
+
+/* worked examples */
+.prose .worked {
+  margin: 1.6rem 0; padding: 6px 20px 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 4px solid var(--sage); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.prose .worked > h3:first-child, .prose .worked > h4:first-child {
+  margin: 0 -20px 12px; padding: 12px 20px;
+  border-bottom: 1px solid var(--border); font-size: 1.08rem;
+  color: var(--sage-dark);
+}
+.prose .worked .math-display { background: var(--bg); }
+.prose .worked .table-wrap { margin-left: 0; margin-right: 0; }
+.prose p.calc-step {
+  margin: 1.1rem 0 0.4rem; padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--sage);
+}
+.prose p.calc-step > strong:first-child { color: var(--sage-dark); }
+.prose strong.ans {
+  display: inline-block; padding: 0 0.45em; border-radius: 6px;
+  background: color-mix(in srgb, var(--sage) 15%, transparent);
+  color: var(--sage-dark); white-space: nowrap; line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .prose .worked { padding: 4px 14px 12px; margin-left: -4px; margin-right: -4px; }
+  .prose .worked > h3:first-child, .prose .worked > h4:first-child { margin: 0 -14px 10px; padding: 10px 14px; }
+  .math-display { padding: 10px 10px; }
+  .prose strong.ans { white-space: normal; }
+}
 
 /* diagrams */
 .diagram {
@@ -462,4 +522,10 @@ body.search-on { overflow: hidden; }
   .layout { display: block; }
   .table-wrap, .diagram { box-shadow: none; overflow: visible; }
   .prose h2 { break-after: avoid; }
+}
+
+/* numericals: tighter numeric cells on phones, calm answers inside tables */
+.prose td strong.ans { background: none; padding: 0; color: var(--sage-dark); }
+@media (max-width: 640px) {
+  .prose td.num, .prose th.num { min-width: 0; }
 }

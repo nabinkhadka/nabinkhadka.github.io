@@ -122,6 +122,98 @@ function addHeadingIds(html) {
   return { html, ids: used, toc };
 }
 
+// ---------- readability for numericals ----------
+// Apply fn to text nodes only, skipping <pre>, <code>, <script>, <style>, <title>.
+function mapText(html, fn) {
+  const parts = html.split(/(<[^>]+>)/);
+  let skip = 0;
+  const skipTags = /^(pre|code|script|style|title|textarea)$/;
+  return parts
+    .map((p) => {
+      if (p.startsWith("<")) {
+        const m = p.match(/^<(\/?)([a-z0-9]+)/i);
+        if (m && skipTags.test(m[2].toLowerCase()) && !p.endsWith("/>")) skip += m[1] ? -1 : 1;
+        return p;
+      }
+      return skip > 0 ? p : fn(p);
+    })
+    .join("");
+}
+
+const SUB = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9", "₊": "+", "₋": "−", "₌": "=", "₍": "(", "₎": ")", "ₐ": "a", "ₑ": "e", "ₒ": "o", "ₓ": "x", "ₕ": "h", "ₖ": "k", "ₗ": "l", "ₘ": "m", "ₙ": "n", "ₚ": "p", "ₛ": "s", "ₜ": "t", "ᵢ": "i", "ⱼ": "j", "ᵣ": "r", "ᵤ": "u", "ᵥ": "v" };
+const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁺": "+", "⁻": "−", "⁼": "=", "⁽": "(", "⁾": ")", "ⁿ": "n", "ⁱ": "i", "ᵀ": "T", "ᵏ": "k", "ᵗ": "t", "ʸ": "y", "ˣ": "x" };
+const subRe = new RegExp(`[${Object.keys(SUB).join("")}]+`, "g");
+const supRe = new RegExp(`[${Object.keys(SUP).join("")}]+`, "g");
+const isUpper = (c) => c !== c.toLowerCase();
+
+function unicodeMath(text) {
+  return (
+    text
+      // precomposed hats / bars -> base letter + combining mark
+      .replace(/ŷ/g, "y\u0302").replace(/Ŷ/g, "Y\u0302").replace(/ȳ/g, "y\u0304").replace(/Ȳ/g, "Y\u0304")
+      // x̄, p̂ ... -> styled spans that render the same in every font
+      .replace(/([A-Za-zα-ωΑ-Ω])\u0304/g, (_, c) => `<span class="ov${isUpper(c) ? " up" : ""}">${c}</span>`)
+      .replace(/([A-Za-zα-ωΑ-Ω])\u0302/g, (_, c) => `<span class="hat${isUpper(c) ? " up" : ""}">${c}</span>`)
+      .replace(subRe, (m) => `<sub class="u">${[...m].map((c) => SUB[c]).join("")}</sub>`)
+      .replace(supRe, (m) => `<sup class="u">${[...m].map((c) => SUP[c]).join("")}</sup>`)
+  );
+}
+
+const cellText = (h) => decode(stripTags(h)).replace(/\s+/g, " ").trim();
+const NUMERIC = /^[*\s]*[−\-+±≈~]?\s*[\d.,]+(?:\s*(?:[×x]\s*10\S*|%|e[−\-+]?\d+))?\s*(?:[✓✔])?[*\s]*$/;
+const isNumCell = (h) => {
+  const t = cellText(h);
+  return t === "" || t === "—" || t === "–" || NUMERIC.test(t) || /^KXMATH\d+X$/.test(t);
+};
+
+// right-align numeric columns, highlight Σ / total rows
+function enhanceTables(html) {
+  return html.replace(/<table>([\s\S]*?)<\/table>/g, (whole, inner) => {
+    const rows = inner.match(/<tr>[\s\S]*?<\/tr>/g) || [];
+    const body = rows.slice(1).map((r) => r.match(/<td[^>]*>[\s\S]*?<\/td>/g) || []);
+    if (!body.length) return whole;
+    const ncol = Math.max(...body.map((r) => r.length));
+    const numCols = new Set();
+    for (let c = 0; c < ncol; c++) {
+      const cells = body.map((r) => r[c]).filter(Boolean);
+      const filled = cells.filter((h) => cellText(h) !== "");
+      if (filled.length && filled.filter((h) => isNumCell(h) && !/^KXMATH\d+X$/.test(cellText(h))).length / filled.length >= 0.75 && c > 0) numCols.add(c);
+    }
+    let out = inner;
+    if (numCols.size) {
+      out = out.replace(/<tr>([\s\S]*?)<\/tr>/g, (tr, cells) => {
+        let i = -1;
+        return "<tr>" + cells.replace(/<(t[dh])([^>]*)>/g, (t, tag, attrs) => (++i, numCols.has(i) ? `<${tag}${attrs} class="num">` : t)) + "</tr>";
+      });
+    }
+    out = out.replace(/<tr>(\s*<td[^>]*>)([\s\S]*?)(<\/td>)/g, (tr, open, first, close) => {
+      const t = cellText(first);
+      return /^(Σ|Sum|Total|Column total|Grand total)\b/i.test(t) || /^Σ/.test(t) ? `<tr class="total">${open}${first}${close}` : tr;
+    });
+    return `<table>${out}</table>`;
+  });
+}
+
+// wrap each "✅" worked numerical (h3/h4) up to the next heading into a card;
+// style "Step N" paragraphs and bold numeric answers
+function enhanceWorked(html) {
+  // a heading starts a worked-example card if it has ✅, says "Worked example",
+  // or is an h3 inside a "Solved … Numericals" section
+  const card = /(<h([34]) id="[^"]+">([\s\S]*?)<\/h\2>)([\s\S]*?)(?=<h[1-4] |<hr>|$)/g;
+  html = html.split(/(?=<h2 )/).map((sec) => {
+    const solved = /^<h2[^>]*>(?:<a class="anchor"[^>]*>#<\/a>)?\s*[^<]*(Solved|Worked numericals)/i.test(sec);
+    return sec.replace(card, (m, head, lvl, inner, rest) =>
+      /✅|Worked example/i.test(inner) || (solved && lvl === "3") ? `<div class="worked">${head}${rest}</div>` : m);
+  }).join("");
+  html = html.replace(/<p><strong>(Step\s*\d+[^<]*)<\/strong>/g, '<p class="calc-step"><strong>$1</strong>');
+  html = html.replace(/<strong>([^<]{1,40})<\/strong>/g, (m, t) => {
+    const s = decode(t).trim();
+    if (!/\d/.test(s) || /^(Step|Q\d|Set|Unit|Chapter)/i.test(s) || /[a-z]{4,}/i.test(s.replace(/KXMATH\d+X/g, ""))) return m;
+    return `<strong class="ans">${t}</strong>`;
+  });
+  return html;
+}
+
 // ---------- split chapter into steps (one per h2 section) ----------
 function splitSteps(html) {
   const re = /<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g;
@@ -419,11 +511,12 @@ const index = [];
 for (const c of live) {
   const r = rendered.get(c.slug);
   index.push(...searchEntries(c, r.html, r.math));
-  const linked = linkRefs(r.html, c, idMap);
+  const linked = enhanceWorked(enhanceTables(linkRefs(r.html, c, idMap)));
   const { html: body, steps } = splitSteps(linked);
   stepCounts.set(c.slug, steps.length);
   const hasMermaid = body.includes('class="mermaid"');
   let page = chapterPage(c, body, steps, hasMermaid);
+  page = mapText(page, unicodeMath);
   page = restoreMath(page, r.math);
   fs.writeFileSync(path.join(OUT, `${c.slug}.html`), page);
   console.log(`  ${c.slug}.html  (${(page.length / 1024).toFixed(0)} KB, ${steps.length} sections)`);
