@@ -209,6 +209,8 @@ a.xref:hover { text-decoration: underline; }
 /* math */
 .katex { font-size: 1.1em; }
 .prose p, .prose li { line-height: 1.8; }
+/* mermaid measures labels outside .prose (body line-height); keep them equal so text is not clipped */
+.prose .diagram svg p, .prose .diagram svg li, .dv svg p { line-height: 1.7; }
 .math-display, .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; -webkit-overflow-scrolling: touch; }
 /* display maths: plain, centred lines like a printed book */
 .math-display { margin: 0.9rem 0; padding: 6px 4px; text-align: center; }
