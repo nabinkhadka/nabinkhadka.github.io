@@ -48,7 +48,24 @@ function sectionId(text) {
 // ---------- markdown -> html (with math placeholders) ----------
 function renderMarkdown(md) {
   const math = [];
-  const lines = md.split("\n");
+  // join multi-line display blocks:  a line "$$" ... a line "$$"  ->  one "$$...$$" line
+  // (keeps any blockquote / list prefix of the opening line)
+  const raw = md.split("\n");
+  const lines = [];
+  for (let i = 0; i < raw.length; i++) {
+    const open = raw[i].match(/^(\s*(?:>\s*)*)\$\$\s*$/);
+    if (open) {
+      const body = [];
+      let j = i + 1;
+      for (; j < raw.length && !/^\s*(?:>\s*)*\$\$\s*$/.test(raw[j]); j++) body.push(raw[j].replace(/^\s*(?:>\s*)*/, ""));
+      if (j < raw.length) {
+        lines.push(open[1] + "$$" + body.join(" ") + "$$");
+        i = j;
+        continue;
+      }
+    }
+    lines.push(raw[i]);
+  }
   let inFence = false;
   const out = lines.map((line) => {
     if (/^\s*(```|~~~)/.test(line)) {
@@ -98,10 +115,55 @@ function renderMarkdown(md) {
   return { html, math };
 }
 
+// add breathing room between rows of aligned/gathered blocks (not inside matrices)
+function spaceRows(tex) {
+  if (!/\\begin\{(aligned|gathered)\}/.test(tex)) return tex;
+  const gap = /\\d?frac|\\sqrt|\\sum|\\begin\{[bpv]?matrix\}/.test(tex) ? "0.75em" : "0.3em";
+  const stack = [];
+  let out = "";
+  for (let i = 0; i < tex.length; ) {
+    const env = tex.slice(i).match(/^\\(begin|end)\{([a-zA-Z*]+)\}/);
+    if (env) {
+      if (env[1] === "begin") stack.push(env[2]); else stack.pop();
+      out += env[0]; i += env[0].length; continue;
+    }
+    if (tex.startsWith("\\\\", i)) {
+      const top = stack[stack.length - 1];
+      out += "\\\\"; i += 2;
+      if (top === "aligned" || top === "gathered") {
+        // explicit small gap like \\[4pt] is replaced when ours is bigger
+        const ex = tex.slice(i).match(/^\[\s*([\d.]+)\s*(pt|em|ex|mm)\s*\]/);
+        const em = ex ? +ex[1] * ({ pt: 0.1, em: 1, ex: 0.43, mm: 0.28 })[ex[2]] : 0;
+        if (ex) i += ex[0].length;
+        out += `[${Math.max(em, parseFloat(gap))}em]`;
+      }
+      continue;
+    }
+    if (tex[i] === "\\") { out += tex.slice(i, i + 2); i += 2; continue; }
+    out += tex[i++];
+  }
+  return out;
+}
+
 function restoreMath(html, math) {
+  // a display formula alone in a paragraph: drop the <p> (a <div> can't live inside <p>)
+  // and a display formula inside a paragraph splits it: <p>a $$x$$ b</p> -> <p>a</p> x <p>b</p>
+  html = html.replace(/<p>((?:(?!<\/?p>)[\s\S])*?)<\/p>/g, (m, inner) => {
+    if (!/KXMATH\d+X/.test(inner)) return m;
+    const parts = inner.split(/(KXMATH\d+X)/);
+    let out = "", buf = "";
+    const flush = () => { if (buf.replace(/<br>/g, "").trim()) out += `<p>${buf.replace(/^\s*(<br>\s*)+|(\s*<br>)+\s*$/g, "")}</p>`; buf = ""; };
+    for (const part of parts) {
+      const k = part.match(/^KXMATH(\d+)X$/);
+      if (k && math[+k[1]].display) { flush(); out += part; }
+      else buf += part;
+    }
+    flush();
+    return out;
+  });
   return html.replace(/KXMATH(\d+)X/g, (_, i) => {
     const { tex, display } = math[+i];
-    const rendered = katex.renderToString(decode(tex), { displayMode: display, throwOnError: false, strict: "ignore" });
+    const rendered = katex.renderToString(display ? spaceRows(decode(tex)) : decode(tex), { displayMode: display, throwOnError: false, strict: "ignore" });
     return display ? `<div class="math-display">${rendered}</div>` : rendered;
   });
 }
@@ -186,9 +248,11 @@ function enhanceTables(html) {
         return "<tr>" + cells.replace(/<(t[dh])([^>]*)>/g, (t, tag, attrs) => (++i, numCols.has(i) ? `<${tag}${attrs} class="num">` : t)) + "</tr>";
       });
     }
-    out = out.replace(/<tr>(\s*<td[^>]*>)([\s\S]*?)(<\/td>)/g, (tr, open, first, close) => {
-      const t = cellText(first);
-      return /^(Σ|Sum|Total|Column total|Grand total)\b/i.test(t) || /^Σ/.test(t) ? `<tr class="total">${open}${first}${close}` : tr;
+    // total row: first non-empty cell starts with Σ / Sum / Total
+    out = out.replace(/<tr>([\s\S]*?)<\/tr>/g, (tr, cells) => {
+      if (!/<td/.test(cells)) return tr;
+      const first = (cells.match(/<td[^>]*>([\s\S]*?)<\/td>/g) || []).map(cellText).find((t) => t !== "") || "";
+      return /^(Σ|Sum\b|Total\b|Column total|Grand total)/i.test(first) ? `<tr class="total">${cells}</tr>` : tr;
     });
     return `<table>${out}</table>`;
   });

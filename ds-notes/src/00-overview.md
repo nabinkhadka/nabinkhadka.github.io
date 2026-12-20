@@ -49,74 +49,299 @@ flowchart TD
 
 ## 🧮 Master formula sheet
 
+Each formula is on its own line. The short note above it says what it is for.
+
 ### Unit 1
-| Formula | Meaning |
-|---|---|
-| Equal width: $w=\frac{\max-\min}{k}$ | k bins of equal width |
-| Equal frequency: n/k values per bin (after sorting) | quantile bins |
-| Min-max: $x'=\frac{x-\min}{\max-\min}(new_{max}-new_{min})+new_{min}$ | rescale to [new_min, new_max], usually [0, 1] |
-| Z-score: $z=\frac{x-\bar x}{s}$ | mean 0, SD 1 (examiner used **s with n − 1**) |
-| Decimal scaling: $x'=x/10^j$ | smallest j with max\|x'\| < 1 |
-| IQR rule: outlier if $x<Q_1-1.5\,IQR$ or $x>Q_3+1.5\,IQR$ | outlier detection |
+
+**Discretization: equal width** (k bins of equal width)
+
+$$w = \frac{\max-\min}{k}$$
+
+**Discretization: equal frequency** (quantile bins): sort the data, then put n/k values in each bin.
+
+**Min-max normalization** (rescale to [new_min, new_max], usually [0, 1])
+
+$$x' = \frac{x-\min}{\max-\min}\,(\text{new}_{\max}-\text{new}_{\min}) + \text{new}_{\min}$$
+
+**Z-score** (mean 0, SD 1; the examiner used **s with n − 1**)
+
+$$z = \frac{x-\bar{x}}{s}$$
+
+**Decimal scaling** (j = smallest integer with max|x'| < 1)
+
+$$x' = \frac{x}{10^{j}}$$
+
+**IQR rule** (outlier detection): a value is an outlier if
+
+$$x < Q_1 - 1.5\,IQR \quad\text{or}\quad x > Q_3 + 1.5\,IQR$$
 
 ### Unit 2
-| Formula | Meaning |
-|---|---|
-| Normal: $f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$ | bell curve, 68-95-99.7 |
-| Exponential: $f(x)=\lambda e^{-\lambda x}$, mean = SD = 1/λ, $P(X>x)=e^{-\lambda x}$ | waiting times, memoryless |
-| Power law: $p(x)=\frac{\alpha-1}{x_{min}}\left(\frac{x}{x_{min}}\right)^{-\alpha}$; log–log straight line | heavy tail |
-| Binomial: $P(k)=\binom nk p^k(1-p)^{n-k}$, mean np, variance np(1−p) | # successes |
-| Poisson: $P(k)=e^{-\lambda}\lambda^k/k!$, mean = variance = λ | counts per interval |
-| Zipf: $f(r)\propto 1/r^{s}$ (s ≈ 1) | rank–frequency |
-| Pearson: $r=\frac{\sum(x-\bar x)(y-\bar y)}{\sqrt{\sum(x-\bar x)^2\sum(y-\bar y)^2}}=\frac{n\sum xy-\sum x\sum y}{\sqrt{[n\sum x^2-(\sum x)^2][n\sum y^2-(\sum y)^2]}}$ | linear association |
-| Spearman: $\rho=1-\frac{6\sum d^2}{n(n^2-1)}$ | rank (monotonic) |
-| χ²: $E_{ij}=\frac{R_iC_j}{N}$, $\chi^2=\sum\frac{(O-E)^2}{E}$, df = (r−1)(c−1) | independence test |
-| Cramér's V: $\sqrt{\chi^2/(n\cdot\min(r-1,c-1))}$ | strength (0–1) |
-| One-sample t: $t=\frac{\bar x-\mu_0}{s/\sqrt n}$, df = n − 1 | mean test |
-| Two-sample (pooled) t: $t=\frac{\bar x_1-\bar x_2}{s_p\sqrt{1/n_1+1/n_2}}$ | compare 2 means |
-| Point-biserial: $r_{pb}=\frac{M_1-M_0}{s_n}\sqrt{pq}$ | numeric × binary |
-| ANOVA: $F=\frac{SSB/(k-1)}{SSW/(N-k)}$ | numeric × 3+ groups |
-| Test of r: $t=r\sqrt{\frac{n-2}{1-r^2}}$ | is r significant? |
+
+**Normal distribution** (bell curve, 68-95-99.7 rule)
+
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
+
+**Exponential distribution** (waiting times, memoryless)
+
+$$
+\begin{aligned}
+f(x) &= \lambda e^{-\lambda x} \\
+\text{mean} &= \text{SD} = \frac{1}{\lambda} \\
+P(X>x) &= e^{-\lambda x}
+\end{aligned}
+$$
+
+**Power law** (heavy tail; a straight line on a log–log plot)
+
+$$p(x) = \frac{\alpha-1}{x_{\min}}\left(\frac{x}{x_{\min}}\right)^{-\alpha}$$
+
+**Binomial distribution** (number of successes in n trials)
+
+$$
+\begin{aligned}
+P(k) &= \binom{n}{k} p^k (1-p)^{n-k} \\
+\text{mean} &= np \\
+\text{variance} &= np(1-p)
+\end{aligned}
+$$
+
+**Poisson distribution** (counts per interval)
+
+$$
+\begin{aligned}
+P(k) &= \frac{e^{-\lambda}\lambda^k}{k!} \\
+\text{mean} &= \text{variance} = \lambda
+\end{aligned}
+$$
+
+**Zipf's law** (rank–frequency, s ≈ 1)
+
+$$f(r) \propto \frac{1}{r^{s}}$$
+
+**Pearson correlation** (linear association)
+
+$$
+\begin{aligned}
+r &= \frac{\sum(x-\bar{x})(y-\bar{y})}{\sqrt{\sum(x-\bar{x})^2\,\sum(y-\bar{y})^2}} \\[4pt]
+  &= \frac{n\sum xy-\sum x\sum y}{\sqrt{\left[n\sum x^2-(\sum x)^2\right]\left[n\sum y^2-(\sum y)^2\right]}}
+\end{aligned}
+$$
+
+**Spearman rank correlation** (monotonic association)
+
+$$\rho = 1-\frac{6\sum d^2}{n(n^2-1)}$$
+
+**Test of r** (is r significant?)
+
+$$t = r\sqrt{\frac{n-2}{1-r^2}}$$
+
+**χ² test of independence**
+
+$$
+\begin{aligned}
+E_{ij} &= \frac{R_i\,C_j}{N} \\[4pt]
+\chi^2 &= \sum\frac{(O-E)^2}{E} \\[4pt]
+df &= (r-1)(c-1)
+\end{aligned}
+$$
+
+**Cramér's V** (strength of association, 0 to 1)
+
+$$V = \sqrt{\frac{\chi^2}{n\cdot\min(r-1,\;c-1)}}$$
+
+**One-sample t-test** (test a mean)
+
+$$t = \frac{\bar{x}-\mu_0}{s/\sqrt{n}}, \qquad df = n-1$$
+
+**Two-sample (pooled) t-test** (compare 2 means)
+
+$$t = \frac{\bar{x}_1-\bar{x}_2}{s_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}$$
+
+**Point-biserial correlation** (numeric × binary)
+
+$$r_{pb} = \frac{M_1-M_0}{s_n}\sqrt{pq}$$
+
+**One-way ANOVA** (numeric × 3 or more groups)
+
+$$F = \frac{SSB/(k-1)}{SSW/(N-k)}$$
 
 ### Unit 3
-| Formula | Meaning |
-|---|---|
-| $\mathbf y=X\boldsymbol\beta+\boldsymbol\varepsilon$, $\hat{\boldsymbol\beta}=(X^TX)^{-1}X^T\mathbf y$ | OLS (X has a column of 1s) |
-| 2×2 inverse: $\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$ | hand inversion |
-| Simple LR: $\beta_1=\frac{S_{xy}}{S_{xx}}$, $\beta_0=\bar y-\beta_1\bar x$ | shortcut |
-| SST = SSR + SSE; $R^2=1-\frac{SSE}{SST}$ | fit |
-| $\bar R^2=1-(1-R^2)\frac{n-1}{n-p-1}$ | penalised fit (p = # predictors) |
-| $VIF_j=\frac{1}{1-R_j^2}$; > 5 is a concern, > 10 is severe | multicollinearity |
-| $\hat m(x)=\frac{\sum K\left(\frac{x-x_i}{h}\right)y_i}{\sum K\left(\frac{x-x_i}{h}\right)}$, Gaussian $K(u)=e^{-u^2/2}$ (constant cancels) | Nadaraya–Watson |
-| Silverman: $h=1.06\,\hat\sigma\,n^{-1/5}$ (or $0.9\min(\hat\sigma, IQR/1.34)n^{-1/5}$) | rule-of-thumb bandwidth |
-| LOOCV: $CV(h)=\frac1n\sum(y_i-\hat m_{-i}(x_i))^2$ | data-driven bandwidth |
-| PCA: $\Sigma\mathbf v=\lambda\mathbf v$; 2×2: $\lambda^2-(\text{tr})\lambda+\det=0$; variance explained = $\lambda_k/\sum\lambda$ | principal components |
+
+**OLS in matrix form** (X has a column of 1s)
+
+$$
+\begin{aligned}
+\mathbf{y} &= X\boldsymbol\beta + \boldsymbol\varepsilon \\
+\hat{\boldsymbol\beta} &= (X^TX)^{-1}X^T\mathbf{y}
+\end{aligned}
+$$
+
+**2×2 inverse** (hand inversion)
+
+$$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$$
+
+**Simple linear regression** (shortcut)
+
+$$
+\begin{aligned}
+\beta_1 &= \frac{S_{xy}}{S_{xx}} \\[4pt]
+\beta_0 &= \bar{y}-\beta_1\bar{x}
+\end{aligned}
+$$
+
+**R²** (goodness of fit)
+
+$$
+\begin{aligned}
+SST &= SSR + SSE \\[4pt]
+R^2 &= 1-\frac{SSE}{SST}
+\end{aligned}
+$$
+
+**Adjusted R²** (penalised fit; p = number of predictors)
+
+$$\bar{R}^2 = 1-(1-R^2)\,\frac{n-1}{n-p-1}$$
+
+**VIF** (multicollinearity; > 5 is a concern, > 10 is severe)
+
+$$VIF_j = \frac{1}{1-R_j^2}$$
+
+**Nadaraya–Watson estimator** (Gaussian kernel; its constant cancels)
+
+$$
+\begin{aligned}
+\hat{m}(x) &= \frac{\sum K\left(\frac{x-x_i}{h}\right)y_i}{\sum K\left(\frac{x-x_i}{h}\right)} \\[4pt]
+K(u) &= e^{-u^2/2}
+\end{aligned}
+$$
+
+**Silverman's rule** (rule-of-thumb bandwidth)
+
+$$
+\begin{aligned}
+h &= 1.06\,\hat\sigma\,n^{-1/5} \\
+\text{or}\quad h &= 0.9\,\min\!\left(\hat\sigma,\ \frac{IQR}{1.34}\right) n^{-1/5}
+\end{aligned}
+$$
+
+**LOOCV** (data-driven bandwidth)
+
+$$CV(h) = \frac{1}{n}\sum\left(y_i-\hat{m}_{-i}(x_i)\right)^2$$
+
+**PCA** (principal components)
+
+$$
+\begin{aligned}
+\Sigma\mathbf{v} &= \lambda\mathbf{v} \\
+2\times 2\text{ case:}\quad \lambda^2-(\text{tr})\,\lambda+\det &= 0 \\
+\text{variance explained by PC}_k &= \frac{\lambda_k}{\sum\lambda}
+\end{aligned}
+$$
 
 ### Unit 4
-| Formula | Meaning |
-|---|---|
-| Entropy $=-\sum p_i\log_2p_i$; Gini $=1-\sum p_i^2$; Error $=1-\max p_i$ | impurity |
-| Gain $=I(parent)-\sum\frac{N_j}{N}I(child_j)$; Gain ratio = Gain / SplitInfo | split choice |
-| Logit: $\ln\frac{p}{1-p}=\beta_0+\beta^Tx$, $p=\frac{1}{1+e^{-(\beta_0+\beta^Tx)}}$; odds ratio = $e^{\beta_j}$ | logistic |
-| Accuracy, Precision = TP/(TP+FP), Recall = TP/(TP+FN), F1 = 2PR/(P+R) | metrics |
-| Permutation importance = error(permuted Xⱼ) − error(original) | variable importance |
-| PDP: $\hat f_j(v)=\frac1n\sum_i \hat f(v, x_{i,-j})$ | partial dependence |
-| Minkowski $d=(\sum\|x_i-y_i\|^p)^{1/p}$ (p = 1 Manhattan, p = 2 Euclidean) | distance |
-| Gower: $d=\frac1p\sum d_j$, numeric $d_j=\|x-y\|/range$, categorical 0/1 | mixed distance |
-| K-means SSE = $\sum_k\sum_{x\in C_k}\|x-\mu_k\|^2$ | objective |
+
+**Impurity measures**
+
+$$
+\begin{aligned}
+\text{Entropy} &= -\sum p_i\log_2 p_i \\
+\text{Gini} &= 1-\sum p_i^2 \\
+\text{Error} &= 1-\max p_i
+\end{aligned}
+$$
+
+**Split choice**
+
+$$
+\begin{aligned}
+\text{Gain} &= I(\text{parent})-\sum\frac{N_j}{N}\,I(\text{child}_j) \\[4pt]
+\text{Gain ratio} &= \frac{\text{Gain}}{\text{SplitInfo}}
+\end{aligned}
+$$
+
+**Logistic regression**
+
+$$
+\begin{aligned}
+\ln\frac{p}{1-p} &= \beta_0+\beta^Tx \\[4pt]
+p &= \frac{1}{1+e^{-(\beta_0+\beta^Tx)}} \\[4pt]
+\text{odds ratio} &= e^{\beta_j}
+\end{aligned}
+$$
+
+**Classification metrics** (accuracy, precision, recall, F1)
+
+$$
+\begin{aligned}
+\text{Accuracy} &= \frac{TP+TN}{TP+TN+FP+FN} \\[4pt]
+\text{Precision} &= \frac{TP}{TP+FP} \\[4pt]
+\text{Recall} &= \frac{TP}{TP+FN} \\[4pt]
+F_1 &= \frac{2PR}{P+R}
+\end{aligned}
+$$
+
+**Permutation importance** (variable importance)
+
+$$\text{Importance}_j = \text{error}(\text{permuted } X_j)-\text{error}(\text{original})$$
+
+**Partial dependence (PDP)**
+
+$$\hat{f}_j(v) = \frac{1}{n}\sum_i \hat{f}(v,\ x_{i,-j})$$
+
+**Minkowski distance** (p = 1 Manhattan, p = 2 Euclidean)
+
+$$d = \left(\sum|x_i-y_i|^p\right)^{1/p}$$
+
+**Gower distance** (mixed data; numeric $d_j = |x-y|/\text{range}$, categorical $d_j$ = 0 or 1)
+
+$$d = \frac{1}{p}\sum d_j$$
+
+**K-means objective**
+
+$$SSE = \sum_k\sum_{x\in C_k}\|x-\mu_k\|^2$$
 
 ### Unit 5
-| Formula | Meaning |
-|---|---|
-| $r_k=\frac{\sum_{t=k+1}^n(x_t-\bar x)(x_{t-k}-\bar x)}{\sum_{t=1}^n(x_t-\bar x)^2}$ | autocorrelation at lag k |
-| Weak stationarity: constant mean, constant variance, Cov depends only on lag | requirement |
-| $\nabla x_t=x_t-x_{t-1}$; $\nabla^d$ = d-th difference (ARIMA's d) | differencing |
-| AR(p): $X_t=c+\sum\phi_iX_{t-i}+\varepsilon_t$; AR(1) stationary iff \|φ\| < 1, mean c/(1−φ) | autoregressive |
-| MA(q): $X_t=\mu+\varepsilon_t+\sum\theta_j\varepsilon_{t-j}$ | moving average |
-| ARIMA(p, d, q): ARMA(p, q) on $\nabla^dX_t$ | integrated |
-| AIC = 2k − 2 ln L̂; BIC = k ln n − 2 ln L̂ (choose minimum) | lag/model selection |
-| Granger F: $F=\frac{(RSS_R-RSS_U)/q}{RSS_U/(n-k_U)}$ | predictive causality |
-| Partial r: $r_{XY\cdot Z}=\frac{r_{XY}-r_{XZ}r_{YZ}}{\sqrt{(1-r_{XZ}^2)(1-r_{YZ}^2)}}$ | remove confounder |
+
+**Autocorrelation at lag k**
+
+$$r_k = \frac{\sum_{t=k+1}^{n}(x_t-\bar{x})(x_{t-k}-\bar{x})}{\sum_{t=1}^{n}(x_t-\bar{x})^2}$$
+
+**Weak stationarity** (requirement): constant mean, constant variance, and covariance that depends only on the lag.
+
+**Differencing** ($\nabla^d$ = d-th difference, the d of ARIMA)
+
+$$\nabla x_t = x_t-x_{t-1}$$
+
+**AR(p)** (autoregressive)
+
+$$X_t = c+\sum\phi_i X_{t-i}+\varepsilon_t$$
+
+AR(1) is stationary iff |φ| < 1, and then
+
+$$\text{mean} = \frac{c}{1-\phi}$$
+
+**MA(q)** (moving average)
+
+$$X_t = \mu+\varepsilon_t+\sum\theta_j\varepsilon_{t-j}$$
+
+**ARIMA(p, d, q)** (integrated): ARMA(p, q) fitted on $\nabla^d X_t$.
+
+**AIC and BIC** (lag / model selection; choose the minimum)
+
+$$
+\begin{aligned}
+AIC &= 2k-2\ln\hat{L} \\
+BIC &= k\ln n-2\ln\hat{L}
+\end{aligned}
+$$
+
+**Granger F-test** (predictive causality)
+
+$$F = \frac{(RSS_R-RSS_U)/q}{RSS_U/(n-k_U)}$$
+
+**Partial correlation** (remove a confounder Z)
+
+$$r_{XY\cdot Z} = \frac{r_{XY}-r_{XZ}\,r_{YZ}}{\sqrt{(1-r_{XZ}^2)(1-r_{YZ}^2)}}$$
 
 ---
 

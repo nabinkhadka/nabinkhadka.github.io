@@ -210,11 +210,16 @@ a.xref:hover { text-decoration: underline; }
 .katex { font-size: 1.1em; }
 .prose p, .prose li { line-height: 1.8; }
 .math-display, .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; -webkit-overflow-scrolling: touch; }
-.math-display {
-  margin: 1.1rem 0; padding: 12px 16px;
-  background: var(--soft); border-radius: 10px;
-  text-align: center;
+/* display maths: plain, centred lines like a printed book */
+.math-display { margin: 0.9rem 0; padding: 6px 4px; text-align: center; }
+.math-display + .math-display { margin-top: -0.2rem; }
+.prose p + .math-display { margin-top: 0.5rem; }
+/* \boxed{} final answers */
+.katex .fbox {
+  border: 1.5px solid var(--sage) !important; border-radius: 6px;
+  background: color-mix(in srgb, var(--sage) 16%, transparent);
 }
+.katex .boxpad { padding: 0.15em 0.45em; }
 .math-display .katex-display { margin: 0; }
 .math-display .katex { font-size: 1.15em; }
 td .katex, th .katex { font-size: 1.12em; }
@@ -254,7 +259,6 @@ sup.u { top: -0.48em; }
   border-bottom: 1px solid var(--border); font-size: 1.08rem;
   color: var(--sage-dark);
 }
-.prose .worked .math-display { background: var(--bg); }
 .prose .worked .table-wrap { margin-left: 0; margin-right: 0; }
 .prose p.calc-step {
   margin: 1.1rem 0 0.4rem; padding: 2px 0 2px 12px;
@@ -269,7 +273,7 @@ sup.u { top: -0.48em; }
 @media (max-width: 640px) {
   .prose .worked { padding: 4px 14px 12px; margin-left: -4px; margin-right: -4px; }
   .prose .worked > h3:first-child, .prose .worked > h4:first-child { margin: 0 -14px 10px; padding: 10px 14px; }
-  .math-display { padding: 10px 10px; }
+  .math-display { padding: 4px 0; }
   .prose strong.ans { white-space: normal; }
 }
 
