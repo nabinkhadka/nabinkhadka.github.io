@@ -8,7 +8,7 @@
     "preview": "node build.mjs --preview"
   },
   "devDependencies": {
-    "katex": "^0.16.22",
+    "katex": "^0.18.2",
     "marked": "^18.0.0"
   }
 }
