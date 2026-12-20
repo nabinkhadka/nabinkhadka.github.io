@@ -2,7 +2,7 @@
 
 Data Science & Analytics (PU, BE IT/CE/SE, Semester VI, CMP 360). These notes follow the syllabus unit by unit. Each chapter has theory, diagrams, fully solved numericals and a quick revision sheet at the end.
 
-**Symbols used in all chapters:** ⭐ / ★ = asked in past or model papers · ✅ = fully solved numerical · ⚠️ = common mistake (or an error found in some notes) · 📝 = examiner/teacher guidance.
+**Symbols used in all chapters:** ⭐ / ★ = asked in past or model papers · ✅ = fully solved numerical · ⚠️ = common mistake · 📝 = examiner/teacher guidance.
 
 **Exam source labels used in the question tables:**
 
@@ -11,8 +11,8 @@ Data Science & Analytics (PU, BE IT/CE/SE, Semester VI, CMP 360). These notes fo
 | Model Q | PU model question paper |
 | PU 2025 Spring / Spring 2025 | PU final exam, Spring 2025 |
 | Set A / Set B / Set C | Important-question sets used for exam practice |
-| TT / Cosmos TT | Term test |
-| Preboard / pre-board | College pre-board exams (NCIT, EEC, COEM, etc.) |
+| TT / Term test | Term (internal) test |
+| Preboard | Pre-board exams held before the final |
 | Assignment 1 / 2 | Course assignments (theory and numericals) |
 | `02 §6.3` | Chapter 2, section 6.3 of these notes (click to jump) |
 
@@ -44,26 +44,6 @@ flowchart TD
   Q -->|data ordered in time| TS["ARMA / ARIMA (stationarity first!)"]
   Q -->|does X cause Y?| CA["RCT / DAG / Granger (predictive only)"]
 ```
-
----
-
-## ⚠️ Errata: mistakes found in college notes (corrected in these files)
-
-| Where | Printed | Correct | File |
-|---|---|---|---|
-| COEM/NEC Pearson (X = 10…19, Y = 5…25) | r = 0.063 / 0.064 | **r = 0.996** (Σxy = 1220, not 1103) | 02 §6.8 |
-| NCIT χ² (gender × preference) | 9.52 | **4.76** | 02 §4.2 |
-| NCIT one-sample t-test | x̄ = 3.86, t = 4.91 | **x̄ = 3.66, t = 4.60** | 02 §5.3 |
-| NCIT one-way ANOVA | SSB 264.67, SSW 48.75 | **SSB 248, SSW 54.25, F = 20.57** | 02 §4.3 |
-| NCIT point-biserial | 0.82 | **0.912** | 02 §4.3 |
-| NCIT OLS (5 students) | Ŷ = 35 + 10X₁ + 5X₂ | **Ŷ = 41.67 + 12.33X₁ − 3.33X₂** | 03 §2.5 |
-| NCIT OLS (3 observations) | 2 + X₁ + 2X₂ | **2 + 2.667X₁ + 0.667X₂** (exact fit) | 03 §2.5 |
-| Everest multiple-regression handout | R² = 0.89; "reject H₀" at p = 0.70 | **R² ≈ 0.21**; p = 0.70 → **fail to reject** | 03 §2.5 |
-| COEM PCA (2,4), (3,6), (4,8), (5,10) | var = 1.83, λ = 8.37 and 0.14 | **var = 1.667, λ = 8.33 and 0** (perfectly collinear) | 03 §6.7 |
-| PEC fitted-model R² example | R² = 2.01 | Model is not OLS: **R² = −0.40** | 03 §3.5 |
-| COEM mall K-means | customer 2 → cluster 2 | 42.0 < 43.1 → **cluster 1** | 04 §6.9 |
-| NCIT N-W comparison (linear fit at 2.5) | 3.5 | **2.85** | 03 §5.6 |
-| Everest shoe-size matrix | r(age, shoe) = 0.92 | Data give **0.953**; the conclusion (spurious) is unchanged | 05 §9.2 |
 
 ---
 
@@ -150,6 +130,6 @@ flowchart TD
 | 4 | 03 §1–4 (OLS, R², VIF) | 03 §2.5, §3.4, §4.5 |
 | 5 | 03 §5–6 (N-W, PCA) | all N-W numericals; 2-D PCA |
 | 6 | 04 (trees, logistic, importance, K-means) | 04 §3.6–3.8, §4.7, §6.6–6.9 |
-| 7 | 05 (stationarity, ARIMA, AIC/BIC, causality) + 06 | Solve the 2025 Spring paper timed (3 h) using 06 §D |
+| 7 | 05 (stationarity, ARIMA, AIC/BIC, causality) + 06 | Solve the 2025 Spring paper timed (3 h) using 06 §3 |
 
-**Exam-writing tips:** define every symbol (SSE vs SSR naming differs between colleges); draw a diagram for every theory answer (KDD flow, tree, scatter plot, ACF bars, DAG); state H₀/H₁, α, df, critical value and a one-line conclusion for every test; for numericals, show a table of intermediate values. Examiners give step marks.
+**Exam-writing tips:** define every symbol (SSE vs SSR naming differs between books); draw a diagram for every theory answer (KDD flow, tree, scatter plot, ACF bars, DAG); state H₀/H₁, α, df, critical value and a one-line conclusion for every test; for numericals, show a table of intermediate values. Examiners give step marks.

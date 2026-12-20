@@ -3,7 +3,7 @@
   "subtitle": "PU · BE IT / CE / SE · Semester VI · CMP 360",
   "author": "Nabin Khadka",
   "chapters": [
-    { "slug": "start-here", "src": "00-overview.md", "num": "0", "short": "Start here", "title": "Course Map, Formula Sheet & Revision Plan", "blurb": "How to use these notes, the course map, every formula on one page, corrected errata and a 7-day revision plan.", "published": true },
+    { "slug": "start-here", "src": "00-overview.md", "num": "0", "short": "Start here", "title": "Course Map, Formula Sheet & Revision Plan", "blurb": "How to use these notes, the course map, every formula on one page and a 7-day revision plan.", "published": true },
     { "slug": "chapter-1", "src": "01.md", "num": "1", "short": "Unit 1", "title": "Data Analysis Pipeline", "hours": 3, "blurb": "DIKW, KDD process, structured vs unstructured data, preprocessing: cleaning, integration, transformation, discretization.", "published": true },
     { "slug": "chapter-2", "src": "02.md", "num": "2", "short": "Unit 2", "title": "Statistical Foundation", "hours": 8, "blurb": "Variable types, distributions (normal, exponential, power law, binomial, Zipf), Pearson, chi-squared, t-test, p-values.", "published": true },
     { "slug": "chapter-3", "src": "03.md", "num": "3", "short": "Unit 3", "title": "Numeric Data", "hours": 9, "blurb": "Multiple regression in matrix form, OLS, R² and adjusted R², VIF, Nadaraya–Watson kernel regression, PCA.", "published": true },

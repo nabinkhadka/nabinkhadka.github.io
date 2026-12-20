@@ -197,8 +197,16 @@ function linkRefs(html, chap, idMap) {
         return p;
       }
       if (skip > 0) return p;
-      return p.replace(/(?:\b(0[0-6])\s)?§\s?(\d+[A-Z]?(?:\.(?:\d+|x))*)/g, (whole, cnum, sec) => {
-        const target = cnum ? chapters.find((c) => c.num === String(+cnum)) : chap;
+      // A bare "§x" that directly follows "0N §y" (only commas, dashes, "(N3)" notes between) belongs to chapter 0N.
+      let inherit = null;
+      let lastEnd = 0;
+      return p.replace(/(?:\b(0[0-6])\s)?§\s?(\d+[A-Z]?(?:\.(?:\d+|x))*)/g, (whole, cnum, sec, offset) => {
+        const gap = p.slice(lastEnd, offset);
+        if (cnum) inherit = cnum;
+        else if (!/^(?:[\s,–\-]|\d+(?:\.\d+)*|\(N\d+\)|and)*$/.test(gap)) inherit = null;
+        lastEnd = offset + whole.length;
+        const num = cnum || inherit;
+        const target = num ? chapters.find((c) => c.num === String(+num)) : chap;
         if (!target || !target.live) return whole;
         const ids = idMap.get(target.slug);
         let parts2 = sec.toLowerCase().split(".");
