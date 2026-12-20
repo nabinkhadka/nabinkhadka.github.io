@@ -8,71 +8,71 @@
 <meta name="theme-color" content="#F7F6F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#18201D" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../myicon.ico">
-<script>(function(){try{var t=localStorage.getItem("dsn-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("dsn-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")})();</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="page-chapter">
+<body class="page-chapter" data-chapter="chapter-2" data-total="11">
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">ds</span><span>DS Notes</span></a>
     <div class="topbar-actions">
-      <button class="btn-icon" id="toc-toggle" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></button>
+      <button class="btn-icon search-open" data-search-open aria-label="Search notes" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="label">Search</span><kbd>/</kbd></button>
+      <button class="btn-icon" id="toc-toggle" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="label">Sections</span></button>
       <button class="btn-icon" id="theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
   </div>
 </header>
 <div class="layout">
-  <aside class="toc" id="toc" aria-label="Table of contents">
+  <aside class="toc" id="toc" aria-label="Chapter sections">
     <div class="toc-inner">
-      <div class="toc-head"><span>On this page</span><button class="btn-icon toc-close" id="toc-close" aria-label="Close contents">✕</button></div>
-      <ol class="toc-list"><li class="l2"><a href="#s-0">0. How this unit is asked in exams</a></li>
-<li class="l2"><a href="#s-1">1. Types of Variables (2.1)</a></li>
-<li class="l2"><a href="#s-1a">1A. Basic Statistics Toolkit (needed for every later topic)</a></li>
-<li class="l3"><a href="#s-1a-1">1A.1 Population vs sample; descriptive vs inferential</a></li>
-<li class="l3"><a href="#s-1a-2">1A.2 Measures of central tendency</a></li>
-<li class="l3"><a href="#s-1a-3">1A.3 Measures of dispersion (spread)</a></li>
-<li class="l3"><a href="#s-1a-4">1A.4 Five-number summary, boxplot and IQR outliers</a></li>
-<li class="l3"><a href="#s-1a-5">1A.5 Probability basics: PMF, PDF, CDF, expected value</a></li>
-<li class="l3"><a href="#s-1a-6">1A.6 Common distributions: one table to remember</a></li>
-<li class="l3"><a href="#s-1a-7">1A.7 Choosing a chart (visualising an empirical distribution)</a></li>
-<li class="l2"><a href="#s-2">2. Empirical Distribution (2.2)</a></li>
-<li class="l3"><a href="#s-2-1">2.1 Definition</a></li>
-<li class="l3"><a href="#s-2-2">2.2 Histogram (numeric data)</a></li>
-<li class="l3"><a href="#s-2-3">2.3 Normal (Gaussian) Distribution</a></li>
-<li class="l3"><a href="#s-2-4">2.4 Exponential Distribution</a></li>
-<li class="l3"><a href="#s-2-5">2.5 Power-Law Distribution ★</a></li>
-<li class="l3"><a href="#s-2-6">2.6 Bar Plots (categorical data)</a></li>
-<li class="l3"><a href="#s-2-7">2.7 Binomial Distribution</a></li>
-<li class="l3"><a href="#s-2-8">2.8 Zipf&#39;s Law ★</a></li>
-<li class="l2"><a href="#s-3">3. Correlation Analysis — Numeric vs Numeric (2.3.1)</a></li>
-<li class="l3"><a href="#s-3-1">3.1 Covariance</a></li>
-<li class="l3"><a href="#s-3-2">3.2 Karl Pearson&#39;s correlation coefficient</a></li>
-<li class="l3"><a href="#s-3-3">3.3 Spearman&#39;s rank &amp; Kendall&#39;s tau (ordinal / non-normal / monotonic)</a></li>
-<li class="l3"><a href="#s-3-4">3.4 Why Pearson may miss non-linear relationships (★ Set A)</a></li>
-<li class="l3"><a href="#s-3-5">3.5 Correlation ≠ causation</a></li>
-<li class="l2"><a href="#s-4">4. Correlation for Categorical Variables (2.3.2) and Mixed Types (2.3.3)</a></li>
-<li class="l3"><a href="#s-4-1">4.1 Cross-tabulation (contingency table)</a></li>
-<li class="l3"><a href="#s-4-2">4.2 Chi-squared test of independence ★</a></li>
-<li class="l3"><a href="#s-4-3">4.3 Numeric vs categorical (2.3.3)</a></li>
-<li class="l2"><a href="#s-5">5. Statistical Significance (2.4) ★</a></li>
-<li class="l3"><a href="#s-5-1">5.1 The idea</a></li>
-<li class="l3"><a href="#s-5-2">5.2 p-value</a></li>
-<li class="l3"><a href="#s-5-3">5.3 t-value / t-test</a></li>
-<li class="l3"><a href="#s-5-4">5.4 Chi-squared statistic</a></li>
-<li class="l2"><a href="#s-6">6. Solved Exam Numericals</a></li>
-<li class="l3"><a href="#s-6-1">6.1 ★ Normal or exponential? (Assignment 2, Set B)</a></li>
-<li class="l3"><a href="#s-6-2">6.2 Uniform, exponential or normal? (EEC preboard)</a></li>
-<li class="l3"><a href="#s-6-3">6.3 ★ χ² test: momo preference vs gender (Assignment 2, Set A, preboards)</a></li>
-<li class="l3"><a href="#s-6-4">6.4 ★ Karl Pearson r between x₁ and x₂ (Assignment 2, Set C, COEM preboard)</a></li>
-<li class="l3"><a href="#s-6-5">6.5 ★ Age vs Income (Set A, Cosmos TT)</a></li>
-<li class="l3"><a href="#s-6-6">6.6 Age vs Salary (PU 2025 Spring Q2b)</a></li>
-<li class="l3"><a href="#s-6-7">6.7 ★ t-test: male vs female refreshment spending (Assignment 2, Set C, EEC preboard)</a></li>
-<li class="l3"><a href="#s-6-8">6.8 Pearson r (PEC/NAST/COEM practice — corrected answers)</a></li>
-<li class="l2"><a href="#s-7">7. Assignment 1 — Theory Answers &amp; Case Study Guide</a></li>
-<li class="l2"><a href="#s-8">8. Other Useful Concepts (from various colleges)</a></li>
-<li class="l2"><a href="#s-9">9. Quick Revision Sheet</a></li></ol>
+      <div class="toc-head"><span>Sections</span><button class="btn-icon toc-close" id="toc-close" aria-label="Close sections">✕</button></div>
+      <div class="toc-progress"><div class="meter" aria-hidden="true"><span data-meter></span></div><span class="toc-progress-text" data-progress-text>0 of 11 done</span></div>
+      <ol class="step-list"><li class="step-item" data-step-link="s-0">
+        <a href="#s-0"><span class="step-dot" aria-hidden="true">1</span><span class="step-name">0. How this unit is asked in exams</span></a>
+        
+      </li>
+<li class="step-item" data-step-link="s-1">
+        <a href="#s-1"><span class="step-dot" aria-hidden="true">2</span><span class="step-name">1. Types of Variables (2.1)</span></a>
+        
+      </li>
+<li class="step-item" data-step-link="s-1a">
+        <a href="#s-1a"><span class="step-dot" aria-hidden="true">3</span><span class="step-name">1A. Basic Statistics Toolkit (needed for every later topic)</span></a>
+        <ol class="sub-list"><li><a href="#s-1a-1">1A.1 Population vs sample; descriptive vs inferential</a></li><li><a href="#s-1a-2">1A.2 Measures of central tendency</a></li><li><a href="#s-1a-3">1A.3 Measures of dispersion (spread)</a></li><li><a href="#s-1a-4">1A.4 Five-number summary, boxplot and IQR outliers</a></li><li><a href="#s-1a-5">1A.5 Probability basics: PMF, PDF, CDF, expected value</a></li><li><a href="#s-1a-6">1A.6 Common distributions: one table to remember</a></li><li><a href="#s-1a-7">1A.7 Choosing a chart (visualising an empirical distribution)</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="s-2">
+        <a href="#s-2"><span class="step-dot" aria-hidden="true">4</span><span class="step-name">2. Empirical Distribution (2.2)</span></a>
+        <ol class="sub-list"><li><a href="#s-2-1">2.1 Definition</a></li><li><a href="#s-2-2">2.2 Histogram (numeric data)</a></li><li><a href="#s-2-3">2.3 Normal (Gaussian) Distribution</a></li><li><a href="#s-2-4">2.4 Exponential Distribution</a></li><li><a href="#s-2-5">2.5 Power-Law Distribution ★</a></li><li><a href="#s-2-6">2.6 Bar Plots (categorical data)</a></li><li><a href="#s-2-7">2.7 Binomial Distribution</a></li><li><a href="#s-2-8">2.8 Zipf&#39;s Law ★</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="s-3">
+        <a href="#s-3"><span class="step-dot" aria-hidden="true">5</span><span class="step-name">3. Correlation Analysis — Numeric vs Numeric (2.3.1)</span></a>
+        <ol class="sub-list"><li><a href="#s-3-1">3.1 Covariance</a></li><li><a href="#s-3-2">3.2 Karl Pearson&#39;s correlation coefficient</a></li><li><a href="#s-3-3">3.3 Spearman&#39;s rank &amp; Kendall&#39;s tau (ordinal / non-normal / monotonic)</a></li><li><a href="#s-3-4">3.4 Why Pearson may miss non-linear relationships (★ Set A)</a></li><li><a href="#s-3-5">3.5 Correlation ≠ causation</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="s-4">
+        <a href="#s-4"><span class="step-dot" aria-hidden="true">6</span><span class="step-name">4. Correlation for Categorical Variables (2.3.2) and Mixed Types (2.3.3)</span></a>
+        <ol class="sub-list"><li><a href="#s-4-1">4.1 Cross-tabulation (contingency table)</a></li><li><a href="#s-4-2">4.2 Chi-squared test of independence ★</a></li><li><a href="#s-4-3">4.3 Numeric vs categorical (2.3.3)</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="s-5">
+        <a href="#s-5"><span class="step-dot" aria-hidden="true">7</span><span class="step-name">5. Statistical Significance (2.4) ★</span></a>
+        <ol class="sub-list"><li><a href="#s-5-1">5.1 The idea</a></li><li><a href="#s-5-2">5.2 p-value</a></li><li><a href="#s-5-3">5.3 t-value / t-test</a></li><li><a href="#s-5-4">5.4 Chi-squared statistic</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="s-6">
+        <a href="#s-6"><span class="step-dot" aria-hidden="true">8</span><span class="step-name">6. Solved Exam Numericals</span></a>
+        <ol class="sub-list"><li><a href="#s-6-1">6.1 ★ Normal or exponential? (Assignment 2, Set B)</a></li><li><a href="#s-6-2">6.2 Uniform, exponential or normal? (EEC preboard)</a></li><li><a href="#s-6-3">6.3 ★ χ² test: momo preference vs gender (Assignment 2, Set A, preboards)</a></li><li><a href="#s-6-4">6.4 ★ Karl Pearson r between x₁ and x₂ (Assignment 2, Set C, COEM preboard)</a></li><li><a href="#s-6-5">6.5 ★ Age vs Income (Set A, Cosmos TT)</a></li><li><a href="#s-6-6">6.6 Age vs Salary (PU 2025 Spring Q2b)</a></li><li><a href="#s-6-7">6.7 ★ t-test: male vs female refreshment spending (Assignment 2, Set C, EEC preboard)</a></li><li><a href="#s-6-8">6.8 Pearson r (PEC/NAST/COEM practice — corrected answers)</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="s-7">
+        <a href="#s-7"><span class="step-dot" aria-hidden="true">9</span><span class="step-name">7. Assignment 1 — Theory Answers &amp; Case Study Guide</span></a>
+        
+      </li>
+<li class="step-item" data-step-link="s-8">
+        <a href="#s-8"><span class="step-dot" aria-hidden="true">10</span><span class="step-name">8. Other Useful Concepts (from various colleges)</span></a>
+        
+      </li>
+<li class="step-item" data-step-link="s-9">
+        <a href="#s-9"><span class="step-dot" aria-hidden="true">11</span><span class="step-name">9. Quick Revision Sheet</span></a>
+        
+      </li></ol>
       <div class="toc-head small"><span>Chapters</span></div>
       <ol class="chap-list"><li><a href="start-here.html"><span class="num">★</span>Course Map, Formula Sheet &amp; Revision Plan</a></li><li><a href="chapter-1.html"><span class="num">1</span>Data Analysis Pipeline</a></li><li class="current"><a href="chapter-2.html"><span class="num">2</span>Statistical Foundation</a></li><li><a href="chapter-3.html"><span class="num">3</span>Numeric Data</a></li></ol>
     </div>
@@ -81,16 +81,23 @@
   <main id="main" class="content">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="./">All chapters</a> <span aria-hidden="true">/</span> <span>Unit 2</span></nav>
     <header class="chapter-head">
-      <p class="eyebrow">Chapter 2 · Unit 2 · 8 hrs</p>
+      <p class="eyebrow">Chapter 2 · 8 hrs · 11 sections</p>
       <h1>Statistical Foundation</h1>
       <p class="lede">Variable types, distributions (normal, exponential, power law, binomial, Zipf), Pearson, chi-squared, t-test, p-values.</p>
     </header>
-    <article class="prose">
-<blockquote class="callout note">
+    <div class="progress-strip" id="progress-strip">
+      <div class="progress-row">
+        <span class="progress-label"><strong data-step-num>1</strong> / 11<span class="progress-title" data-step-title></span></span>
+        <span class="progress-done" data-progress-text>0 of 11 done</span>
+      </div>
+      <nav class="segs" aria-label="Sections"><a class="seg" href="#s-0" data-seg="s-0" title="1. 0. How this unit is asked in exams"><span class="sr">Section 1</span></a><a class="seg" href="#s-1" data-seg="s-1" title="2. 1. Types of Variables (2.1)"><span class="sr">Section 2</span></a><a class="seg" href="#s-1a" data-seg="s-1a" title="3. 1A. Basic Statistics Toolkit (needed for every later topic)"><span class="sr">Section 3</span></a><a class="seg" href="#s-2" data-seg="s-2" title="4. 2. Empirical Distribution (2.2)"><span class="sr">Section 4</span></a><a class="seg" href="#s-3" data-seg="s-3" title="5. 3. Correlation Analysis — Numeric vs Numeric (2.3.1)"><span class="sr">Section 5</span></a><a class="seg" href="#s-4" data-seg="s-4" title="6. 4. Correlation for Categorical Variables (2.3.2) and Mixed Types (2.3.3)"><span class="sr">Section 6</span></a><a class="seg" href="#s-5" data-seg="s-5" title="7. 5. Statistical Significance (2.4) ★"><span class="sr">Section 7</span></a><a class="seg" href="#s-6" data-seg="s-6" title="8. 6. Solved Exam Numericals"><span class="sr">Section 8</span></a><a class="seg" href="#s-7" data-seg="s-7" title="9. 7. Assignment 1 — Theory Answers &amp; Case Study Guide"><span class="sr">Section 9</span></a><a class="seg" href="#s-8" data-seg="s-8" title="10. 8. Other Useful Concepts (from various colleges)"><span class="sr">Section 10</span></a><a class="seg" href="#s-9" data-seg="s-9" title="11. 9. Quick Revision Sheet"><span class="sr">Section 11</span></a></nav>
+    </div>
+    <article class="prose" id="prose">
+<section class="step" data-step="s-0" aria-labelledby="s-0"><h2 id="s-0"><a class="anchor" href="#s-0" aria-label="Link to this section">#</a>0. How this unit is asked in exams</h2><blockquote class="callout note">
 <p><strong>Syllabus:</strong> 2.1 Types of variables: numeric &amp; categorical · 2.2 Empirical distribution — 2.2.1 Numeric data: histograms, normal, exponential, power laws · 2.2.2 Categorical data: bar plots, binomial distribution, Zipf&#39;s law · 2.3 Correlation analysis — 2.3.1 Pearson correlation · 2.3.2 Cross-tabulation · 2.3.3 Correlation between numeric &amp; categorical variables · 2.4 Statistical significance: p-value, t-value, chi-squared</p>
 </blockquote>
 <hr>
-<h2 id="s-0"><a class="anchor" href="#s-0" aria-label="Link to this section">#</a>0. How this unit is asked in exams</h2>
+
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -173,8 +180,8 @@
 <blockquote class="callout tip">
 <p>📝 <strong>Examiner&#39;s guidance (EEC):</strong> Unit 2 numericals ask you to <strong>interpret empirical distributions visually</strong> and test your understanding of <strong>correlation, p-values, and χ²</strong>.</p>
 </blockquote>
-<hr>
-<h2 id="s-1"><a class="anchor" href="#s-1" aria-label="Link to this section">#</a>1. Types of Variables (2.1)</h2>
+</section>
+<section class="step" data-step="s-1" aria-labelledby="s-1"><h2 id="s-1"><a class="anchor" href="#s-1" aria-label="Link to this section">#</a>1. Types of Variables (2.1)</h2>
 <p>A <strong>variable</strong> is a characteristic of an object, event or person that can take different values from one observation to the next (height, gender, marks…). In a dataset, rows are <strong>observations</strong> and columns are <strong>variables (features)</strong>.</p>
 <figure class="diagram"><pre class="mermaid">flowchart TB
     V[Variable] --&gt; N[&quot;Numeric / Quantitative&lt;br/&gt;(numbers, arithmetic makes sense)&quot;]
@@ -359,8 +366,8 @@
 <td>Can be costly to collect; may miss context/meaning</td>
 </tr>
 </tbody></table></div>
-<hr>
-<h2 id="s-1a"><a class="anchor" href="#s-1a" aria-label="Link to this section">#</a>1A. Basic Statistics Toolkit (needed for every later topic)</h2>
+</section>
+<section class="step" data-step="s-1a" aria-labelledby="s-1a"><h2 id="s-1a"><a class="anchor" href="#s-1a" aria-label="Link to this section">#</a>1A. Basic Statistics Toolkit (needed for every later topic)</h2>
 <h3 id="s-1a-1"><a class="anchor" href="#s-1a-1" aria-label="Link to this section">#</a>1A.1 Population vs sample; descriptive vs inferential</h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -683,7 +690,8 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </tr>
 </tbody></table></div>
 <p><strong>Histogram vs bar graph:</strong> a histogram is for <em>continuous numeric</em> data grouped into intervals (no gaps, order fixed by the number line). A bar graph is for <em>categories</em> (gaps between bars, order can be rearranged).</p>
-<h2 id="s-2"><a class="anchor" href="#s-2" aria-label="Link to this section">#</a>2. Empirical Distribution (2.2)</h2>
+</section>
+<section class="step" data-step="s-2" aria-labelledby="s-2"><h2 id="s-2"><a class="anchor" href="#s-2" aria-label="Link to this section">#</a>2. Empirical Distribution (2.2)</h2>
 <h3 id="s-2-1"><a class="anchor" href="#s-2-1" aria-label="Link to this section">#</a>2.1 Definition</h3>
 <p>&quot;Empirical&quot; means <strong>observed</strong>. The <strong>empirical distribution</strong> is the probability distribution of a variable <strong>inferred from the data</strong>, i.e., the relative frequency of each value (or range of values) in the sample, without assuming a theoretical model (normal, binomial…). It shows &quot;what the data tell us, not what we assume&quot;.</p>
 <ul>
@@ -1224,8 +1232,8 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><strong>Data quality checks:</strong> deviations from Zipf may indicate fake/generated data.
 <strong>Limitations:</strong> approximate only; best for large datasets; the exponent varies by domain.</li>
 </ul>
-<hr>
-<h2 id="s-3"><a class="anchor" href="#s-3" aria-label="Link to this section">#</a>3. Correlation Analysis — Numeric vs Numeric (2.3.1)</h2>
+</section>
+<section class="step" data-step="s-3" aria-labelledby="s-3"><h2 id="s-3"><a class="anchor" href="#s-3" aria-label="Link to this section">#</a>3. Correlation Analysis — Numeric vs Numeric (2.3.1)</h2>
 <p><strong>Correlation</strong> measures how strongly two variables move together, and in which direction.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -1339,8 +1347,8 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </ul>
 <h3 id="s-3-5"><a class="anchor" href="#s-3-5" aria-label="Link to this section">#</a>3.5 Correlation ≠ causation</h3>
 <p>A high r can come from a <strong>confounder</strong> (ice-cream sales and drownings both rise in summer), <strong>reverse causation</strong>, or coincidence (spurious correlation). See Unit 5.</p>
-<hr>
-<h2 id="s-4"><a class="anchor" href="#s-4" aria-label="Link to this section">#</a>4. Correlation for Categorical Variables (2.3.2) and Mixed Types (2.3.3)</h2>
+</section>
+<section class="step" data-step="s-4" aria-labelledby="s-4"><h2 id="s-4"><a class="anchor" href="#s-4" aria-label="Link to this section">#</a>4. Correlation for Categorical Variables (2.3.2) and Mixed Types (2.3.3)</h2>
 <h3 id="s-4-1"><a class="anchor" href="#s-4-1" aria-label="Link to this section">#</a>4.1 Cross-tabulation (contingency table)</h3>
 <p>A <strong>cross-tab</strong> shows the <strong>joint frequency distribution</strong> of two (or more) categorical variables: rows = categories of one, columns = categories of the other, with marginal (row/column) totals and a grand total.</p>
 <p><em>Example (NCIT):</em></p>
@@ -1623,8 +1631,8 @@ Types: one-way (one factor), two-way (two factors + interaction, e.g., diet and 
 <td>Spearman ρ, Kendall τ</td>
 </tr>
 </tbody></table></div>
-<hr>
-<h2 id="s-5"><a class="anchor" href="#s-5" aria-label="Link to this section">#</a>5. Statistical Significance (2.4) ★</h2>
+</section>
+<section class="step" data-step="s-5" aria-labelledby="s-5"><h2 id="s-5"><a class="anchor" href="#s-5" aria-label="Link to this section">#</a>5. Statistical Significance (2.4) ★</h2>
 <h3 id="s-5-1"><a class="anchor" href="#s-5-1" aria-label="Link to this section">#</a>5.1 The idea</h3>
 <p><strong>Statistical significance</strong> tells us how <strong>reliable</strong> an inference from sample data is, i.e., whether an observed effect (difference, correlation) is likely <strong>real</strong> or could easily be due to <strong>random chance</strong> (sampling variation). It can only be judged <strong>by assuming a hypothesis is true</strong> (the null hypothesis) and checking whether the data are consistent with it. Larger samples → more reliable estimates.</p>
 <p><em>EEC example:</em> survey 100 people (50 male, 50 female) about liking buff momo. Is the gender difference real? Assume H₀: both genders have the same preference, then test whether the data are consistent with H₀.</p>
@@ -1906,8 +1914,8 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <td>t</td>
 </tr>
 </tbody></table></div>
-<hr>
-<h2 id="s-6"><a class="anchor" href="#s-6" aria-label="Link to this section">#</a>6. Solved Exam Numericals</h2>
+</section>
+<section class="step" data-step="s-6" aria-labelledby="s-6"><h2 id="s-6"><a class="anchor" href="#s-6" aria-label="Link to this section">#</a>6. Solved Exam Numericals</h2>
 <h3 id="s-6-1"><a class="anchor" href="#s-6-1" aria-label="Link to this section">#</a>6.1 ★ Normal or exponential? (Assignment 2, Set B)</h3>
 <p><strong>Data (n = 30):</strong> 0.76, 1.53, 0.12, 2.44, 2.66, 3.84, 1.03, 6.31, 2.03, 4.61, 9.53, 10.39, 3.69, 6.63, 6.4, 5.01, 2.99, 1.18, 0.35, 0.44, 1.99, 7.04, 3.05, 7.89, 1.44, 1.11, 7.53, 10.4, 1.72, 4.96</p>
 <p><strong>Step 1 — frequency table (bin width 2; n = 30 → Sturges k ≈ 6):</strong></p>
@@ -2514,8 +2522,8 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <td>−0.855 (inverted-U pattern; r misses the rise before 25 °C)</td>
 </tr>
 </tbody></table></div>
-<hr>
-<h2 id="s-7"><a class="anchor" href="#s-7" aria-label="Link to this section">#</a>7. Assignment 1 — Theory Answers &amp; Case Study Guide</h2>
+</section>
+<section class="step" data-step="s-7" aria-labelledby="s-7"><h2 id="s-7"><a class="anchor" href="#s-7" aria-label="Link to this section">#</a>7. Assignment 1 — Theory Answers &amp; Case Study Guide</h2>
 <p><strong>Q1. Real-life examples (three each)</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -2576,8 +2584,8 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><em>Variables explaining ICT variation:</em> <strong>area (urban/rural), province, wealth index quintile, education level, age group, ethnicity of household head</strong>. Wealth and education usually show the largest gradients (e.g., internet use rises sharply from the poorest to the richest quintile).</li>
 <li><em>χ² for mass-media exposure × province (Table SR.9.1W):</em> convert percentages to counts using the weighted number of women per province; build the province × exposure (yes/no) table; compute <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mi>i</mi></msub><msub><mi>C</mi><mi>j</mi></msub><mi mathvariant="normal">/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">E_{ij}=R_iC_j/N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">ij</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> and χ² = Σ(O − E)²/E; df = (7 − 1)(2 − 1) = 6; critical value <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>χ</mi><mrow><mn>0.05</mn><mo separator="true">,</mo><mn>6</mn></mrow><mn>2</mn></msubsup><mo>=</mo><mn>12.59</mn></mrow><annotation encoding="application/x-tex">\chi^2_{0.05,6}=12.59</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1983em;vertical-align:-0.3842em;"></span><span class="mord"><span class="mord mathnormal">χ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.4519em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.05</span><span class="mpunct mtight">,</span><span class="mord mtight">6</span></span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3842em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">12.59</span></span></span></span>. With MICS sample sizes (thousands), even moderate percentage differences between provinces (e.g., Bagmati vs Karnali) give χ² far above 12.59 → <strong>exposure is linked with location</strong>. (Also report Cramér&#39;s V, because with large n even small differences become &quot;significant&quot;.)</li>
 </ol>
-<hr>
-<h2 id="s-8"><a class="anchor" href="#s-8" aria-label="Link to this section">#</a>8. Other Useful Concepts (from various colleges)</h2>
+</section>
+<section class="step" data-step="s-8" aria-labelledby="s-8"><h2 id="s-8"><a class="anchor" href="#s-8" aria-label="Link to this section">#</a>8. Other Useful Concepts (from various colleges)</h2>
 <ul>
 <li><strong>Mean, median, mode:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\bar x=\frac1N\sum x_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5678em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>; median = middle value of sorted data (average of two middle values if N is even); mode = most frequent value (peak of the distribution).</li>
 <li><strong>CDF</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>≤</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(x)=P(X\le x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span>: 0 ≤ F ≤ 1, non-decreasing, F(−∞) = 0, F(∞) = 1.</li>
@@ -2588,8 +2596,8 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><strong>Stability of algorithms (EEC):</strong> an algorithm is <em>unstable</em> if a small change in the data changes the model a lot (e.g., decision trees). Stability depends on both data and algorithm; regularization helps.</li>
 <li><strong>Imbalanced data (EEC):</strong> the sample under-represents some categories (minority ethnic groups in surveys; trucks vs motorbikes in Kathmandu street photos), which makes inferences unreliable for those groups. Remedies (resampling, weighting) are debated.</li>
 </ul>
-<hr>
-<h2 id="s-9"><a class="anchor" href="#s-9" aria-label="Link to this section">#</a>9. Quick Revision Sheet</h2>
+</section>
+<section class="step" data-step="s-9" aria-labelledby="s-9"><h2 id="s-9"><a class="anchor" href="#s-9" aria-label="Link to this section">#</a>9. Quick Revision Sheet</h2>
 <ul>
 <li>Variables: numeric (discrete/continuous) vs categorical (nominal/ordinal/binary).</li>
 <li>Empirical distribution = relative frequencies from data; ECDF <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>F</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">#</mi><mo stretchy="false">{</mo><msub><mi>x</mi><mi>i</mi></msub><mo>≤</mo><mi>x</mi><mo stretchy="false">}</mo><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\hat F(x)=\#\{x_i\le x\}/n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1968em;vertical-align:-0.25em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9468em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">#</span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mclose">}</span><span class="mord">/</span><span class="mord mathnormal">n</span></span></span></span>.</li>
@@ -2634,18 +2642,34 @@ c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2341em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.4461em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord accent mtight"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-2.7em;"><span class="pstrut" style="height:2.7em;"></span><span class="mord mathnormal mtight">x</span></span><span style="top:-2.7em;"><span class="pstrut" style="height:2.7em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord mtight">ˉ</span></span></span></span></span></span></span><span class="mbin mtight">−</span><span class="mord mtight"><span class="mord mathnormal mtight">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.5491em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>; |t| &gt; ~2 significant.</li>
 <li>p-value = P(data at least this extreme | H₀); reject if p ≤ α.</li>
 </ul>
+</section>
 
     </article>
+    <nav class="step-nav" id="step-nav" aria-label="Section navigation">
+      <button class="btn" data-prev type="button">← Previous</button>
+      <button class="btn btn-primary" data-next type="button">Mark done &amp; continue →</button>
+    </nav>
+    <div class="chapter-end" id="chapter-end" hidden>
+      <p><strong>Chapter complete.</strong> Review the revision sheet before the exam.</p>
+      <a class="btn btn-primary" href="chapter-3.html">Next chapter: Numeric Data →</a>
+    </div>
     <nav class="pager" aria-label="Chapter navigation">
-      <a class="pager-link prev" href="chapter-1.html"><span class="dir">← Previous</span><span class="ttl">Data Analysis Pipeline</span></a>
-      <a class="pager-link next" href="chapter-3.html"><span class="dir">Next →</span><span class="ttl">Numeric Data</span></a>
+      <a class="pager-link prev" href="chapter-1.html"><span class="dir">← Previous chapter</span><span class="ttl">Data Analysis Pipeline</span></a>
+      <a class="pager-link next" href="chapter-3.html"><span class="dir">Next chapter →</span><span class="ttl">Numeric Data</span></a>
     </nav>
     <footer class="site-footer">
   <p>Notes for bachelor students · Nabin Khadka · <a href="../">nabinkhadka.github.io</a></p>
 </footer>
   </main>
 </div>
-<button class="to-top" id="to-top" aria-label="Back to top" hidden>↑</button>
+<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search-input" type="search" placeholder="Search topics, formulas, numericals…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button class="btn-icon search-esc" data-search-close aria-label="Close search">Esc</button></div>
+    <ol class="search-results" id="search-results" role="listbox"></ol>
+    <p class="search-hint" id="search-hint">Try “chi-squared”, “VIF”, “KDD”, “bandwidth”, “standardize”.</p>
+  </div>
+</div>
 <script src="assets/app.js" defer></script>
 <script type="module">window.DSN_MERMAID="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";</script><script type="module" src="assets/diagrams.js"></script>
 </body>

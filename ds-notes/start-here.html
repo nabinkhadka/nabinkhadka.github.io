@@ -8,34 +8,43 @@
 <meta name="theme-color" content="#F7F6F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#18201D" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../myicon.ico">
-<script>(function(){try{var t=localStorage.getItem("dsn-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("dsn-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")})();</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="page-chapter">
+<body class="page-chapter" data-chapter="start-here" data-total="4">
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">ds</span><span>DS Notes</span></a>
     <div class="topbar-actions">
-      <button class="btn-icon" id="toc-toggle" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></button>
+      <button class="btn-icon search-open" data-search-open aria-label="Search notes" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="label">Search</span><kbd>/</kbd></button>
+      <button class="btn-icon" id="toc-toggle" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="label">Sections</span></button>
       <button class="btn-icon" id="theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
   </div>
 </header>
 <div class="layout">
-  <aside class="toc" id="toc" aria-label="Table of contents">
+  <aside class="toc" id="toc" aria-label="Chapter sections">
     <div class="toc-inner">
-      <div class="toc-head"><span>On this page</span><button class="btn-icon toc-close" id="toc-close" aria-label="Close contents">✕</button></div>
-      <ol class="toc-list"><li class="l2"><a href="#course-map">🗺️ Course map</a></li>
-<li class="l2"><a href="#errata-mistakes-found-in-college-notes-corrected-in-these-fi">⚠️ Errata: mistakes found in college notes (corrected in these files)</a></li>
-<li class="l2"><a href="#master-formula-sheet">🧮 Master formula sheet</a></li>
-<li class="l3"><a href="#unit-1">Unit 1</a></li>
-<li class="l3"><a href="#unit-2">Unit 2</a></li>
-<li class="l3"><a href="#unit-3">Unit 3</a></li>
-<li class="l3"><a href="#unit-4">Unit 4</a></li>
-<li class="l3"><a href="#unit-5">Unit 5</a></li>
-<li class="l2"><a href="#suggested-7-day-revision-plan">🗓️ Suggested 7-day revision plan</a></li></ol>
+      <div class="toc-head"><span>Sections</span><button class="btn-icon toc-close" id="toc-close" aria-label="Close sections">✕</button></div>
+      <div class="toc-progress"><div class="meter" aria-hidden="true"><span data-meter></span></div><span class="toc-progress-text" data-progress-text>0 of 4 done</span></div>
+      <ol class="step-list"><li class="step-item" data-step-link="course-map">
+        <a href="#course-map"><span class="step-dot" aria-hidden="true">1</span><span class="step-name">🗺️ Course map</span></a>
+        
+      </li>
+<li class="step-item" data-step-link="errata-mistakes-found-in-college-notes-corrected-in-these-fi">
+        <a href="#errata-mistakes-found-in-college-notes-corrected-in-these-fi"><span class="step-dot" aria-hidden="true">2</span><span class="step-name">⚠️ Errata: mistakes found in college notes (corrected in these files)</span></a>
+        
+      </li>
+<li class="step-item" data-step-link="master-formula-sheet">
+        <a href="#master-formula-sheet"><span class="step-dot" aria-hidden="true">3</span><span class="step-name">🧮 Master formula sheet</span></a>
+        <ol class="sub-list"><li><a href="#unit-1">Unit 1</a></li><li><a href="#unit-2">Unit 2</a></li><li><a href="#unit-3">Unit 3</a></li><li><a href="#unit-4">Unit 4</a></li><li><a href="#unit-5">Unit 5</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="suggested-7-day-revision-plan">
+        <a href="#suggested-7-day-revision-plan"><span class="step-dot" aria-hidden="true">4</span><span class="step-name">🗓️ Suggested 7-day revision plan</span></a>
+        
+      </li></ol>
       <div class="toc-head small"><span>Chapters</span></div>
       <ol class="chap-list"><li class="current"><a href="start-here.html"><span class="num">★</span>Course Map, Formula Sheet &amp; Revision Plan</a></li><li><a href="chapter-1.html"><span class="num">1</span>Data Analysis Pipeline</a></li><li><a href="chapter-2.html"><span class="num">2</span>Statistical Foundation</a></li><li><a href="chapter-3.html"><span class="num">3</span>Numeric Data</a></li></ol>
     </div>
@@ -44,12 +53,19 @@
   <main id="main" class="content">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="./">All chapters</a> <span aria-hidden="true">/</span> <span>Start here</span></nav>
     <header class="chapter-head">
-      <p class="eyebrow">Overview</p>
+      <p class="eyebrow">Overview · 4 sections</p>
       <h1>Course Map, Formula Sheet &amp; Revision Plan</h1>
       <p class="lede">How to use these notes, the course map, every formula on one page, corrected errata and a 7-day revision plan.</p>
     </header>
-    <article class="prose">
-<p>Data Science &amp; Analytics (PU, BE IT/CE/SE, Semester VI, CMP 360). These notes follow the syllabus unit by unit. Each chapter has theory, diagrams, fully solved numericals and a quick revision sheet at the end.</p>
+    <div class="progress-strip" id="progress-strip">
+      <div class="progress-row">
+        <span class="progress-label"><strong data-step-num>1</strong> / 4<span class="progress-title" data-step-title></span></span>
+        <span class="progress-done" data-progress-text>0 of 4 done</span>
+      </div>
+      <nav class="segs" aria-label="Sections"><a class="seg" href="#course-map" data-seg="course-map" title="1. 🗺️ Course map"><span class="sr">Section 1</span></a><a class="seg" href="#errata-mistakes-found-in-college-notes-corrected-in-these-fi" data-seg="errata-mistakes-found-in-college-notes-corrected-in-these-fi" title="2. ⚠️ Errata: mistakes found in college notes (corrected in these files)"><span class="sr">Section 2</span></a><a class="seg" href="#master-formula-sheet" data-seg="master-formula-sheet" title="3. 🧮 Master formula sheet"><span class="sr">Section 3</span></a><a class="seg" href="#suggested-7-day-revision-plan" data-seg="suggested-7-day-revision-plan" title="4. 🗓️ Suggested 7-day revision plan"><span class="sr">Section 4</span></a></nav>
+    </div>
+    <article class="prose" id="prose">
+<section class="step" data-step="course-map" aria-labelledby="course-map"><h2 id="course-map"><a class="anchor" href="#course-map" aria-label="Link to this section">#</a>🗺️ Course map</h2><p>Data Science &amp; Analytics (PU, BE IT/CE/SE, Semester VI, CMP 360). These notes follow the syllabus unit by unit. Each chapter has theory, diagrams, fully solved numericals and a quick revision sheet at the end.</p>
 <p><strong>Symbols used in all chapters:</strong> ⭐ / ★ = asked in past or model papers · ✅ = fully solved numerical · ⚠️ = common mistake (or an error found in some notes) · 📝 = examiner/teacher guidance.</p>
 <p><strong>Exam source labels used in the question tables:</strong></p>
 <div class="table-wrap" tabindex="0"><table>
@@ -89,7 +105,7 @@
 </tr>
 </tbody></table></div>
 <hr>
-<h2 id="course-map"><a class="anchor" href="#course-map" aria-label="Link to this section">#</a>🗺️ Course map</h2>
+
 <figure class="diagram"><pre class="mermaid">graph LR
   U1[&quot;Unit 1&lt;br/&gt;Pipeline / KDD&lt;br/&gt;Preprocessing&quot;] --&gt; U2[&quot;Unit 2&lt;br/&gt;Distributions&lt;br/&gt;Correlation&lt;br/&gt;Significance&quot;]
   U2 --&gt; U3[&quot;Unit 3&lt;br/&gt;Numeric data:&lt;br/&gt;Regression, N-W, PCA&quot;]
@@ -111,8 +127,8 @@
   Q --&gt;|data ordered in time| TS[&quot;ARMA / ARIMA (stationarity first!)&quot;]
   Q --&gt;|does X cause Y?| CA[&quot;RCT / DAG / Granger (predictive only)&quot;]
 </pre></figure>
-<hr>
-<h2 id="errata-mistakes-found-in-college-notes-corrected-in-these-fi"><a class="anchor" href="#errata-mistakes-found-in-college-notes-corrected-in-these-fi" aria-label="Link to this section">#</a>⚠️ Errata: mistakes found in college notes (corrected in these files)</h2>
+</section>
+<section class="step" data-step="errata-mistakes-found-in-college-notes-corrected-in-these-fi" aria-labelledby="errata-mistakes-found-in-college-notes-corrected-in-these-fi"><h2 id="errata-mistakes-found-in-college-notes-corrected-in-these-fi"><a class="anchor" href="#errata-mistakes-found-in-college-notes-corrected-in-these-fi" aria-label="Link to this section">#</a>⚠️ Errata: mistakes found in college notes (corrected in these files)</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -201,8 +217,8 @@
 <td>05 §9.2</td>
 </tr>
 </tbody></table></div>
-<hr>
-<h2 id="master-formula-sheet"><a class="anchor" href="#master-formula-sheet" aria-label="Link to this section">#</a>🧮 Master formula sheet</h2>
+</section>
+<section class="step" data-step="master-formula-sheet" aria-labelledby="master-formula-sheet"><h2 id="master-formula-sheet"><a class="anchor" href="#master-formula-sheet" aria-label="Link to this section">#</a>🧮 Master formula sheet</h2>
 <h3 id="unit-1"><a class="anchor" href="#unit-1" aria-label="Link to this section">#</a>Unit 1</h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -540,8 +556,8 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <td>remove confounder</td>
 </tr>
 </tbody></table></div>
-<hr>
-<h2 id="suggested-7-day-revision-plan"><a class="anchor" href="#suggested-7-day-revision-plan" aria-label="Link to this section">#</a>🗓️ Suggested 7-day revision plan</h2>
+</section>
+<section class="step" data-step="suggested-7-day-revision-plan" aria-labelledby="suggested-7-day-revision-plan"><h2 id="suggested-7-day-revision-plan"><a class="anchor" href="#suggested-7-day-revision-plan" aria-label="Link to this section">#</a>🗓️ Suggested 7-day revision plan</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -587,18 +603,34 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </tr>
 </tbody></table></div>
 <p><strong>Exam-writing tips:</strong> define every symbol (SSE vs SSR naming differs between colleges); draw a diagram for every theory answer (KDD flow, tree, scatter plot, ACF bars, DAG); state H₀/H₁, α, df, critical value and a one-line conclusion for every test; for numericals, show a table of intermediate values. Examiners give step marks.</p>
+</section>
 
     </article>
+    <nav class="step-nav" id="step-nav" aria-label="Section navigation">
+      <button class="btn" data-prev type="button">← Previous</button>
+      <button class="btn btn-primary" data-next type="button">Mark done &amp; continue →</button>
+    </nav>
+    <div class="chapter-end" id="chapter-end" hidden>
+      <p><strong>Chapter complete.</strong> Review the revision sheet before the exam.</p>
+      <a class="btn btn-primary" href="chapter-1.html">Next chapter: Data Analysis Pipeline →</a>
+    </div>
     <nav class="pager" aria-label="Chapter navigation">
       <span></span>
-      <a class="pager-link next" href="chapter-1.html"><span class="dir">Next →</span><span class="ttl">Data Analysis Pipeline</span></a>
+      <a class="pager-link next" href="chapter-1.html"><span class="dir">Next chapter →</span><span class="ttl">Data Analysis Pipeline</span></a>
     </nav>
     <footer class="site-footer">
   <p>Notes for bachelor students · Nabin Khadka · <a href="../">nabinkhadka.github.io</a></p>
 </footer>
   </main>
 </div>
-<button class="to-top" id="to-top" aria-label="Back to top" hidden>↑</button>
+<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search-input" type="search" placeholder="Search topics, formulas, numericals…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button class="btn-icon search-esc" data-search-close aria-label="Close search">Esc</button></div>
+    <ol class="search-results" id="search-results" role="listbox"></ol>
+    <p class="search-hint" id="search-hint">Try “chi-squared”, “VIF”, “KDD”, “bandwidth”, “standardize”.</p>
+  </div>
+</div>
 <script src="assets/app.js" defer></script>
 <script type="module">window.DSN_MERMAID="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";</script><script type="module" src="assets/diagrams.js"></script>
 </body>

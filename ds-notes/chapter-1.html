@@ -8,58 +8,59 @@
 <meta name="theme-color" content="#F7F6F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#18201D" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../myicon.ico">
-<script>(function(){try{var t=localStorage.getItem("dsn-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("dsn-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")})();</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="page-chapter">
+<body class="page-chapter" data-chapter="chapter-1" data-total="8">
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">ds</span><span>DS Notes</span></a>
     <div class="topbar-actions">
-      <button class="btn-icon" id="toc-toggle" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></button>
+      <button class="btn-icon search-open" data-search-open aria-label="Search notes" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="label">Search</span><kbd>/</kbd></button>
+      <button class="btn-icon" id="toc-toggle" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="label">Sections</span></button>
       <button class="btn-icon" id="theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
   </div>
 </header>
 <div class="layout">
-  <aside class="toc" id="toc" aria-label="Table of contents">
+  <aside class="toc" id="toc" aria-label="Chapter sections">
     <div class="toc-inner">
-      <div class="toc-head"><span>On this page</span><button class="btn-icon toc-close" id="toc-close" aria-label="Close contents">✕</button></div>
-      <ol class="toc-list"><li class="l2"><a href="#s-0">0. How this unit is asked in exams</a></li>
-<li class="l2"><a href="#s-1">1. Basic Ideas</a></li>
-<li class="l3"><a href="#s-1-1">1.1 Data → Information → Knowledge</a></li>
-<li class="l3"><a href="#s-1-2">1.2 Data Science, Data Analysis, Data Mining, AI, ML</a></li>
-<li class="l3"><a href="#s-1-3">1.3 Significance and Applications of Data Analysis</a></li>
-<li class="l3"><a href="#s-1-4">1.4 What is a Data Analysis Pipeline?</a></li>
-<li class="l2"><a href="#s-2">2. Knowledge Discovery from Databases (KDD)</a></li>
-<li class="l3"><a href="#s-2-1">2.1 Definition</a></li>
-<li class="l3"><a href="#s-2-2">2.2 Steps of KDD (Han &amp; Kamber — 7 steps, used by EEC, NAST, PEC)</a></li>
-<li class="l3"><a href="#s-2-3">2.3 Alternative 5-step view (Fayyad; used by NCIT, Cosmos, COEM)</a></li>
-<li class="l3"><a href="#s-2-4">2.4 When is a pattern &quot;interesting&quot;? (Pattern evaluation)</a></li>
-<li class="l3"><a href="#s-2-5">2.5 Worked example — Fitness centre (NCIT/Cosmos)</a></li>
-<li class="l3"><a href="#s-2-6">2.6 KDD vs Data Mining, and KDD vs Data Science Pipeline</a></li>
-<li class="l3"><a href="#s-2-7">2.7 Importance of KDD</a></li>
-<li class="l2"><a href="#s-3">3. Structured, Semi-structured and Unstructured Data</a></li>
-<li class="l3"><a href="#s-3-1">3.1 Definitions</a></li>
-<li class="l3"><a href="#s-3-2">3.2 Comparison (★ frequently asked)</a></li>
-<li class="l3"><a href="#s-3-3">3.3 Advantages &amp; disadvantages</a></li>
-<li class="l2"><a href="#s-4">4. Data Preprocessing</a></li>
-<li class="l3"><a href="#s-4-1">4.1 What and why</a></li>
-<li class="l3"><a href="#s-4-2">4.2 Data Cleaning (1.3.1)</a></li>
-<li class="l3"><a href="#s-4-3">4.3 Data Integration (1.3.2)</a></li>
-<li class="l3"><a href="#s-4-4">4.4 Data Transformation (1.3.3)</a></li>
-<li class="l3"><a href="#s-4-5">4.5 Data Discretization (1.3.3)</a></li>
-<li class="l2"><a href="#s-5">5. Solved Numericals</a></li>
-<li class="l3"><a href="#s-5-1">5.1 ★ Discretize into five levels by frequency (Assignment 2 Q1, Set C, Cosmos TT)</a></li>
-<li class="l3"><a href="#s-5-2">5.2 ★ Standardize the values (Assignment 2 Q2, Set A, Cosmos TT)</a></li>
-<li class="l3"><a href="#s-5-3">5.3 Standardize (PU 2025 Spring Q1b, 8 marks)</a></li>
-<li class="l3"><a href="#s-5-4">5.4 Practice — unit-scale and min–max the same data</a></li>
-<li class="l2"><a href="#s-6">6. Application / Design Questions</a></li>
-<li class="l3"><a href="#s-6-1">6.1 Cleaning &amp; transforming a heterogeneous retail dataset (Set B 1b, 8 marks)</a></li>
-<li class="l3"><a href="#s-6-2">6.2 End-to-end pipeline using all five units (Set C 1a)</a></li>
-<li class="l2"><a href="#s-7">7. Quick Revision Sheet</a></li></ol>
+      <div class="toc-head"><span>Sections</span><button class="btn-icon toc-close" id="toc-close" aria-label="Close sections">✕</button></div>
+      <div class="toc-progress"><div class="meter" aria-hidden="true"><span data-meter></span></div><span class="toc-progress-text" data-progress-text>0 of 8 done</span></div>
+      <ol class="step-list"><li class="step-item" data-step-link="s-0">
+        <a href="#s-0"><span class="step-dot" aria-hidden="true">1</span><span class="step-name">0. How this unit is asked in exams</span></a>
+        
+      </li>
+<li class="step-item" data-step-link="s-1">
+        <a href="#s-1"><span class="step-dot" aria-hidden="true">2</span><span class="step-name">1. Basic Ideas</span></a>
+        <ol class="sub-list"><li><a href="#s-1-1">1.1 Data → Information → Knowledge</a></li><li><a href="#s-1-2">1.2 Data Science, Data Analysis, Data Mining, AI, ML</a></li><li><a href="#s-1-3">1.3 Significance and Applications of Data Analysis</a></li><li><a href="#s-1-4">1.4 What is a Data Analysis Pipeline?</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="s-2">
+        <a href="#s-2"><span class="step-dot" aria-hidden="true">3</span><span class="step-name">2. Knowledge Discovery from Databases (KDD)</span></a>
+        <ol class="sub-list"><li><a href="#s-2-1">2.1 Definition</a></li><li><a href="#s-2-2">2.2 Steps of KDD (Han &amp; Kamber — 7 steps, used by EEC, NAST, PEC)</a></li><li><a href="#s-2-3">2.3 Alternative 5-step view (Fayyad; used by NCIT, Cosmos, COEM)</a></li><li><a href="#s-2-4">2.4 When is a pattern &quot;interesting&quot;? (Pattern evaluation)</a></li><li><a href="#s-2-5">2.5 Worked example — Fitness centre (NCIT/Cosmos)</a></li><li><a href="#s-2-6">2.6 KDD vs Data Mining, and KDD vs Data Science Pipeline</a></li><li><a href="#s-2-7">2.7 Importance of KDD</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="s-3">
+        <a href="#s-3"><span class="step-dot" aria-hidden="true">4</span><span class="step-name">3. Structured, Semi-structured and Unstructured Data</span></a>
+        <ol class="sub-list"><li><a href="#s-3-1">3.1 Definitions</a></li><li><a href="#s-3-2">3.2 Comparison (★ frequently asked)</a></li><li><a href="#s-3-3">3.3 Advantages &amp; disadvantages</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="s-4">
+        <a href="#s-4"><span class="step-dot" aria-hidden="true">5</span><span class="step-name">4. Data Preprocessing</span></a>
+        <ol class="sub-list"><li><a href="#s-4-1">4.1 What and why</a></li><li><a href="#s-4-2">4.2 Data Cleaning (1.3.1)</a></li><li><a href="#s-4-3">4.3 Data Integration (1.3.2)</a></li><li><a href="#s-4-4">4.4 Data Transformation (1.3.3)</a></li><li><a href="#s-4-5">4.5 Data Discretization (1.3.3)</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="s-5">
+        <a href="#s-5"><span class="step-dot" aria-hidden="true">6</span><span class="step-name">5. Solved Numericals</span></a>
+        <ol class="sub-list"><li><a href="#s-5-1">5.1 ★ Discretize into five levels by frequency (Assignment 2 Q1, Set C, Cosmos TT)</a></li><li><a href="#s-5-2">5.2 ★ Standardize the values (Assignment 2 Q2, Set A, Cosmos TT)</a></li><li><a href="#s-5-3">5.3 Standardize (PU 2025 Spring Q1b, 8 marks)</a></li><li><a href="#s-5-4">5.4 Practice — unit-scale and min–max the same data</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="s-6">
+        <a href="#s-6"><span class="step-dot" aria-hidden="true">7</span><span class="step-name">6. Application / Design Questions</span></a>
+        <ol class="sub-list"><li><a href="#s-6-1">6.1 Cleaning &amp; transforming a heterogeneous retail dataset (Set B 1b, 8 marks)</a></li><li><a href="#s-6-2">6.2 End-to-end pipeline using all five units (Set C 1a)</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="s-7">
+        <a href="#s-7"><span class="step-dot" aria-hidden="true">8</span><span class="step-name">7. Quick Revision Sheet</span></a>
+        
+      </li></ol>
       <div class="toc-head small"><span>Chapters</span></div>
       <ol class="chap-list"><li><a href="start-here.html"><span class="num">★</span>Course Map, Formula Sheet &amp; Revision Plan</a></li><li class="current"><a href="chapter-1.html"><span class="num">1</span>Data Analysis Pipeline</a></li><li><a href="chapter-2.html"><span class="num">2</span>Statistical Foundation</a></li><li><a href="chapter-3.html"><span class="num">3</span>Numeric Data</a></li></ol>
     </div>
@@ -68,16 +69,23 @@
   <main id="main" class="content">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="./">All chapters</a> <span aria-hidden="true">/</span> <span>Unit 1</span></nav>
     <header class="chapter-head">
-      <p class="eyebrow">Chapter 1 · Unit 1 · 3 hrs</p>
+      <p class="eyebrow">Chapter 1 · 3 hrs · 8 sections</p>
       <h1>Data Analysis Pipeline</h1>
       <p class="lede">DIKW, KDD process, structured vs unstructured data, preprocessing: cleaning, integration, transformation, discretization.</p>
     </header>
-    <article class="prose">
-<blockquote class="callout note">
+    <div class="progress-strip" id="progress-strip">
+      <div class="progress-row">
+        <span class="progress-label"><strong data-step-num>1</strong> / 8<span class="progress-title" data-step-title></span></span>
+        <span class="progress-done" data-progress-text>0 of 8 done</span>
+      </div>
+      <nav class="segs" aria-label="Sections"><a class="seg" href="#s-0" data-seg="s-0" title="1. 0. How this unit is asked in exams"><span class="sr">Section 1</span></a><a class="seg" href="#s-1" data-seg="s-1" title="2. 1. Basic Ideas"><span class="sr">Section 2</span></a><a class="seg" href="#s-2" data-seg="s-2" title="3. 2. Knowledge Discovery from Databases (KDD)"><span class="sr">Section 3</span></a><a class="seg" href="#s-3" data-seg="s-3" title="4. 3. Structured, Semi-structured and Unstructured Data"><span class="sr">Section 4</span></a><a class="seg" href="#s-4" data-seg="s-4" title="5. 4. Data Preprocessing"><span class="sr">Section 5</span></a><a class="seg" href="#s-5" data-seg="s-5" title="6. 5. Solved Numericals"><span class="sr">Section 6</span></a><a class="seg" href="#s-6" data-seg="s-6" title="7. 6. Application / Design Questions"><span class="sr">Section 7</span></a><a class="seg" href="#s-7" data-seg="s-7" title="8. 7. Quick Revision Sheet"><span class="sr">Section 8</span></a></nav>
+    </div>
+    <article class="prose" id="prose">
+<section class="step" data-step="s-0" aria-labelledby="s-0"><h2 id="s-0"><a class="anchor" href="#s-0" aria-label="Link to this section">#</a>0. How this unit is asked in exams</h2><blockquote class="callout note">
 <p><strong>Syllabus (PU, CMP 360):</strong> 1.1 Knowledge Discovery from Database (KDD) process · 1.2 Structured &amp; unstructured data with examples · 1.3 Overview of data preprocessing — 1.3.1 Data cleaning · 1.3.2 Data integration · 1.3.3 Data transformation &amp; discretization</p>
 </blockquote>
 <hr>
-<h2 id="s-0"><a class="anchor" href="#s-0" aria-label="Link to this section">#</a>0. How this unit is asked in exams</h2>
+
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -145,8 +153,8 @@
 <blockquote class="callout tip">
 <p>📝 <strong>Examiner&#39;s guidance (EEC &quot;Possible Numericals&quot;):</strong> Unit 1 numericals are about <strong>discretization</strong> and <strong>standardization</strong>, with ≤ 20 data points.</p>
 </blockquote>
-<hr>
-<h2 id="s-1"><a class="anchor" href="#s-1" aria-label="Link to this section">#</a>1. Basic Ideas</h2>
+</section>
+<section class="step" data-step="s-1" aria-labelledby="s-1"><h2 id="s-1"><a class="anchor" href="#s-1" aria-label="Link to this section">#</a>1. Basic Ideas</h2>
 <h3 id="s-1-1"><a class="anchor" href="#s-1-1" aria-label="Link to this section">#</a>1.1 Data → Information → Knowledge</h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -323,8 +331,8 @@
 </tbody></table></div>
 <p>Generic <strong>data-processing phases</strong>: collection → cleaning → integration → transformation → reduction → analysis/mining → interpretation &amp; presentation.
 <em>Example:</em> bank transactions → cleaned → grouped by customer → analysed for fraud → visualised for managers.</p>
-<hr>
-<h2 id="s-2"><a class="anchor" href="#s-2" aria-label="Link to this section">#</a>2. Knowledge Discovery from Databases (KDD)</h2>
+</section>
+<section class="step" data-step="s-2" aria-labelledby="s-2"><h2 id="s-2"><a class="anchor" href="#s-2" aria-label="Link to this section">#</a>2. Knowledge Discovery from Databases (KDD)</h2>
 <h3 id="s-2-1"><a class="anchor" href="#s-2-1" aria-label="Link to this section">#</a>2.1 Definition</h3>
 <p><strong>KDD</strong> is the overall, <strong>iterative</strong> process of discovering <strong>valid, novel, potentially useful and ultimately understandable</strong> patterns from large volumes of data, i.e. converting <strong>raw data → knowledge</strong>. <strong>Data mining is only one step</strong> of KDD (many people wrongly treat them as synonyms).</p>
 <h3 id="s-2-2"><a class="anchor" href="#s-2-2" aria-label="Link to this section">#</a>2.2 Steps of KDD (Han &amp; Kamber — 7 steps, used by EEC, NAST, PEC)</h3>
@@ -526,8 +534,8 @@
 <li>Enables <strong>prediction &amp; forecasting</strong></li>
 <li>Gives a <strong>structured approach</strong> to complex problems</li>
 </ul>
-<hr>
-<h2 id="s-3"><a class="anchor" href="#s-3" aria-label="Link to this section">#</a>3. Structured, Semi-structured and Unstructured Data</h2>
+</section>
+<section class="step" data-step="s-3" aria-labelledby="s-3"><h2 id="s-3"><a class="anchor" href="#s-3" aria-label="Link to this section">#</a>3. Structured, Semi-structured and Unstructured Data</h2>
 <h3 id="s-3-1"><a class="anchor" href="#s-3-1" aria-label="Link to this section">#</a>3.1 Definitions</h3>
 <ul>
 <li><strong>Structured data</strong> — organised according to a <strong>predefined schema</strong> (rows = instances, columns = variables, each with a fixed data type). Stored in RDBMS/spreadsheets and queried with <strong>SQL</strong>.</li>
@@ -655,8 +663,8 @@
 </tr>
 </tbody></table></div>
 <p><strong>Why the distinction matters:</strong> it decides storage, tools and analysis approach; unstructured data must usually be converted into structured features (e.g., word counts, sentiment score) before statistical analysis.</p>
-<hr>
-<h2 id="s-4"><a class="anchor" href="#s-4" aria-label="Link to this section">#</a>4. Data Preprocessing</h2>
+</section>
+<section class="step" data-step="s-4" aria-labelledby="s-4"><h2 id="s-4"><a class="anchor" href="#s-4" aria-label="Link to this section">#</a>4. Data Preprocessing</h2>
 <h3 id="s-4-1"><a class="anchor" href="#s-4-1" aria-label="Link to this section">#</a>4.1 What and why</h3>
 <p><strong>Data preprocessing</strong> is the set of steps that turn raw, <em>incomplete, noisy, inconsistent</em> data into clean, consistent, analysis-ready data.</p>
 <p><strong>Why important (&quot;Garbage In, Garbage Out&quot;):</strong></p>
@@ -1215,8 +1223,8 @@
 <td>Irregular edges</td>
 </tr>
 </tbody></table></div>
-<hr>
-<h2 id="s-5"><a class="anchor" href="#s-5" aria-label="Link to this section">#</a>5. Solved Numericals</h2>
+</section>
+<section class="step" data-step="s-5" aria-labelledby="s-5"><h2 id="s-5"><a class="anchor" href="#s-5" aria-label="Link to this section">#</a>5. Solved Numericals</h2>
 <h3 id="s-5-1"><a class="anchor" href="#s-5-1" aria-label="Link to this section">#</a>5.1 ★ Discretize into five levels by frequency (Assignment 2 Q1, Set C, Cosmos TT)</h3>
 <p><strong>Data (n = 20):</strong> 11.49, 9.59, 12.94, 16.57, 8.30, 8.30, 16.74, 13.30, 6.31, 10.83, 10.47, 10.64, 13.24, 7.09, 7.28, 13.44, 9.99, 8.09, 9.07, 6.30</p>
 <p><strong>Step 1 – levels:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">L=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span> (quintiles) → each level gets <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">20/5=4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20/5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> values.</p>
@@ -1617,8 +1625,8 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li>Unit scaling: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32.15</mn><mi mathvariant="normal">/</mi><mn>190.54</mn><mo>=</mo><mn>0.169</mn></mrow><annotation encoding="application/x-tex">32.15/190.54=0.169</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">32.15/190.54</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.169</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>190.54</mn><mi mathvariant="normal">/</mi><mn>190.54</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">190.54/190.54=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">190.54/190.54</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12.04</mn><mi mathvariant="normal">/</mi><mn>190.54</mn><mo>=</mo><mn>0.063</mn></mrow><annotation encoding="application/x-tex">12.04/190.54=0.063</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">12.04/190.54</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.063</span></span></span></span> …</li>
 <li>Min–max: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>32.15</mn><mo>−</mo><mn>12.04</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>190.54</mn><mo>−</mo><mn>12.04</mn><mo stretchy="false">)</mo><mo>=</mo><mn>20.11</mn><mi mathvariant="normal">/</mi><mn>178.5</mn><mo>=</mo><mn>0.113</mn></mrow><annotation encoding="application/x-tex">(32.15-12.04)/(190.54-12.04)=20.11/178.5=0.113</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">32.15</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">12.04</span><span class="mclose">)</span><span class="mord">/</span><span class="mopen">(</span><span class="mord">190.54</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">12.04</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">20.11/178.5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.113</span></span></span></span>; 12.04 → 0; 190.54 → 1.</li>
 </ul>
-<hr>
-<h2 id="s-6"><a class="anchor" href="#s-6" aria-label="Link to this section">#</a>6. Application / Design Questions</h2>
+</section>
+<section class="step" data-step="s-6" aria-labelledby="s-6"><h2 id="s-6"><a class="anchor" href="#s-6" aria-label="Link to this section">#</a>6. Application / Design Questions</h2>
 <h3 id="s-6-1"><a class="anchor" href="#s-6-1" aria-label="Link to this section">#</a>6.1 Cleaning &amp; transforming a heterogeneous retail dataset (Set B 1b, 8 marks)</h3>
 <p><em>Scenario:</em> customer records with missing values and duplicates; data in <strong>JSON, text files, Excel</strong>; plus third-party user details &amp; behavioural data.</p>
 <figure class="diagram"><pre class="mermaid">flowchart TB
@@ -1655,8 +1663,8 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><strong>Unit 5:</strong> check stationarity, fit ARIMA (choose lags by AIC/BIC) to forecast sales; Granger test whether promotions &quot;predict&quot; sales; DAG for confounders (season → promo &amp; sales).</li>
 <li><strong>Insights:</strong> which categories respond to promos, optimal timing, stock planning.</li>
 </ol>
-<hr>
-<h2 id="s-7"><a class="anchor" href="#s-7" aria-label="Link to this section">#</a>7. Quick Revision Sheet</h2>
+</section>
+<section class="step" data-step="s-7" aria-labelledby="s-7"><h2 id="s-7"><a class="anchor" href="#s-7" aria-label="Link to this section">#</a>7. Quick Revision Sheet</h2>
 <ul>
 <li><strong>KDD</strong> = cleaning → integration → selection → transformation → <strong>mining</strong> → evaluation → presentation (iterative). Data mining ⊂ KDD.</li>
 <li>Interesting pattern = <strong>understandable, valid, useful, novel</strong>.</li>
@@ -1668,18 +1676,34 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li>Scaling: min–max <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>x</mi><mo>−</mo><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>max</mi><mo>⁡</mo><mo>−</mo><mi>min</mi><mo>⁡</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{x-\min}{\max-\min}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2648em;vertical-align:-0.4033em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8615em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mtight">−</span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mbin mtight">−</span><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4033em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>, unit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>x</mi><mi>max</mi><mo>⁡</mo></mfrac></mrow><annotation encoding="application/x-tex">\frac{x}{\max}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0404em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6954em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>, z-score <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{x-\mu}{\sigma}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1994em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8544em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">σ</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.4461em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight">μ</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>, decimal <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>x</mi><msup><mn>10</mn><mi>j</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{x}{10^j}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0404em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6954em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mord mtight"><span class="mord mtight">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7571em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>.</li>
 <li>Discretization: equal-width <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mrow><mi>max</mi><mo>⁡</mo><mo>−</mo><mi>min</mi><mo>⁡</mo></mrow><mi>k</mi></mfrac></mrow><annotation encoding="application/x-tex">w=\frac{\max-\min}{k}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2065em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8615em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mtight">−</span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>, equal-frequency (terciles, quartiles, quintiles, deciles), cluster, entropy, ChiMerge.</li>
 </ul>
+</section>
 
     </article>
+    <nav class="step-nav" id="step-nav" aria-label="Section navigation">
+      <button class="btn" data-prev type="button">← Previous</button>
+      <button class="btn btn-primary" data-next type="button">Mark done &amp; continue →</button>
+    </nav>
+    <div class="chapter-end" id="chapter-end" hidden>
+      <p><strong>Chapter complete.</strong> Review the revision sheet before the exam.</p>
+      <a class="btn btn-primary" href="chapter-2.html">Next chapter: Statistical Foundation →</a>
+    </div>
     <nav class="pager" aria-label="Chapter navigation">
-      <a class="pager-link prev" href="start-here.html"><span class="dir">← Previous</span><span class="ttl">Course Map, Formula Sheet &amp; Revision Plan</span></a>
-      <a class="pager-link next" href="chapter-2.html"><span class="dir">Next →</span><span class="ttl">Statistical Foundation</span></a>
+      <a class="pager-link prev" href="start-here.html"><span class="dir">← Previous chapter</span><span class="ttl">Course Map, Formula Sheet &amp; Revision Plan</span></a>
+      <a class="pager-link next" href="chapter-2.html"><span class="dir">Next chapter →</span><span class="ttl">Statistical Foundation</span></a>
     </nav>
     <footer class="site-footer">
   <p>Notes for bachelor students · Nabin Khadka · <a href="../">nabinkhadka.github.io</a></p>
 </footer>
   </main>
 </div>
-<button class="to-top" id="to-top" aria-label="Back to top" hidden>↑</button>
+<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search-input" type="search" placeholder="Search topics, formulas, numericals…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button class="btn-icon search-esc" data-search-close aria-label="Close search">Esc</button></div>
+    <ol class="search-results" id="search-results" role="listbox"></ol>
+    <p class="search-hint" id="search-hint">Try “chi-squared”, “VIF”, “KDD”, “bandwidth”, “standardize”.</p>
+  </div>
+</div>
 <script src="assets/app.js" defer></script>
 <script type="module">window.DSN_MERMAID="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";</script><script type="module" src="assets/diagrams.js"></script>
 </body>

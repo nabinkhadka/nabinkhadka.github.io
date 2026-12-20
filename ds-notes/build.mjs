@@ -122,6 +122,67 @@ function addHeadingIds(html) {
   return { html, ids: used, toc };
 }
 
+// ---------- split chapter into steps (one per h2 section) ----------
+function splitSteps(html) {
+  const re = /<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g;
+  const marks = [];
+  let m;
+  while ((m = re.exec(html))) marks.push({ at: m.index, id: m[1], inner: m[2].replace(/<a class="anchor"[^>]*>#<\/a>/, "") });
+  if (!marks.length) return { html: `<section class="step" data-step="intro" data-title="Notes">${html}</section>`, steps: [{ id: "intro", inner: "Notes", subs: [] }] };
+  const intro = html.slice(0, marks[0].at);
+  const steps = [];
+  let out = "";
+  marks.forEach((mk, i) => {
+    let chunk = html.slice(mk.at, i + 1 < marks.length ? marks[i + 1].at : html.length);
+    if (i === 0) chunk = chunk.replace("</h2>", () => "</h2>" + intro); // keep the intro (syllabus box) with step 1
+    chunk = chunk.replace(/<hr>\s*$/, "");
+    const subs = [];
+    chunk.replace(/<h3 id="([^"]+)">([\s\S]*?)<\/h3>/g, (_, id, inner) => {
+      subs.push({ id, inner: inner.replace(/<a class="anchor"[^>]*>#<\/a>/, "") });
+      return "";
+    });
+    steps.push({ id: mk.id, inner: mk.inner, subs });
+    out += `<section class="step" data-step="${mk.id}" aria-labelledby="${mk.id}">${chunk}</section>\n`;
+  });
+  return { html: out, steps };
+}
+
+// ---------- search index ----------
+function plainWithTex(html, math) {
+  return decode(
+    html
+      .replace(/KXMATH(\d+)X/g, (_, i) =>
+        " " + math[+i].tex.replace(/\\(?:left|right|dfrac|frac|tfrac|sqrt|text|mathbf|boldsymbol|hat|bar|quad|qquad|,|;)/g, " ").replace(/\\([a-zA-Z]+)/g, " $1 ").replace(/[{}^_]/g, " ") + " "
+      )
+      .replace(/<a class="anchor"[^>]*>#<\/a>/g, "")
+      .replace(/<(br|\/p|\/li|\/tr|\/h\d|\/td|\/th)[^>]*>/g, " ")
+      .replace(/<[^>]+>/g, "")
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function searchEntries(chap, html, math) {
+  const re = /<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g;
+  const heads = [];
+  let m;
+  while ((m = re.exec(html))) heads.push({ at: m.index, end: re.lastIndex, lvl: +m[1], id: m[2], inner: m[3] });
+  let h2 = null;
+  return heads.map((h, i) => {
+    if (h.lvl === 2) h2 = h;
+    const body = html.slice(h.end, i + 1 < heads.length ? heads[i + 1].at : html.length);
+    return {
+      c: chap.slug,
+      cn: chap.num === "0" ? "Start here" : `Ch ${chap.num}`,
+      ct: chap.title,
+      t: plainWithTex(h.inner, math),
+      p: h.lvl === 3 && h2 ? plainWithTex(h2.inner, math) : "",
+      id: h.id,
+      x: plainWithTex(body.replace(/<pre class="mermaid">[\s\S]*?<\/pre>/g, ""), math).slice(0, 2500),
+    };
+  });
+}
+
 // ---------- cross references ----------
 function linkRefs(html, chap, idMap) {
   // split into tags and text; skip text inside pre/code/a/h1-h4
@@ -156,7 +217,7 @@ function linkRefs(html, chap, idMap) {
 }
 
 // ---------- page templates ----------
-const themeBoot = `<script>(function(){try{var t=localStorage.getItem("dsn-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();</script>`;
+const themeBoot = `<script>(function(){try{var t=localStorage.getItem("dsn-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")})();</script>`;
 
 function head({ title, description, hasMath }) {
   return `<!doctype html>
@@ -175,44 +236,71 @@ ${hasMath ? '<link rel="stylesheet" href="assets/katex/katex.min.css">' : ""}
 </head>`;
 }
 
+const icon = {
+  search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+};
+
 function topbar(withToc) {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">ds</span><span>DS Notes</span></a>
     <div class="topbar-actions">
-      ${withToc ? '<button class="btn-icon" id="toc-toggle" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></button>' : ""}
-      <button class="btn-icon" id="theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="btn-icon search-open" data-search-open aria-label="Search notes" aria-haspopup="dialog">${icon.search}<span class="label">Search</span><kbd>/</kbd></button>
+      ${withToc ? `<button class="btn-icon" id="toc-toggle" aria-controls="toc" aria-expanded="false">${icon.menu}<span class="label">Sections</span></button>` : ""}
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle dark mode">${icon.moon}</button>
     </div>
   </div>
 </header>`;
 }
 
+const searchDialog = `<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel">
+    <div class="search-field">${icon.search}<input id="search-input" type="search" placeholder="Search topics, formulas, numericals…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button class="btn-icon search-esc" data-search-close aria-label="Close search">Esc</button></div>
+    <ol class="search-results" id="search-results" role="listbox"></ol>
+    <p class="search-hint" id="search-hint">Try “chi-squared”, “VIF”, “KDD”, “bandwidth”, “standardize”.</p>
+  </div>
+</div>`;
+
 const footer = `<footer class="site-footer">
   <p>Notes for bachelor students · ${esc(config.author)} · <a href="../">nabinkhadka.github.io</a></p>
 </footer>`;
 
-function chapterPage(chap, body, toc, hasMermaid) {
+function chapterPage(chap, body, steps, hasMermaid) {
   const idx = live.indexOf(chap);
   const prev = live[idx - 1];
   const next = live[idx + 1];
-  const meta = [chap.num === "0" ? "Overview" : `Chapter ${chap.num}`, chap.short !== `Unit ${chap.num}` ? null : `Unit ${chap.num}`, chap.hours ? `${chap.hours} hrs` : null]
+  const meta = [chap.num === "0" ? "Overview" : `Chapter ${chap.num}`, chap.hours ? `${chap.hours} hrs` : null, `${steps.length} sections`]
     .filter(Boolean)
     .join(" · ");
-  const tocHtml = toc
-    .map((t) => `<li class="l${t.lvl}"><a href="#${t.id}">${t.inner.replace(/<\/?a[^>]*>/g, "")}</a></li>`)
+  const clean = (s) => s.replace(/<\/?a[^>]*>/g, "");
+  const stepList = steps
+    .map(
+      (s, i) => `<li class="step-item" data-step-link="${s.id}">
+        <a href="#${s.id}"><span class="step-dot" aria-hidden="true">${i + 1}</span><span class="step-name">${clean(s.inner)}</span></a>
+        ${s.subs.length ? `<ol class="sub-list">${s.subs.map((u) => `<li><a href="#${u.id}">${clean(u.inner)}</a></li>`).join("")}</ol>` : ""}
+      </li>`
+    )
     .join("\n");
   const chapNav = live
     .map((c) => `<li${c === chap ? ' class="current"' : ""}><a href="${c.slug}.html"><span class="num">${c.num === "0" ? "★" : c.num}</span>${esc(c.title)}</a></li>`)
     .join("");
+  const segs = steps.map((s, i) => `<a class="seg" href="#${s.id}" data-seg="${s.id}" title="${i + 1}. ${esc(decode(stripTags(s.inner)).replace(/KXMATH\d+X/g, "…"))}"><span class="sr">Section ${i + 1}</span></a>`).join("");
+  const nextChap = next
+    ? `<a class="btn btn-primary" href="${next.slug}.html">Next chapter: ${esc(next.title)} →</a>`
+    : `<a class="btn btn-primary" href="./">Back to all chapters →</a>`;
   return `${head({ title: `${chap.title} · ${config.title}`, description: chap.blurb, hasMath: true })}
-<body class="page-chapter">
+<body class="page-chapter" data-chapter="${chap.slug}" data-total="${steps.length}">
 ${topbar(true)}
 <div class="layout">
-  <aside class="toc" id="toc" aria-label="Table of contents">
+  <aside class="toc" id="toc" aria-label="Chapter sections">
     <div class="toc-inner">
-      <div class="toc-head"><span>On this page</span><button class="btn-icon toc-close" id="toc-close" aria-label="Close contents">✕</button></div>
-      <ol class="toc-list">${tocHtml}</ol>
+      <div class="toc-head"><span>Sections</span><button class="btn-icon toc-close" id="toc-close" aria-label="Close sections">✕</button></div>
+      <div class="toc-progress"><div class="meter" aria-hidden="true"><span data-meter></span></div><span class="toc-progress-text" data-progress-text>0 of ${steps.length} done</span></div>
+      <ol class="step-list">${stepList}</ol>
       <div class="toc-head small"><span>Chapters</span></div>
       <ol class="chap-list">${chapNav}</ol>
     </div>
@@ -225,17 +313,32 @@ ${topbar(true)}
       <h1>${esc(chap.title)}</h1>
       <p class="lede">${esc(chap.blurb)}</p>
     </header>
-    <article class="prose">
+    <div class="progress-strip" id="progress-strip">
+      <div class="progress-row">
+        <span class="progress-label"><strong data-step-num>1</strong> / ${steps.length}<span class="progress-title" data-step-title></span></span>
+        <span class="progress-done" data-progress-text>0 of ${steps.length} done</span>
+      </div>
+      <nav class="segs" aria-label="Sections">${segs}</nav>
+    </div>
+    <article class="prose" id="prose">
 ${body}
     </article>
+    <nav class="step-nav" id="step-nav" aria-label="Section navigation">
+      <button class="btn" data-prev type="button">← Previous</button>
+      <button class="btn btn-primary" data-next type="button">Mark done &amp; continue →</button>
+    </nav>
+    <div class="chapter-end" id="chapter-end" hidden>
+      <p><strong>Chapter complete.</strong> Review the revision sheet before the exam.</p>
+      ${nextChap}
+    </div>
     <nav class="pager" aria-label="Chapter navigation">
-      ${prev ? `<a class="pager-link prev" href="${prev.slug}.html"><span class="dir">← Previous</span><span class="ttl">${esc(prev.title)}</span></a>` : "<span></span>"}
-      ${next ? `<a class="pager-link next" href="${next.slug}.html"><span class="dir">Next →</span><span class="ttl">${esc(next.title)}</span></a>` : `<a class="pager-link next" href="./"><span class="dir">Done →</span><span class="ttl">Back to all chapters</span></a>`}
+      ${prev ? `<a class="pager-link prev" href="${prev.slug}.html"><span class="dir">← Previous chapter</span><span class="ttl">${esc(prev.title)}</span></a>` : "<span></span>"}
+      ${next ? `<a class="pager-link next" href="${next.slug}.html"><span class="dir">Next chapter →</span><span class="ttl">${esc(next.title)}</span></a>` : `<a class="pager-link next" href="./"><span class="dir">Done →</span><span class="ttl">All chapters</span></a>`}
     </nav>
     ${footer}
   </main>
 </div>
-<button class="to-top" id="to-top" aria-label="Back to top" hidden>↑</button>
+${searchDialog}
 <script src="assets/app.js" defer></script>
 ${hasMermaid ? `<script type="module">window.DSN_MERMAID=${JSON.stringify(MERMAID_URL)};</script><script type="module" src="assets/diagrams.js"></script>` : ""}
 </body>
@@ -243,14 +346,16 @@ ${hasMermaid ? `<script type="module">window.DSN_MERMAID=${JSON.stringify(MERMAI
 `;
 }
 
-function indexPage() {
+function indexPage(stepCounts) {
   const cards = chapters
     .map((c) => {
       const label = c.num === "0" ? "Start here" : `Chapter ${c.num}${c.hours ? ` · ${c.hours} hrs` : ""}`;
+      const total = stepCounts.get(c.slug) || 0;
       const inner = `<span class="card-num" aria-hidden="true">${c.num === "0" ? "★" : c.num}</span>
-        <span class="card-body"><span class="card-label">${esc(label)}</span><span class="card-title">${esc(c.title)}</span><span class="card-blurb">${esc(c.blurb)}</span></span>`;
+        <span class="card-body"><span class="card-label">${esc(label)}</span><span class="card-title">${esc(c.title)}</span><span class="card-blurb">${esc(c.blurb)}</span>
+        ${c.live ? `<span class="card-progress"><span class="meter" aria-hidden="true"><span data-meter></span></span><span class="card-progress-text" data-card-text>${total} sections</span></span>` : ""}</span>`;
       return c.live
-        ? `<li><a class="card${c.num === "0" ? " card-start" : ""}" href="${c.slug}.html">${inner}<span class="card-go" aria-hidden="true">→</span></a></li>`
+        ? `<li><a class="card${c.num === "0" ? " card-start" : ""}" href="${c.slug}.html" data-card="${c.slug}" data-total="${total}">${inner}<span class="card-go" aria-hidden="true">→</span></a></li>`
         : `<li><div class="card card-soon" aria-disabled="true">${inner}<span class="badge">Coming soon</span></div></li>`;
     })
     .join("\n");
@@ -261,8 +366,10 @@ ${topbar(false)}
   <header class="hero">
     <p class="eyebrow">${esc(config.subtitle)}</p>
     <h1>${esc(config.title)}</h1>
-    <p class="lede">Chapter-wise notes that follow the syllabus. Each chapter has clear theory, diagrams, fully solved numericals and a quick revision sheet at the end.</p>
+    <p class="lede">Chapter-wise notes that follow the syllabus. Study one section at a time; your progress is saved on this device.</p>
+    <button class="hero-search" data-search-open type="button" aria-haspopup="dialog">${icon.search}<span>Search topics, formulas, numericals…</span><kbd>/</kbd></button>
   </header>
+  <div class="resume" id="resume" hidden></div>
   <section aria-labelledby="chapters-h">
     <h2 id="chapters-h" class="section-title">Chapters</h2>
     <ol class="cards">
@@ -272,14 +379,15 @@ ${cards}
   <section class="howto" aria-labelledby="howto-h">
     <h2 id="howto-h" class="section-title">How to study with these notes</h2>
     <ol class="steps">
-      <li><strong>Read the chapter top to bottom once.</strong> Section 0 of each chapter shows how the unit is asked in exams.</li>
+      <li><strong>Go one section at a time.</strong> Each chapter is split into short sections. Press <em>Mark done &amp; continue</em> when you finish one.</li>
       <li><strong>Solve the ✅ numericals yourself</strong> before looking at the working. Examiners give step marks, so write every step.</li>
       <li><strong>Use the revision sheet</strong> at the end of each chapter and the formula sheet in “Start here” before the exam.</li>
     </ol>
-    <p class="muted">Tip: on a phone, tap <em>Contents</em> at the top of any chapter to jump between sections. Links like <span class="xref-demo">§4.2</span> jump to that section.</p>
+    <p class="muted">Progress is stored only in this browser. <button class="linklike" id="reset-progress" type="button">Reset progress</button></p>
   </section>
   ${footer}
 </main>
+${searchDialog}
 <script src="assets/app.js" defer></script>
 </body>
 </html>
@@ -298,17 +406,23 @@ for (const c of live) {
   rendered.set(c.slug, { ...h, math });
   idMap.set(c.slug, h.ids);
 }
+const stepCounts = new Map();
+const index = [];
 for (const c of live) {
   const r = rendered.get(c.slug);
-  let body = linkRefs(r.html, c, idMap);
+  index.push(...searchEntries(c, r.html, r.math));
+  const linked = linkRefs(r.html, c, idMap);
+  const { html: body, steps } = splitSteps(linked);
+  stepCounts.set(c.slug, steps.length);
   const hasMermaid = body.includes('class="mermaid"');
-  let page = chapterPage(c, body, r.toc, hasMermaid);
+  let page = chapterPage(c, body, steps, hasMermaid);
   page = restoreMath(page, r.math);
   fs.writeFileSync(path.join(OUT, `${c.slug}.html`), page);
-  console.log(`  ${c.slug}.html  (${(page.length / 1024).toFixed(0)} KB)`);
+  console.log(`  ${c.slug}.html  (${(page.length / 1024).toFixed(0)} KB, ${steps.length} sections)`);
 }
-fs.writeFileSync(path.join(OUT, "index.html"), indexPage());
-console.log("  index.html");
+fs.writeFileSync(path.join(OUT, "index.html"), indexPage(stepCounts));
+fs.writeFileSync(path.join(OUT, "search-index.json"), JSON.stringify(index));
+console.log(`  index.html, search-index.json (${index.length} entries)`);
 
 // assets: copy KaTeX css + woff2 fonts
 const assetsOut = path.join(OUT, "assets");
