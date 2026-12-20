@@ -54,7 +54,7 @@ flowchart TD
 |---|---|
 | Equal width: $w=\frac{\max-\min}{k}$ | k bins of equal width |
 | Equal frequency: n/k values per bin (after sorting) | quantile bins |
-| Min-max: $x'=\frac{x-\min}{\max-\min}(new_{max}-new_{min})+new_{min}$ | rescale to [0, 1] |
+| Min-max: $x'=\frac{x-\min}{\max-\min}(new_{max}-new_{min})+new_{min}$ | rescale to [new_min, new_max], usually [0, 1] |
 | Z-score: $z=\frac{x-\bar x}{s}$ | mean 0, SD 1 (examiner used **s with n − 1**) |
 | Decimal scaling: $x'=x/10^j$ | smallest j with max\|x'\| < 1 |
 | IQR rule: outlier if $x<Q_1-1.5\,IQR$ or $x>Q_3+1.5\,IQR$ | outlier detection |
