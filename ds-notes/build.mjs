@@ -28,6 +28,7 @@ marked.setOptions({ gfm: true });
 // ---------- helpers ----------
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const isUnit = (c) => /^\d+$/.test(c.num) && c.num !== "0";
 const stripTags = (s) => s.replace(/<[^>]+>/g, "");
 const decode = (s) =>
   s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
@@ -97,6 +98,9 @@ function renderMarkdown(md) {
     /<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g,
     (_, src) => `<figure class="diagram"><div class="diagram-scroll"><pre class="mermaid">${src}</pre></div></figure>`
   );
+  // exam marks like **[7]** and "📖 Revise:" lines
+  html = html.replace(/<strong>\[([\d×=\s+]+)\]<\/strong>/g, '<strong class="marks">[$1]</strong>');
+  html = html.replace(/<p>📖 <strong>Revise:<\/strong>/g, '<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong>');
   // quiz blocks -> interactive "Quick check"
   html = html.replace(/<pre><code class="language-quiz">([\s\S]*?)<\/code><\/pre>/g, (_, src) => renderQuiz(decode(src)));
   // plain code / ascii art
@@ -362,7 +366,7 @@ function searchEntries(chap, html, math) {
     const body = html.slice(h.end, i + 1 < heads.length ? heads[i + 1].at : html.length);
     return {
       c: chap.slug,
-      cn: chap.num === "0" ? "Start here" : `Ch ${chap.num}`,
+      cn: chap.num === "0" ? "Start here" : isUnit(chap) ? `Ch ${chap.num}` : chap.short,
       ct: chap.title,
       t: plainWithTex(h.inner, math),
       p: h.lvl === 3 && h2 ? plainWithTex(h2.inner, math) : "",
@@ -470,7 +474,7 @@ function chapterPage(chap, body, steps, hasMermaid) {
   const idx = live.indexOf(chap);
   const prev = live[idx - 1];
   const next = live[idx + 1];
-  const meta = [chap.num === "0" ? "Overview" : `Chapter ${chap.num}`, chap.hours ? `${chap.hours} hrs` : null, `${steps.length} sections`]
+  const meta = [chap.num === "0" ? "Overview" : isUnit(chap) ? `Chapter ${chap.num}` : chap.short, chap.hours ? `${chap.hours} hrs` : null, `${steps.length} sections`]
     .filter(Boolean)
     .join(" · ");
   const clean = (s) => s.replace(/<\/?a[^>]*>/g, "");
@@ -546,7 +550,7 @@ ${hasMermaid ? `<script type="module">window.DSN_MERMAID=${JSON.stringify(MERMAI
 function indexPage(stepCounts) {
   const cards = chapters
     .map((c) => {
-      const label = c.num === "0" ? "Start here" : `Chapter ${c.num}${c.hours ? ` · ${c.hours} hrs` : ""}`;
+      const label = c.num === "0" ? "Start here" : isUnit(c) ? `Chapter ${c.num}${c.hours ? ` · ${c.hours} hrs` : ""}` : c.short;
       const total = stepCounts.get(c.slug) || 0;
       const inner = `<span class="card-num" aria-hidden="true">${c.num === "0" ? "★" : c.num}</span>
         <span class="card-body"><span class="card-label">${esc(label)}</span><span class="card-title">${esc(c.title)}</span><span class="card-blurb">${esc(c.blurb)}</span>

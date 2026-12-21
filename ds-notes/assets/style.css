@@ -521,6 +521,23 @@ body.search-on { overflow: hidden; }
 }
 
 /* ---------- print ---------- */
+/* sample-question papers */
+.prose strong.marks {
+  display: inline-block; margin-left: 4px; padding: 0 0.5em; border-radius: 999px;
+  font-size: 0.82em; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
+  color: var(--sage-dark); background: var(--soft); border: 1px solid var(--border);
+}
+.prose p.revise {
+  margin: 0.6rem 0 1.8rem; padding: 8px 12px; font-size: 0.93rem;
+  background: var(--soft); border-radius: 10px; color: var(--muted);
+}
+.prose p.revise strong { color: var(--sage-dark); }
+[data-chapter="sample-questions"] .prose h3 {
+  margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font-size: 1.15rem;
+}
+[data-chapter="sample-questions"] .prose ul { list-style: none; padding-left: 1.2rem; }
+[data-chapter="sample-questions"] .prose ul li { margin: 0.25rem 0; }
+
 /* quick-check quiz */
 .prose .quiz {
   margin: 2rem 0 0.5rem; padding: 16px 20px 6px;

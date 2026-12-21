@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Questions: Model Sets A–D · Data Science &amp; Analytics Notes</title>
+<meta name="description" content="Four full model papers (Units 1–4) in the final-exam format, each question linked to the notes to revise.">
+<meta name="theme-color" content="#F7F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18201D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../myicon.ico">
+<script>(function(){try{var t=localStorage.getItem("dsn-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")})();</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-chapter" data-chapter="sample-questions" data-total="4">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">ds</span><span>DS Notes</span></a>
+    <div class="topbar-actions">
+      <button class="btn-icon search-open" data-search-open aria-label="Search notes" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="label">Search</span><kbd>/</kbd></button>
+      <button class="btn-icon" id="toc-toggle" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="label">Sections</span></button>
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="toc" id="toc" aria-label="Chapter sections">
+    <div class="toc-inner">
+      <div class="toc-head"><span>Sections</span><button class="btn-icon toc-close" id="toc-close" aria-label="Close sections">✕</button></div>
+      <div class="toc-progress"><div class="meter" aria-hidden="true"><span data-meter></span></div><span class="toc-progress-text" data-progress-text>0 of 4 done</span></div>
+      <ol class="step-list"><li class="step-item" data-step-link="set-a">
+        <a href="#set-a"><span class="step-dot" aria-hidden="true">1</span><span class="step-name">Set A</span></a>
+        <ol class="sub-list"><li><a href="#question-1">Question 1</a></li><li><a href="#question-2">Question 2</a></li><li><a href="#question-3">Question 3</a></li><li><a href="#question-4">Question 4</a></li><li><a href="#question-5">Question 5</a></li><li><a href="#question-6">Question 6</a></li><li><a href="#question-7">Question 7</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="set-b">
+        <a href="#set-b"><span class="step-dot" aria-hidden="true">2</span><span class="step-name">Set B</span></a>
+        <ol class="sub-list"><li><a href="#question-1-2">Question 1</a></li><li><a href="#question-2-2">Question 2</a></li><li><a href="#question-3-2">Question 3</a></li><li><a href="#question-4-2">Question 4</a></li><li><a href="#question-5-2">Question 5</a></li><li><a href="#question-6-2">Question 6</a></li><li><a href="#question-7-2">Question 7</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="set-c">
+        <a href="#set-c"><span class="step-dot" aria-hidden="true">3</span><span class="step-name">Set C</span></a>
+        <ol class="sub-list"><li><a href="#question-1-3">Question 1</a></li><li><a href="#question-2-3">Question 2</a></li><li><a href="#question-3-3">Question 3</a></li><li><a href="#question-4-3">Question 4</a></li><li><a href="#question-5-3">Question 5</a></li><li><a href="#question-6-3">Question 6</a></li><li><a href="#question-7-3">Question 7</a></li></ol>
+      </li>
+<li class="step-item" data-step-link="set-d">
+        <a href="#set-d"><span class="step-dot" aria-hidden="true">4</span><span class="step-name">Set D</span></a>
+        <ol class="sub-list"><li><a href="#question-1-4">Question 1</a></li><li><a href="#question-2-4">Question 2</a></li><li><a href="#question-3-4">Question 3</a></li><li><a href="#question-4-4">Question 4</a></li><li><a href="#question-5-4">Question 5</a></li><li><a href="#question-6-4">Question 6</a></li><li><a href="#question-7-4">Question 7</a></li></ol>
+      </li></ol>
+      <div class="toc-head small"><span>Chapters</span></div>
+      <ol class="chap-list"><li><a href="start-here.html"><span class="num">★</span>Course Map, Formula Sheet &amp; Revision Plan</a></li><li><a href="chapter-1.html"><span class="num">1</span>Data Analysis Pipeline</a></li><li><a href="chapter-2.html"><span class="num">2</span>Statistical Foundation</a></li><li><a href="chapter-3.html"><span class="num">3</span>Numeric Data</a></li><li class="current"><a href="sample-questions.html"><span class="num">Q</span>Sample Questions: Model Sets A–D</a></li></ol>
+    </div>
+  </aside>
+  <div class="toc-backdrop" id="toc-backdrop" hidden></div>
+  <main id="main" class="content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="./">All chapters</a> <span aria-hidden="true">/</span> <span>Sample questions</span></nav>
+    <header class="chapter-head">
+      <p class="eyebrow">Sample questions · 4 sections</p>
+      <h1>Sample Questions: Model Sets A–D</h1>
+      <p class="lede">Four full model papers (Units 1–4) in the final-exam format, each question linked to the notes to revise.</p>
+    </header>
+    <div class="progress-strip" id="progress-strip">
+      <div class="progress-row">
+        <span class="progress-label"><strong data-step-num>1</strong> / 4<span class="progress-title" data-step-title></span></span>
+        <span class="progress-done" data-progress-text>0 of 4 done</span>
+      </div>
+      <nav class="segs" aria-label="Sections"><a class="seg" href="#set-a" data-seg="set-a" title="1. Set A"><span class="sr">Section 1</span></a><a class="seg" href="#set-b" data-seg="set-b" title="2. Set B"><span class="sr">Section 2</span></a><a class="seg" href="#set-c" data-seg="set-c" title="3. Set C"><span class="sr">Section 3</span></a><a class="seg" href="#set-d" data-seg="set-d" title="4. Set D"><span class="sr">Section 4</span></a></nav>
+    </div>
+    <article class="prose" id="prose">
+<section class="step" data-step="set-a" aria-labelledby="set-a"><h2 id="set-a"><a class="anchor" href="#set-a" aria-label="Link to this section">#</a>Set A</h2><blockquote class="callout note">
+<p>Four full model papers in the final-exam format. Try each set as a timed 3-hour paper, then use the <strong>Revise</strong> links under each question to check the matching notes.</p>
+<p><strong>Full marks</strong> 100 · <strong>Pass marks</strong> 45 · <strong>Time</strong> 3 hrs · Attempt <strong>all</strong> questions (Q7: any two short notes). Figures in the margin show full marks.</p>
+</blockquote>
+
+<h3 id="question-1"><a class="anchor" href="#question-1" aria-label="Link to this section">#</a>Question 1</h3>
+<p><strong>a)</strong> Explain the Knowledge Discovery in Databases (KDD) process with a neat diagram. Why is KDD regarded as an iterative process rather than a one-pass procedure? <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> Differentiate between structured and unstructured data with suitable examples. An e-mail message contains both structured and unstructured components – identify them and suggest how each component should be stored and analysed. <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-1.html#s-2">01 §2</a> · <a class="xref" href="chapter-1.html#s-3">01 §3</a></p>
+<h3 id="question-2"><a class="anchor" href="#question-2" aria-label="Link to this section">#</a>Question 2</h3>
+<p><strong>a)</strong> What are numeric and categorical variables? Explain their subtypes with two examples of each. Why should variables such as ZIP codes or 1–5 star product ratings be handled with caution during analysis? <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> What is a binomial distribution? State the conditions under which it is applicable. A quality inspector randomly selects 8 items from a production line in which 10% of the items are defective. Find the probability that</p>
+<ul>
+<li>i) exactly 2 items are defective,</li>
+<li>ii) at most 1 item is defective.</li>
+</ul>
+<p>Also find the mean and variance of the number of defective items. <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-2.html#s-1">02 §1</a> · <a class="xref" href="chapter-2.html#s-2-7">02 §2.7</a></p>
+<h3 id="question-3"><a class="anchor" href="#question-3" aria-label="Link to this section">#</a>Question 3</h3>
+<p><strong>a)</strong> What is statistical significance? Explain the p-value and the t-value with their formulas and interpretation. Mention any two common misconceptions about the p-value. <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> A survey of 200 students was conducted to find out whether the preferred learning mode depends on the faculty of the student. The results are given below:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>Faculty</strong></th>
+<th align="center" class="num"><strong>Online</strong></th>
+<th align="center" class="num"><strong>Physical</strong></th>
+<th align="center" class="num"><strong>Hybrid</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>Engineering</strong></td>
+<td align="center" class="num">26</td>
+<td align="center" class="num">52</td>
+<td align="center" class="num">22</td>
+</tr>
+<tr>
+<td align="center"><strong>Management</strong></td>
+<td align="center" class="num">46</td>
+<td align="center" class="num">36</td>
+<td align="center" class="num">18</td>
+</tr>
+</tbody></table></div>
+<p>Test whether the learning-mode preference is associated with the faculty using the chi-squared test at 5% level of significance. State the hypotheses clearly. <em>(The critical value of χ<sup class="u">2</sup> with 2 degrees of freedom at α = 0.05 is 5.991.)</em> <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-2.html#s-5">02 §5</a> · <a class="xref" href="chapter-2.html#s-4-2">02 §4.2</a> · <a class="xref" href="chapter-2.html#s-6-3">02 §6.3</a></p>
+<h3 id="question-4"><a class="anchor" href="#question-4" aria-label="Link to this section">#</a>Question 4</h3>
+<p><strong>a)</strong> Explain multivariate linear regression and state its assumptions. Using the matrix formulation <strong>y</strong> = <strong>X</strong>β + ε, derive the Ordinary Least Squares (OLS) estimator <span class="hat">β</span> = (<strong>X</strong><sup>T</sup><strong>X</strong>)<sup>−1</sup><strong>X</strong><sup>T</sup><strong>y</strong>. <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> A company recorded its monthly sales (Y, in Rs. lakh) along with its expenditure on TV advertisement (X<sub>1</sub>, in Rs. lakh) and online advertisement (X<sub>2</sub>, in Rs. lakh) for five months:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>Month</strong></th>
+<th align="center" class="num"><strong class="ans">1</strong></th>
+<th align="center" class="num"><strong class="ans">2</strong></th>
+<th align="center" class="num"><strong class="ans">3</strong></th>
+<th align="center" class="num"><strong class="ans">4</strong></th>
+<th align="center" class="num"><strong class="ans">5</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>X<sub>1</sub></strong></td>
+<td align="center" class="num">1</td>
+<td align="center" class="num">2</td>
+<td align="center" class="num">3</td>
+<td align="center" class="num">4</td>
+<td align="center" class="num">5</td>
+</tr>
+<tr>
+<td align="center"><strong>X<sub>2</sub></strong></td>
+<td align="center" class="num">1</td>
+<td align="center" class="num">3</td>
+<td align="center" class="num">4</td>
+<td align="center" class="num">5</td>
+<td align="center" class="num">6</td>
+</tr>
+<tr>
+<td align="center"><strong>Y</strong></td>
+<td align="center" class="num">15</td>
+<td align="center" class="num">21</td>
+<td align="center" class="num">28</td>
+<td align="center" class="num">33</td>
+<td align="center" class="num">36</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>i) Fit the model Y = β<sub>0</sub> + β<sub>1</sub>X<sub>1</sub> + β<sub>2</sub>X<sub>2</sub> using the matrix method of OLS estimation.</li>
+<li>ii) Interpret the estimated coefficients.</li>
+<li>iii) Predict the sales when X<sub>1</sub> = 6 and X<sub>2</sub> = 5. <strong class="marks">[8]</strong></li>
+</ul>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-3.html#s-2">03 §2</a> · <a class="xref" href="chapter-3.html#s-2-5">03 §2.5</a></p>
+<h3 id="question-5"><a class="anchor" href="#question-5" aria-label="Link to this section">#</a>Question 5</h3>
+<p><strong>a)</strong> What is Principal Component Analysis (PCA)? Explain how PCA reduces the dimensionality of data and how it can be used as a tool for identifying latent variables, with a real-world example. <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> You are given the following data:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>x</strong></th>
+<th align="center" class="num">1</th>
+<th align="center" class="num">2</th>
+<th align="center" class="num">3</th>
+<th align="center" class="num">4</th>
+<th align="center" class="num">5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>y</strong></td>
+<td align="center" class="num">3</td>
+<td align="center" class="num">5</td>
+<td align="center" class="num">4</td>
+<td align="center" class="num">8</td>
+<td align="center" class="num">9</td>
+</tr>
+</tbody></table></div>
+<p>Assuming that there is an unknown functional relationship y = f(x), estimate the value of y at x = 3.5 using the Nadaraya-Watson regression estimator with the Gaussian kernel K(u) = (1/√(2π)) e<sup>−u<sup class="u">2</sup>/2</sup>, where u = (x − x<sub>i</sub>)/h and bandwidth h = 1. How would the estimate behave if h were made very small or very large? <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-3.html#s-6-6">03 §6.6</a> · <a class="xref" href="chapter-3.html#s-5-6">03 §5.6</a> · <a class="xref" href="chapter-3.html#s-5-4">03 §5.4</a></p>
+<h3 id="question-6"><a class="anchor" href="#question-6" aria-label="Link to this section">#</a>Question 6</h3>
+<p><strong>a)</strong> What is a decision tree? Explain its components (root node, internal node, branch and leaf node). How do pre-pruning and post-pruning help to avoid overfitting in decision trees? <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> The past loan records of a bank are given below:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>S.N.</strong></th>
+<th align="center"><strong>Employment</strong></th>
+<th align="center"><strong>Credit History</strong></th>
+<th align="center"><strong>Owns House</strong></th>
+<th align="center"><strong>Default</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">1</td>
+<td align="center">Salaried</td>
+<td align="center">Good</td>
+<td align="center">Yes</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="center">Salaried</td>
+<td align="center">Good</td>
+<td align="center">No</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td align="center">Self-employed</td>
+<td align="center">Poor</td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td align="center">Salaried</td>
+<td align="center">Poor</td>
+<td align="center">Yes</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td align="center">Self-employed</td>
+<td align="center">Good</td>
+<td align="center">No</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td align="center">Self-employed</td>
+<td align="center">Poor</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="center">7</td>
+<td align="center">Salaried</td>
+<td align="center">Poor</td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="center">8</td>
+<td align="center">Self-employed</td>
+<td align="center">Good</td>
+<td align="center">Yes</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">9</td>
+<td align="center">Salaried</td>
+<td align="center">Good</td>
+<td align="center">No</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">10</td>
+<td align="center">Self-employed</td>
+<td align="center">Poor</td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+</tr>
+</tbody></table></div>
+<p>Using the CART algorithm with the Gini index, determine which attribute should be selected as the root node for predicting <em>Default</em>. Show the Gini index of the root and the weighted Gini index of each candidate split, and draw the resulting first level of the tree. <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> 04 §3.1 · 04 §3.5 · 04 §3.6</p>
+<h3 id="question-7"><a class="anchor" href="#question-7" aria-label="Link to this section">#</a>Question 7</h3>
+<p><strong>Write short notes on (any two):</strong> <strong class="marks">[2×5 = 10]</strong></p>
+<ul>
+<li>a) Equal-width and equal-frequency discretization</li>
+<li>b) Zipf’s law</li>
+<li>c) Point-biserial correlation</li>
+</ul>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-1.html#s-4-5">01 §4.5</a> · <a class="xref" href="chapter-2.html#s-2-8">02 §2.8</a> · <a class="xref" href="chapter-2.html#s-4-3">02 §4.3</a></p>
+</section>
+<section class="step" data-step="set-b" aria-labelledby="set-b"><h2 id="set-b"><a class="anchor" href="#set-b" aria-label="Link to this section">#</a>Set B</h2>
+<h3 id="question-1-2"><a class="anchor" href="#question-1-2" aria-label="Link to this section">#</a>Question 1</h3>
+<p><strong>a)</strong> Explain Knowledge Discovery in Databases (KDD). Describe each phase of the KDD process by taking the example of a supermarket that wants to discover the buying patterns of its customers from its sales database. <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> What is data cleaning? Explain the techniques used for handling (i) missing values, (ii) noisy data and outliers, (iii) inconsistent data, and (iv) duplicate records, with suitable examples. <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-1.html#s-2">01 §2</a> · <a class="xref" href="chapter-1.html#s-4-2">01 §4.2</a></p>
+<h3 id="question-2-2"><a class="anchor" href="#question-2-2" aria-label="Link to this section">#</a>Question 2</h3>
+<p><strong>a)</strong> What is an empirical distribution? How is the empirical distribution of numeric data and categorical data visualized? When should a histogram be preferred over a bar plot and vice versa? <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> State Zipf’s law and explain why it is considered a special case of a power law. In a large Nepali news corpus, the most frequent word occurs 12,000 times. Assuming Zipf’s law with exponent s = 1, estimate the frequencies of the words of rank 2, 3, 4 and 6. What would the rank-frequency plot look like on a log-log scale? Mention one limitation of Zipf’s law. <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-2.html#s-2">02 §2</a> · <a class="xref" href="chapter-2.html#s-2-8">02 §2.8</a></p>
+<h3 id="question-3-2"><a class="anchor" href="#question-3-2" aria-label="Link to this section">#</a>Question 3</h3>
+<p><strong>a)</strong> What is cross-tabulation? Explain how row/column percentages, the chi-squared test of independence and Cramér’s V are used to interpret the relationship between two categorical variables. <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> The monthly advertising expenditure (X, in Rs. 10,000) and sales (Y, in Rs. lakh) of a shop for six months are given below:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>X</strong></th>
+<th align="center" class="num">2</th>
+<th align="center" class="num">4</th>
+<th align="center" class="num">5</th>
+<th align="center" class="num">7</th>
+<th align="center" class="num">8</th>
+<th align="center" class="num">10</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>Y</strong></td>
+<td align="center" class="num">12</td>
+<td align="center" class="num">15</td>
+<td align="center" class="num">19</td>
+<td align="center" class="num">20</td>
+<td align="center" class="num">25</td>
+<td align="center" class="num">29</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>i) Calculate the Pearson correlation coefficient between X and Y. Show all necessary intermediate steps.</li>
+<li>ii) Interpret the strength and direction of the relationship and support it with an appropriate plot.</li>
+<li>iii) Does a correlation coefficient close to zero always mean that two variables are unrelated? Justify with an example. <strong class="marks">[8]</strong></li>
+</ul>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-2.html#s-4-1">02 §4.1</a> · <a class="xref" href="chapter-2.html#s-4-2">02 §4.2</a> · <a class="xref" href="chapter-2.html#s-3-2">02 §3.2</a> · <a class="xref" href="chapter-2.html#s-3-4">02 §3.4</a></p>
+<h3 id="question-4-2"><a class="anchor" href="#question-4-2" aria-label="Link to this section">#</a>Question 4</h3>
+<p><strong>a)</strong> What is multicollinearity? What problems does it create in a regression model? Explain how the Variance Inflation Factor (VIF) is computed and interpreted, and suggest remedies when high multicollinearity is found. <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> A multivariate linear regression model with two predictors was fitted to 10 observations. The observed values (y) and the fitted values (<span class="hat">y</span>) obtained from the model are:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>Obs.</strong></th>
+<th align="center" class="num"><strong class="ans">1</strong></th>
+<th align="center" class="num"><strong class="ans">2</strong></th>
+<th align="center" class="num"><strong class="ans">3</strong></th>
+<th align="center" class="num"><strong class="ans">4</strong></th>
+<th align="center" class="num"><strong class="ans">5</strong></th>
+<th align="center" class="num"><strong class="ans">6</strong></th>
+<th align="center" class="num"><strong class="ans">7</strong></th>
+<th align="center" class="num"><strong class="ans">8</strong></th>
+<th align="center" class="num"><strong class="ans">9</strong></th>
+<th align="center" class="num"><strong class="ans">10</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>y</strong></td>
+<td align="center" class="num">12.0</td>
+<td align="center" class="num">15.5</td>
+<td align="center" class="num">14.0</td>
+<td align="center" class="num">18.5</td>
+<td align="center" class="num">21.0</td>
+<td align="center" class="num">19.5</td>
+<td align="center" class="num">24.0</td>
+<td align="center" class="num">23.5</td>
+<td align="center" class="num">27.0</td>
+<td align="center" class="num">25.0</td>
+</tr>
+<tr>
+<td align="center"><strong><span class="hat">y</span></strong></td>
+<td align="center" class="num">13.1</td>
+<td align="center" class="num">14.6</td>
+<td align="center" class="num">15.3</td>
+<td align="center" class="num">17.6</td>
+<td align="center" class="num">19.9</td>
+<td align="center" class="num">20.8</td>
+<td align="center" class="num">22.7</td>
+<td align="center" class="num">24.6</td>
+<td align="center" class="num">25.8</td>
+<td align="center" class="num">25.6</td>
+</tr>
+</tbody></table></div>
+<p>Calculate R-squared and Adjusted R-squared for the model and interpret them. Why is Adjusted R-squared preferred when comparing models having different numbers of predictors? <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-3.html#s-4">03 §4</a> · <a class="xref" href="chapter-3.html#s-3-4">03 §3.4</a></p>
+<h3 id="question-5-2"><a class="anchor" href="#question-5-2" aria-label="Link to this section">#</a>Question 5</h3>
+<p><strong>a)</strong> Explain non-parametric regression and how it differs from linear (parametric) regression. Derive the Nadaraya-Watson kernel regression estimator for the conditional mean E[Y | X = x]. <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> Consider the two-dimensional data points (2, 3), (3, 5), (4, 4), (5, 7) and (6, 6). Using the Principal Component Analysis (PCA) algorithm:</p>
+<ul>
+<li>i) compute the mean vector and the covariance matrix (use n − 1 as divisor),</li>
+<li>ii) find the eigenvalues and the eigenvector corresponding to the first principal component,</li>
+<li>iii) find the percentage of total variance explained by the first principal component, and</li>
+<li>iv) project the data point (2, 3) onto the first principal component. <strong class="marks">[8]</strong></li>
+</ul>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-3.html#s-5-1">03 §5.1</a> · <a class="xref" href="chapter-3.html#s-5-3">03 §5.3</a> · <a class="xref" href="chapter-3.html#s-6-7">03 §6.7</a></p>
+<h3 id="question-6-2"><a class="anchor" href="#question-6-2" aria-label="Link to this section">#</a>Question 6</h3>
+<p><strong>a)</strong> Compare the ID3 and CART decision tree algorithms in terms of splitting criterion, structure of the tree, type of target variable and pruning. Explain entropy and Gini index as impurity measures with their formulas. <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> The following table shows data of 10 students:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>S.N.</strong></th>
+<th align="center"><strong>Attendance</strong></th>
+<th align="center"><strong>Prior Grade</strong></th>
+<th align="center"><strong>Study Group</strong></th>
+<th align="center"><strong>Pass</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">1</td>
+<td align="center">High</td>
+<td align="center">A</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="center">High</td>
+<td align="center">B</td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td align="center">Low</td>
+<td align="center">C</td>
+<td align="center">No</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td align="center">High</td>
+<td align="center">C</td>
+<td align="center">Yes</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td align="center">Low</td>
+<td align="center">B</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td align="center">Low</td>
+<td align="center">A</td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="center">7</td>
+<td align="center">High</td>
+<td align="center">B</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="center">8</td>
+<td align="center">Low</td>
+<td align="center">C</td>
+<td align="center">Yes</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">9</td>
+<td align="center">High</td>
+<td align="center">C</td>
+<td align="center">No</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">10</td>
+<td align="center">Low</td>
+<td align="center">B</td>
+<td align="center">No</td>
+<td align="center">No</td>
+</tr>
+</tbody></table></div>
+<p>Using the ID3 algorithm, compute the entropy of the dataset and the information gain of each attribute, and identify the root node of the decision tree. Is there any concern in ID3 when an attribute has many distinct values? Explain briefly. <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> 04 §3.5 · 04 §3.3 · 04 §3.9</p>
+<h3 id="question-7-2"><a class="anchor" href="#question-7-2" aria-label="Link to this section">#</a>Question 7</h3>
+<p><strong>Write short notes on (any two):</strong> <strong class="marks">[2×5 = 10]</strong></p>
+<ul>
+<li>a) Data integration and ETL</li>
+<li>b) Exponential distribution and its memoryless property</li>
+<li>c) Normalization and encoding of categorical variables</li>
+</ul>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-1.html#s-4-3">01 §4.3</a> · <a class="xref" href="chapter-2.html#s-2-4">02 §2.4</a> · <a class="xref" href="chapter-1.html#s-4-4">01 §4.4</a></p>
+</section>
+<section class="step" data-step="set-c" aria-labelledby="set-c"><h2 id="set-c"><a class="anchor" href="#set-c" aria-label="Link to this section">#</a>Set C</h2>
+<h3 id="question-1-3"><a class="anchor" href="#question-1-3" aria-label="Link to this section">#</a>Question 1</h3>
+<p><strong>a)</strong> Explain the Knowledge Discovery in Databases (KDD) process with a suitable diagram. Differentiate between KDD and data mining. <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> Why is data transformation required before analysis? Explain min-max normalization, z-score standardization, log transformation and encoding of categorical variables with examples. Also differentiate between supervised and unsupervised discretization. <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-1.html#s-2-6">01 §2.6</a> · <a class="xref" href="chapter-1.html#s-4-4">01 §4.4</a> · <a class="xref" href="chapter-1.html#s-4-5">01 §4.5</a></p>
+<h3 id="question-2-3"><a class="anchor" href="#question-2-3" aria-label="Link to this section">#</a>Question 2</h3>
+<p><strong>a)</strong> Differentiate between discrete and continuous numeric variables, and between nominal and ordinal categorical variables, with examples. How does the type of a variable influence the choice of statistical method, preprocessing technique and visualization? <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> What is an exponential distribution? Write its probability density function, cumulative distribution function, mean and memoryless property. Calls arrive at a college help desk independently at an average rate of 3 calls per hour. Find:</p>
+<ul>
+<li>i) the mean waiting time between two calls,</li>
+<li>ii) the probability that the next call arrives within 20 minutes,</li>
+<li>iii) the probability that no call arrives in the next 30 minutes, and</li>
+<li>iv) the probability that no call arrives in the next 30 minutes, given that no call has arrived in the last 20 minutes. <strong class="marks">[8]</strong></li>
+</ul>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-2.html#s-1">02 §1</a> · <a class="xref" href="chapter-2.html#s-2-4">02 §2.4</a></p>
+<h3 id="question-3-3"><a class="anchor" href="#question-3-3" aria-label="Link to this section">#</a>Question 3</h3>
+<p><strong>a)</strong> Explain the Pearson correlation coefficient with its formula and assumptions. Why may Pearson correlation fail to capture non-linear relationships between variables? Explain with an appropriate example. <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> Two sections of a course were taught using different teaching methods. The marks obtained by five randomly selected students from each section are:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>Section</strong></th>
+<th align="center"><strong>Marks</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>A (Lecture method)</strong></td>
+<td align="center">62, 70, 68, 75, 65</td>
+</tr>
+<tr>
+<td align="center"><strong>B (Flipped classroom)</strong></td>
+<td align="center">72, 80, 76, 85, 77</td>
+</tr>
+</tbody></table></div>
+<p>Using a two-sample t-test (assume equal variances), test whether the mean marks of the two sections differ significantly at 5% level of significance. State the hypotheses and your conclusion. <em>(The two-tailed critical value of t at α = 0.05 with 8 degrees of freedom is 2.306.)</em> <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-2.html#s-3-2">02 §3.2</a> · <a class="xref" href="chapter-2.html#s-3-4">02 §3.4</a> · <a class="xref" href="chapter-2.html#s-5-3">02 §5.3</a></p>
+<h3 id="question-4-3"><a class="anchor" href="#question-4-3" aria-label="Link to this section">#</a>Question 4</h3>
+<p><strong>a)</strong> Define R-squared and Adjusted R-squared with their formulas. Why does R-squared never decrease when a new predictor is added to a model, and how does Adjusted R-squared overcome this limitation? <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> Suppose that you are estimating a linear model y = a<sub>0</sub> + a<sub>1</sub>x<sub>1</sub> + a<sub>2</sub>x<sub>2</sub> + a<sub>3</sub>x<sub>3</sub>. To check for multicollinearity, you regressed x<sub>3</sub> on x<sub>1</sub> and x<sub>2</sub> using statistical software and obtained the following observed and fitted values of x<sub>3</sub>:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>Obs.</strong></th>
+<th align="center" class="num"><strong class="ans">1</strong></th>
+<th align="center" class="num"><strong class="ans">2</strong></th>
+<th align="center" class="num"><strong class="ans">3</strong></th>
+<th align="center" class="num"><strong class="ans">4</strong></th>
+<th align="center" class="num"><strong class="ans">5</strong></th>
+<th align="center" class="num"><strong class="ans">6</strong></th>
+<th align="center" class="num"><strong class="ans">7</strong></th>
+<th align="center" class="num"><strong class="ans">8</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>x<sub>3</sub></strong></td>
+<td align="center" class="num">6.2</td>
+<td align="center" class="num">7.0</td>
+<td align="center" class="num">8.4</td>
+<td align="center" class="num">7.8</td>
+<td align="center" class="num">9.5</td>
+<td align="center" class="num">8.0</td>
+<td align="center" class="num">10.4</td>
+<td align="center" class="num">9.1</td>
+</tr>
+<tr>
+<td align="center"><strong>Fitted <span class="hat">x</span><sub>3</sub></strong></td>
+<td align="center" class="num">6.7</td>
+<td align="center" class="num">6.6</td>
+<td align="center" class="num">8.0</td>
+<td align="center" class="num">8.3</td>
+<td align="center" class="num">9.0</td>
+<td align="center" class="num">8.7</td>
+<td align="center" class="num">9.9</td>
+<td align="center" class="num">9.2</td>
+</tr>
+</tbody></table></div>
+<p>Calculate the Variance Inflation Factor (VIF) for x<sub>3</sub>. Interpret the result and suggest what should be done. <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-3.html#s-3">03 §3</a> · <a class="xref" href="chapter-3.html#s-4-5">03 §4.5</a></p>
+<h3 id="question-5-3"><a class="anchor" href="#question-5-3" aria-label="Link to this section">#</a>Question 5</h3>
+<p><strong>a)</strong> Describe the mathematical formulation of Principal Component Analysis (PCA): standardization, covariance matrix, eigen-decomposition, selection of components using explained variance, and projection. How are the principal components interpreted? <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> You are given the following data:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>x</strong></th>
+<th align="center" class="num">1</th>
+<th align="center" class="num">3</th>
+<th align="center" class="num">4</th>
+<th align="center" class="num">6</th>
+<th align="center" class="num">8</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>y</strong></td>
+<td align="center" class="num">10</td>
+<td align="center" class="num">14</td>
+<td align="center" class="num">13</td>
+<td align="center" class="num">19</td>
+<td align="center" class="num">22</td>
+</tr>
+</tbody></table></div>
+<p>Assuming that there is an unknown functional relationship y = f(x), estimate the value of y at x = 5 using the Nadaraya-Watson regression estimator with the Gaussian kernel K(u) = (1/√(2π)) e<sup>−u<sup class="u">2</sup>/2</sup>, where u = (x − x<sub>i</sub>)/h and bandwidth h = 2. Explain how the choice of bandwidth affects the bias and variance of the estimate. <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-3.html#s-6-4">03 §6.4</a> · <a class="xref" href="chapter-3.html#s-6-6">03 §6.6</a> · <a class="xref" href="chapter-3.html#s-5-6">03 §5.6</a> · <a class="xref" href="chapter-3.html#s-5-4">03 §5.4</a></p>
+<h3 id="question-6-3"><a class="anchor" href="#question-6-3" aria-label="Link to this section">#</a>Question 6</h3>
+<p><strong>a)</strong> Explain the CART (Classification and Regression Trees) algorithm. How does CART handle numeric attributes and regression problems? What is cost-complexity pruning? <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> The following table shows data of 8 customers of a shop:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>Customer</strong></th>
+<th align="center"><strong class="ans">1</strong></th>
+<th align="center"><strong class="ans">2</strong></th>
+<th align="center"><strong class="ans">3</strong></th>
+<th align="center"><strong class="ans">4</strong></th>
+<th align="center"><strong class="ans">5</strong></th>
+<th align="center"><strong class="ans">6</strong></th>
+<th align="center"><strong class="ans">7</strong></th>
+<th align="center"><strong class="ans">8</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>Age (years)</strong></td>
+<td align="center">22</td>
+<td align="center">25</td>
+<td align="center">28</td>
+<td align="center">35</td>
+<td align="center">38</td>
+<td align="center">45</td>
+<td align="center">52</td>
+<td align="center">58</td>
+</tr>
+<tr>
+<td align="center"><strong>Membership</strong></td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+<td align="center">No</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center"><strong>Buys</strong></td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+<td align="center">No</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+<td align="center">Yes</td>
+<td align="center">No</td>
+<td align="center">No</td>
+</tr>
+</tbody></table></div>
+<p>Using the Gini index, evaluate the candidate binary splits <em>Age ≤ 30</em>, <em>Age ≤ 40</em>, <em>Age ≤ 50</em> and <em>Membership</em>, and identify the best split for the root node of a CART tree for predicting <em>Buys</em>. <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> 04 §3.5 · 04 §3.7</p>
+<h3 id="question-7-3"><a class="anchor" href="#question-7-3" aria-label="Link to this section">#</a>Question 7</h3>
+<p><strong>Write short notes on (any two):</strong> <strong class="marks">[2×5 = 10]</strong></p>
+<ul>
+<li>a) Handling missing values</li>
+<li>b) Binomial distribution</li>
+<li>c) One-way ANOVA</li>
+</ul>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-1.html#s-4-2">01 §4.2</a> · <a class="xref" href="chapter-2.html#s-2-7">02 §2.7</a> · <a class="xref" href="chapter-2.html#s-4-3">02 §4.3</a></p>
+</section>
+<section class="step" data-step="set-d" aria-labelledby="set-d"><h2 id="set-d"><a class="anchor" href="#set-d" aria-label="Link to this section">#</a>Set D</h2>
+<h3 id="question-1-4"><a class="anchor" href="#question-1-4" aria-label="Link to this section">#</a>Question 1</h3>
+<p><strong>a)</strong> Explain the Knowledge Discovery in Databases (KDD) process. What is the role of data preprocessing within KDD, and what problems may arise if this step is skipped? <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> What is data integration? Explain schema integration, entity resolution, redundancy and conflict resolution, and ETL. Illustrate with the example of merging the patient records of two branches of a hospital that store their data in different formats. <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-1.html#s-2">01 §2</a> · <a class="xref" href="chapter-1.html#s-4-1">01 §4.1</a></p>
+<h3 id="question-2-4"><a class="anchor" href="#question-2-4" aria-label="Link to this section">#</a>Question 2</h3>
+<p><strong>a)</strong> What is a normal distribution? Write its probability density function and key properties, and state the empirical rule. If the marks of students in an examination are normally distributed with mean 60 and standard deviation 8, what percentage of students score between 44 and 76? How can the normality of a dataset be checked? <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> Define a power-law distribution and give real-life examples of it. Why are power laws called heavy-tailed distributions? Compare their tail behaviour with the normal and exponential distributions, and explain how a log-log plot is used to identify a power law. If the probability of an event of size x follows P(x) = C x<sup>−2</sup>, how many times more likely is an event of size 10 than an event of size 100? <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-2.html#s-2-3">02 §2.3</a> · <a class="xref" href="chapter-2.html#s-2-5">02 §2.5</a></p>
+<h3 id="question-3-4"><a class="anchor" href="#question-3-4" aria-label="Link to this section">#</a>Question 3</h3>
+<p><strong>a)</strong> How can the correlation between a numeric variable and a categorical variable be assessed? Explain the point-biserial correlation and one-way ANOVA with their formulas. <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> A digital payment company surveyed 180 customers to find out whether the preferred mode of payment depends on age group. The results are given below:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>Age Group</strong></th>
+<th align="center" class="num"><strong>Digital Wallet</strong></th>
+<th align="center" class="num"><strong>Cash</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong class="ans">18–25</strong></td>
+<td align="center" class="num">42</td>
+<td align="center" class="num">18</td>
+</tr>
+<tr>
+<td align="center"><strong class="ans">26–40</strong></td>
+<td align="center" class="num">36</td>
+<td align="center" class="num">24</td>
+</tr>
+<tr>
+<td align="center"><strong>41 and above</strong></td>
+<td align="center" class="num">30</td>
+<td align="center" class="num">30</td>
+</tr>
+</tbody></table></div>
+<p>Test whether the mode of payment is associated with the age group using the chi-squared test at 5% level of significance. State the hypotheses clearly. <em>(The critical value of χ<sup class="u">2</sup> with 2 degrees of freedom at α = 0.05 is 5.991.)</em> <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-2.html#s-4-3">02 §4.3</a> · <a class="xref" href="chapter-2.html#s-4-2">02 §4.2</a></p>
+<h3 id="question-4-4"><a class="anchor" href="#question-4-4" aria-label="Link to this section">#</a>Question 4</h3>
+<p><strong>a)</strong> A real-estate analyst fitted the following multivariate linear regression model using data of 50 houses in Kathmandu Valley:</p>
+<p>Price = 25 + 0.9 × Area − 2.5 × Distance + 4 × Bedrooms</p>
+<p>where Price is in Rs. lakh, Area is in square metres and Distance (to the city centre) is in km. The model has R<sup class="u">2</sup> = 0.82 and Adjusted R<sup class="u">2</sup> = 0.81, and the VIF values of Area, Distance and Bedrooms are 7.8, 1.3 and 8.1 respectively. Interpret the coefficients, the fit statistics and the VIF values. What would you recommend to improve the model? <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> The number of hours studied per day (X) and the marks obtained (Y) by five students are given below:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>X</strong></th>
+<th align="center" class="num">2</th>
+<th align="center" class="num">4</th>
+<th align="center" class="num">6</th>
+<th align="center" class="num">8</th>
+<th align="center" class="num">10</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>Y</strong></td>
+<td align="center" class="num">52</td>
+<td align="center" class="num">57</td>
+<td align="center" class="num">65</td>
+<td align="center" class="num">70</td>
+<td align="center" class="num">81</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>i) Write the design matrix and estimate the regression model Y = β<sub>0</sub> + β<sub>1</sub>X using <span class="hat">β</span> = (<strong>X</strong><sup>T</sup><strong>X</strong>)<sup>−1</sup><strong>X</strong><sup>T</sup><strong>y</strong>.</li>
+<li>ii) Calculate R-squared and Adjusted R-squared for the model.</li>
+<li>iii) Predict the marks of a student who studies 7 hours per day. <strong class="marks">[8]</strong></li>
+</ul>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-3.html#s-4-7">03 §4.7</a> · <a class="xref" href="chapter-3.html#s-2-5">03 §2.5</a> · <a class="xref" href="chapter-3.html#s-3">03 §3</a></p>
+<h3 id="question-5-4"><a class="anchor" href="#question-5-4" aria-label="Link to this section">#</a>Question 5</h3>
+<p><strong>a)</strong> What is the role of bandwidth in Nadaraya-Watson kernel regression? Explain the effect of a very small and a very large bandwidth in terms of bias and variance, and describe the rule-of-thumb, cross-validation and plug-in methods of selecting the bandwidth. <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> Consider the two-dimensional data points (1, 2), (2, 3), (3, 3), (4, 5) and (5, 7). Using the Principal Component Analysis (PCA) algorithm:</p>
+<ul>
+<li>i) compute the mean vector and the covariance matrix (use n − 1 as divisor),</li>
+<li>ii) find the eigenvalues and the eigenvector corresponding to the first principal component,</li>
+<li>iii) find the percentage of total variance explained by the first principal component, and</li>
+<li>iv) project the data point (5, 7) onto the first principal component. <strong class="marks">[8]</strong></li>
+</ul>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-3.html#s-5-4">03 §5.4</a> · <a class="xref" href="chapter-3.html#s-5-5">03 §5.5</a> · <a class="xref" href="chapter-3.html#s-6-7">03 §6.7</a></p>
+<h3 id="question-6-4"><a class="anchor" href="#question-6-4" aria-label="Link to this section">#</a>Question 6</h3>
+<p><strong>a)</strong> Explain entropy and information gain. Describe the steps of the ID3 algorithm for building a decision tree. Write the advantages and limitations of decision trees. <strong class="marks">[7]</strong></p>
+<p><strong>b)</strong> The following table shows data of 10 customers of a telecom company:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>S.N.</strong></th>
+<th align="center"><strong>Contract</strong></th>
+<th align="center"><strong>Complaint</strong></th>
+<th align="center"><strong>Usage</strong></th>
+<th align="center"><strong>Churn</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">1</td>
+<td align="center">Monthly</td>
+<td align="center">Yes</td>
+<td align="center">Low</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="center">2</td>
+<td align="center">Monthly</td>
+<td align="center">No</td>
+<td align="center">Low</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="center">3</td>
+<td align="center">Yearly</td>
+<td align="center">No</td>
+<td align="center">High</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td align="center">Monthly</td>
+<td align="center">Yes</td>
+<td align="center">Medium</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td align="center">Yearly</td>
+<td align="center">Yes</td>
+<td align="center">Low</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">6</td>
+<td align="center">Yearly</td>
+<td align="center">No</td>
+<td align="center">Medium</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">7</td>
+<td align="center">Monthly</td>
+<td align="center">No</td>
+<td align="center">High</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">8</td>
+<td align="center">Monthly</td>
+<td align="center">Yes</td>
+<td align="center">High</td>
+<td align="center">Yes</td>
+</tr>
+<tr>
+<td align="center">9</td>
+<td align="center">Yearly</td>
+<td align="center">No</td>
+<td align="center">Low</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">10</td>
+<td align="center">Monthly</td>
+<td align="center">No</td>
+<td align="center">Medium</td>
+<td align="center">No</td>
+</tr>
+</tbody></table></div>
+<p>Using the ID3 algorithm, compute the information gain of each attribute and select the root node of the decision tree for predicting <em>Churn</em>. Which branch of the root would require further splitting? Justify. <strong class="marks">[8]</strong></p>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> 04 §3.3 · 04 §3.9 · 04 §3.1</p>
+<h3 id="question-7-4"><a class="anchor" href="#question-7-4" aria-label="Link to this section">#</a>Question 7</h3>
+<p><strong>Write short notes on (any two):</strong> <strong class="marks">[2×5 = 10]</strong></p>
+<ul>
+<li>a) Numeric-looking categorical variables</li>
+<li>b) Structured vs. unstructured data</li>
+<li>c) Gini index in CART</li>
+</ul>
+<p class="revise"><span aria-hidden="true">📖</span> <strong>Revise:</strong> <a class="xref" href="chapter-2.html#s-1">02 §1</a> · <a class="xref" href="chapter-1.html#s-3">01 §3</a> · 04 §3.3</p>
+</section>
+
+    </article>
+    <nav class="step-nav" id="step-nav" aria-label="Section navigation">
+      <button class="btn" data-prev type="button">← Previous</button>
+      <button class="btn btn-primary" data-next type="button">Mark done &amp; continue →</button>
+    </nav>
+    <div class="chapter-end" id="chapter-end" hidden>
+      <p><strong>Chapter complete.</strong> Review the revision sheet before the exam.</p>
+      <a class="btn btn-primary" href="./">Back to all chapters →</a>
+    </div>
+    <nav class="pager" aria-label="Chapter navigation">
+      <a class="pager-link prev" href="chapter-3.html"><span class="dir">← Previous chapter</span><span class="ttl">Numeric Data</span></a>
+      <a class="pager-link next" href="./"><span class="dir">Done →</span><span class="ttl">All chapters</span></a>
+    </nav>
+    <footer class="site-footer">
+  <p>Notes for bachelor students · Nabin Khadka · <a href="../">nabinkhadka.github.io</a></p>
+</footer>
+  </main>
+</div>
+<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search-input" type="search" placeholder="Search topics, formulas, numericals…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button class="btn-icon search-esc" data-search-close aria-label="Close search">Esc</button></div>
+    <ol class="search-results" id="search-results" role="listbox"></ol>
+    <p class="search-hint" id="search-hint">Try “chi-squared”, “VIF”, “KDD”, “bandwidth”, “standardize”.</p>
+  </div>
+</div>
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>
